@@ -42,9 +42,9 @@
     "image": "/photo_2025-09-22_23-13-50.jpg"
   },
   "servizi": {
-    "title": "I Miei Servizi",
-    "subtitle": "PROGETTAZIONE ELETTRICA, CONSULENZA, ENERGIE RINNOVABILI, PRATICHE FOTOVOLTAICHE. NON SOLO, LO STUDIO TECNICO FULMINIS SI OCCUPA ANCHE DI DIREZIONE LAVORI, VANTANDO ESPERIENZA OPERATIVA SUL CAMPO... OLTRE CHE A TANTA PASSIONE",
-    "description": "",
+    "title": "Servizi di progettazione e consulenza tecnica",
+    "subtitle": "Progettazione integrata di impianti elettrici, meccanici e termotecnici, automazione, energie rinnovabili ed efficienza energetica.",
+    "description": "Studio Fulminis – Ingegneria Industriale offre servizi professionali di progettazione impiantistica, consulenza tecnica, direzione lavori ed efficientamento energetico nei settori civile, industriale e terziario.\n\nL'integrazione delle competenze elettriche, meccaniche e termotecniche consente di sviluppare soluzioni progettuali coordinate, dalla distribuzione dell'energia elettrica agli impianti di riscaldamento e climatizzazione, dalla produzione di energia da fonti rinnovabili all'automazione e all'ottimizzazione dei consumi energetici.\n\nLo studio affianca aziende, imprese installatrici, professionisti, amministratori condominiali e committenti privati durante l'intero percorso progettuale, dagli studi di fattibilità alla progettazione esecutiva, dalla gestione delle pratiche autorizzative alla direzione lavori e alle verifiche tecniche.\n\nSicurezza, conformità normativa, affidabilità ed efficienza energetica costituiscono i principi fondamentali di ogni intervento.\n\nStudio Fulminis opera a Cesena, Forlì, Ravenna, Cervia, Cesenatico, Rimini, Parma e in tutto il territorio nazionale.\n",
     "services": [
       {
         "title": "Classificazione ATEX - Luoghi con Pericolo di Esplosione",
@@ -80,6 +80,11 @@
         "title": "Progettazione impianti elettrici civili e industriali",
         "description": "Vengono progettati impianti elettrici di nuova realizzazione e adeguamento per contesti civili, commerciali e industriali, con particolare attenzione a sicurezza, continuità di servizio e ottimizzazione dei consumi. Tutti gli elaborati sono sviluppati nel rispetto delle norme CEI 64-8 e dei decreti ministeriali vigenti e comprendono analisi dei carichi, schemi unifilari, calcolo delle protezioni, verifiche di coordinamento e relazioni di calcolo pronte per deposito.",
         "icon": "Lightbulb"
+      },
+      {
+        "title": "Progettazione impianti termici e di riscaldamento",
+        "description": "Centrali termiche, generatori, pompe di calore e sistemi di distribuzione del calore.",
+        "icon": "Sun"
       }
     ]
   },
