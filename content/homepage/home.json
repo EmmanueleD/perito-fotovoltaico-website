@@ -105,6 +105,11 @@
         "title": "Efficienza energetica e riqualificazione degli impianti",
         "description": "Analisi dei consumi, individuazione degli sprechi e ottimizzazione energetica.",
         "icon": "Shield"
+      },
+      {
+        "title": "Progettazione energetica degli edifici e relazioni ex Legge 10",
+        "description": "Fabbisogni energetici, prestazioni dell'edificio e verifiche energetiche.",
+        "icon": "Check"
       }
     ]
   },
