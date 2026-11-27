@@ -19,9 +19,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://perito-fotovoltaico
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title:
-    "Danilo Fulminis - Perito Industriale Specialista in Sistemi Fotovoltaici",
+    "Studio Fulminis | Progettazione elettrica e termotecnica",
   description:
-    "Con oltre 15 anni di esperienza nel settore energetico, Danilo Fulminis si dedica alla progettazione e installazione di sistemi fotovoltaici all'avanguardia in Lombardia. Energia sostenibile accessibile a tutti.",
+    "Studio Fulminis, con sedi a Parma e Cesena: progettazione di impianti elettrici, meccanici e termotecnici, fotovoltaico, automazione ed efficienza energetica..",
   keywords:
     "fotovoltaico, pannelli solari, energia rinnovabile, impianti fotovoltaici, Milano, Lombardia, perito industriale, sostenibilità",
   authors: [{ name: "Danilo Fulminis" }],
