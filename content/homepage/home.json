@@ -85,6 +85,11 @@
         "title": "Progettazione impianti termici e di riscaldamento",
         "description": "Centrali termiche, generatori, pompe di calore e sistemi di distribuzione del calore.",
         "icon": "Sun"
+      },
+      {
+        "title": "Progettazione impianti di climatizzazione e ventilazione",
+        "description": "Climatizzazione estiva e invernale, trattamento dell'aria e VMC.",
+        "icon": "Sun"
       }
     ]
   },
