@@ -95,6 +95,11 @@
         "title": "Progettazione impianti meccanici e fluidotecnici",
         "description": "Circuiti idraulici, reti di distribuzione, pompe e sistemi tecnologici industriali.",
         "icon": "Wrench"
+      },
+      {
+        "title": "Progettazione impianti idrico-sanitari e distribuzione gas",
+        "description": "Dimensionamento delle reti, distribuzione dei fluidi e sicurezza impiantistica.",
+        "icon": "BarChart3"
       }
     ]
   },
