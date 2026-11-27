@@ -115,6 +115,11 @@
         "title": "Comunità energetiche rinnovabili e autoconsumo",
         "description": "Studi di fattibilità tecnica ed energetica, configurazioni di autoconsumo.",
         "icon": "Calculator"
+      },
+      {
+        "title": "Progettazione infrastrutture di ricarica per veicoli elettrici",
+        "description": "Wallbox, colonnine, gestione della potenza e integrazione con il fotovoltaico.",
+        "icon": "Sun"
       }
     ]
   },
