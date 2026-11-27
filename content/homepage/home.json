@@ -110,6 +110,11 @@
         "title": "Progettazione energetica degli edifici e relazioni ex Legge 10",
         "description": "Fabbisogni energetici, prestazioni dell'edificio e verifiche energetiche.",
         "icon": "Check"
+      },
+      {
+        "title": "Comunità energetiche rinnovabili e autoconsumo",
+        "description": "Studi di fattibilità tecnica ed energetica, configurazioni di autoconsumo.",
+        "icon": "Calculator"
       }
     ]
   },
