@@ -90,6 +90,11 @@
         "title": "Progettazione impianti di climatizzazione e ventilazione",
         "description": "Climatizzazione estiva e invernale, trattamento dell'aria e VMC.",
         "icon": "Sun"
+      },
+      {
+        "title": "Progettazione impianti meccanici e fluidotecnici",
+        "description": "Circuiti idraulici, reti di distribuzione, pompe e sistemi tecnologici industriali.",
+        "icon": "Wrench"
       }
     ]
   },
