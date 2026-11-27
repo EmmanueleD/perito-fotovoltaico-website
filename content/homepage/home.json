@@ -100,6 +100,11 @@
         "title": "Progettazione impianti idrico-sanitari e distribuzione gas",
         "description": "Dimensionamento delle reti, distribuzione dei fluidi e sicurezza impiantistica.",
         "icon": "BarChart3"
+      },
+      {
+        "title": "Efficienza energetica e riqualificazione degli impianti",
+        "description": "Analisi dei consumi, individuazione degli sprechi e ottimizzazione energetica.",
+        "icon": "Shield"
       }
     ]
   },
