@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar } from "lucide-react";
 import MarkdownContent from "@/components/MarkdownContent";
-import { getBlogPostBySlug, getBlogSlugs } from "@/lib/content";
+import { getBlogPostBySlug, getBlogStaticParams } from "@/lib/content";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -12,9 +12,7 @@ interface BlogPostPageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = await getBlogSlugs();
-
-  return slugs.map((slug) => ({ slug }));
+  return getBlogStaticParams();
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

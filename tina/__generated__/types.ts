@@ -7,13 +7,13 @@
     })
     return str
   }
-  export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+  import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = Maybe<T>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -24,6 +24,8 @@ export type Scalars = {
   /** References another document, used as a foreign key */
   Reference: { input: any; output: any; }
   JSON: { input: any; output: any; }
+  /** A rich-text document, renderable by TinaMarkdown */
+  RichText: { input: TinaMarkdownContent; output: TinaMarkdownContent; }
 };
 
 export type SystemInfo = {
@@ -189,7 +191,7 @@ export type HomepageHero = {
   surname: Scalars['String']['output'];
   title: Scalars['String']['output'];
   subtitle: Scalars['String']['output'];
-  description: Scalars['JSON']['output'];
+  description: Scalars['RichText']['output'];
   ctaPrimary: Scalars['String']['output'];
   ctaSecondary: Scalars['String']['output'];
   heroIcon?: Maybe<Scalars['String']['output']>;
@@ -205,7 +207,7 @@ export type HomepageChiSonoFeatures = {
 export type HomepageChiSono = {
   __typename?: 'HomepageChiSono';
   title: Scalars['String']['output'];
-  description: Scalars['JSON']['output'];
+  description: Scalars['RichText']['output'];
   image?: Maybe<Scalars['String']['output']>;
   features?: Maybe<Array<Maybe<HomepageChiSonoFeatures>>>;
 };
@@ -222,7 +224,7 @@ export type HomepageServizi = {
   __typename?: 'HomepageServizi';
   title: Scalars['String']['output'];
   subtitle?: Maybe<Scalars['String']['output']>;
-  description?: Maybe<Scalars['JSON']['output']>;
+  description?: Maybe<Scalars['RichText']['output']>;
   services?: Maybe<Array<Maybe<HomepageServiziServices>>>;
 };
 
@@ -366,7 +368,7 @@ export type Post = Node & Document & {
   date: Scalars['String']['output'];
   excerpt?: Maybe<Scalars['String']['output']>;
   coverImage?: Maybe<Scalars['String']['output']>;
-  body?: Maybe<Scalars['JSON']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
@@ -488,7 +490,7 @@ export type HomepageHeroMutation = {
   surname?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   subtitle?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['JSON']['input']>;
+  description?: InputMaybe<Scalars['RichText']['input']>;
   ctaPrimary?: InputMaybe<Scalars['String']['input']>;
   ctaSecondary?: InputMaybe<Scalars['String']['input']>;
   heroIcon?: InputMaybe<Scalars['String']['input']>;
@@ -502,7 +504,7 @@ export type HomepageChiSonoFeaturesMutation = {
 
 export type HomepageChiSonoMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['JSON']['input']>;
+  description?: InputMaybe<Scalars['RichText']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
   features?: InputMaybe<Array<InputMaybe<HomepageChiSonoFeaturesMutation>>>;
 };
@@ -517,7 +519,7 @@ export type HomepageServiziServicesMutation = {
 export type HomepageServiziMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
   subtitle?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['JSON']['input']>;
+  description?: InputMaybe<Scalars['RichText']['input']>;
   services?: InputMaybe<Array<InputMaybe<HomepageServiziServicesMutation>>>;
 };
 
@@ -555,50 +557,153 @@ export type PostMutation = {
   date?: InputMaybe<Scalars['String']['input']>;
   excerpt?: InputMaybe<Scalars['String']['input']>;
   coverImage?: InputMaybe<Scalars['String']['input']>;
-  body?: InputMaybe<Scalars['JSON']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
 };
 
-export type HomepagePartsFragment = { __typename: 'Homepage', hero?: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: any, ctaPrimary: string, ctaSecondary: string, heroIcon?: string | null } | null, chiSono?: { __typename: 'HomepageChiSono', title: string, description: any, image?: string | null, features?: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon?: string | null } | null> | null } | null, servizi?: { __typename: 'HomepageServizi', title: string, subtitle?: string | null, description?: any | null, services?: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features?: Array<string | null> | null } | null> | null } | null, contatti?: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList?: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null };
+export type StringFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
 
-export type PostPartsFragment = { __typename: 'Post', title: string, tags?: Array<string | null> | null, date: string, excerpt?: string | null, coverImage?: string | null, body?: any | null };
+export type RichTextFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+};
+
+export type ImageFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
+
+export type HomepageHeroFilter = {
+  name?: StringFilter | null | undefined;
+  surname?: StringFilter | null | undefined;
+  title?: StringFilter | null | undefined;
+  subtitle?: StringFilter | null | undefined;
+  description?: RichTextFilter | null | undefined;
+  ctaPrimary?: StringFilter | null | undefined;
+  ctaSecondary?: StringFilter | null | undefined;
+  heroIcon?: ImageFilter | null | undefined;
+};
+
+export type HomepageChiSonoFeaturesFilter = {
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  icon?: StringFilter | null | undefined;
+};
+
+export type HomepageChiSonoFilter = {
+  title?: StringFilter | null | undefined;
+  description?: RichTextFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  features?: HomepageChiSonoFeaturesFilter | null | undefined;
+};
+
+export type HomepageServiziServicesFilter = {
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  icon?: StringFilter | null | undefined;
+  features?: StringFilter | null | undefined;
+};
+
+export type HomepageServiziFilter = {
+  title?: StringFilter | null | undefined;
+  subtitle?: StringFilter | null | undefined;
+  description?: RichTextFilter | null | undefined;
+  services?: HomepageServiziServicesFilter | null | undefined;
+};
+
+export type HomepageContattiZonesListFilter = {
+  name?: StringFilter | null | undefined;
+};
+
+export type HomepageContattiFilter = {
+  title?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  address?: StringFilter | null | undefined;
+  phone?: StringFilter | null | undefined;
+  email?: StringFilter | null | undefined;
+  workingHours?: StringFilter | null | undefined;
+  mapUrl?: StringFilter | null | undefined;
+  zonesTitle?: StringFilter | null | undefined;
+  zonesDescription?: StringFilter | null | undefined;
+  zonesList?: HomepageContattiZonesListFilter | null | undefined;
+  appointmentTitle?: StringFilter | null | undefined;
+  appointmentDescription?: StringFilter | null | undefined;
+  callButtonText?: StringFilter | null | undefined;
+  emailButtonText?: StringFilter | null | undefined;
+};
+
+export type HomepageFilter = {
+  hero?: HomepageHeroFilter | null | undefined;
+  chiSono?: HomepageChiSonoFilter | null | undefined;
+  servizi?: HomepageServiziFilter | null | undefined;
+  contatti?: HomepageContattiFilter | null | undefined;
+};
+
+export type DatetimeFilter = {
+  after?: string | null | undefined;
+  before?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
+
+export type PostFilter = {
+  title?: StringFilter | null | undefined;
+  tags?: StringFilter | null | undefined;
+  date?: DatetimeFilter | null | undefined;
+  excerpt?: StringFilter | null | undefined;
+  coverImage?: ImageFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+};
+
+export type HomepagePartsFragment = { __typename: 'Homepage', hero: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: TinaMarkdownContent, ctaPrimary: string, ctaSecondary: string, heroIcon: string | null } | null, chiSono: { __typename: 'HomepageChiSono', title: string, description: TinaMarkdownContent, image: string | null, features: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon: string | null } | null> | null } | null, servizi: { __typename: 'HomepageServizi', title: string, subtitle: string | null, description: TinaMarkdownContent | null, services: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features: Array<string | null> | null } | null> | null } | null, contatti: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null };
+
+export type PostPartsFragment = { __typename: 'Post', title: string, tags: Array<string | null> | null, date: string, excerpt: string | null, coverImage: string | null, body: TinaMarkdownContent | null };
 
 export type HomepageQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type HomepageQuery = { __typename?: 'Query', homepage: { __typename: 'Homepage', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero?: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: any, ctaPrimary: string, ctaSecondary: string, heroIcon?: string | null } | null, chiSono?: { __typename: 'HomepageChiSono', title: string, description: any, image?: string | null, features?: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon?: string | null } | null> | null } | null, servizi?: { __typename: 'HomepageServizi', title: string, subtitle?: string | null, description?: any | null, services?: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features?: Array<string | null> | null } | null> | null } | null, contatti?: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList?: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null } };
+export type HomepageQuery = { homepage: { __typename: 'Homepage', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: TinaMarkdownContent, ctaPrimary: string, ctaSecondary: string, heroIcon: string | null } | null, chiSono: { __typename: 'HomepageChiSono', title: string, description: TinaMarkdownContent, image: string | null, features: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon: string | null } | null> | null } | null, servizi: { __typename: 'HomepageServizi', title: string, subtitle: string | null, description: TinaMarkdownContent | null, services: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features: Array<string | null> | null } | null> | null } | null, contatti: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null } };
 
 export type HomepageConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<HomepageFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: HomepageFilter | null | undefined;
 }>;
 
 
-export type HomepageConnectionQuery = { __typename?: 'Query', homepageConnection: { __typename?: 'HomepageConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'HomepageConnectionEdges', cursor: string, node?: { __typename: 'Homepage', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero?: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: any, ctaPrimary: string, ctaSecondary: string, heroIcon?: string | null } | null, chiSono?: { __typename: 'HomepageChiSono', title: string, description: any, image?: string | null, features?: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon?: string | null } | null> | null } | null, servizi?: { __typename: 'HomepageServizi', title: string, subtitle?: string | null, description?: any | null, services?: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features?: Array<string | null> | null } | null> | null } | null, contatti?: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList?: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null } | null } | null> | null } };
+export type HomepageConnectionQuery = { homepageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Homepage', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: TinaMarkdownContent, ctaPrimary: string, ctaSecondary: string, heroIcon: string | null } | null, chiSono: { __typename: 'HomepageChiSono', title: string, description: TinaMarkdownContent, image: string | null, features: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon: string | null } | null> | null } | null, servizi: { __typename: 'HomepageServizi', title: string, subtitle: string | null, description: TinaMarkdownContent | null, services: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features: Array<string | null> | null } | null> | null } | null, contatti: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null } | null } | null> | null } };
 
 export type PostQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type PostQuery = { __typename?: 'Query', post: { __typename: 'Post', id: string, title: string, tags?: Array<string | null> | null, date: string, excerpt?: string | null, coverImage?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type PostQuery = { post: { __typename: 'Post', id: string, title: string, tags: Array<string | null> | null, date: string, excerpt: string | null, coverImage: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
 
 export type PostConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<PostFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: PostFilter | null | undefined;
 }>;
 
 
-export type PostConnectionQuery = { __typename?: 'Query', postConnection: { __typename?: 'PostConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PostConnectionEdges', cursor: string, node?: { __typename: 'Post', id: string, title: string, tags?: Array<string | null> | null, date: string, excerpt?: string | null, coverImage?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type PostConnectionQuery = { postConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Post', id: string, title: string, tags: Array<string | null> | null, date: string, excerpt: string | null, coverImage: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export const HomepagePartsFragmentDoc = gql`
     fragment HomepageParts on Homepage {
@@ -860,5 +965,7 @@ export const queries = (
   const requester = generateRequester(client)
   return getSdk(requester)
 }
+
+export type { Exact };
 
   

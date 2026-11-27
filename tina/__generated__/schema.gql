@@ -5,6 +5,9 @@ scalar Reference
 """"""
 scalar JSON
 
+"""A rich-text document, renderable by TinaMarkdown"""
+scalar RichText
+
 type SystemInfo {
   filename: String!
   title: String
@@ -95,7 +98,7 @@ type HomepageHero {
   surname: String!
   title: String!
   subtitle: String!
-  description: JSON!
+  description: RichText!
   ctaPrimary: String!
   ctaSecondary: String!
   heroIcon: String
@@ -109,7 +112,7 @@ type HomepageChiSonoFeatures {
 
 type HomepageChiSono {
   title: String!
-  description: JSON!
+  description: RichText!
   image: String
   features: [HomepageChiSonoFeatures]
 }
@@ -124,7 +127,7 @@ type HomepageServiziServices {
 type HomepageServizi {
   title: String!
   subtitle: String
-  description: JSON
+  description: RichText
   services: [HomepageServiziServices]
 }
 
@@ -262,7 +265,7 @@ type Post implements Node & Document {
   date: String!
   excerpt: String
   coverImage: String
-  body: JSON
+  body: RichText
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -324,7 +327,7 @@ input HomepageHeroMutation {
   surname: String
   title: String
   subtitle: String
-  description: JSON
+  description: RichText
   ctaPrimary: String
   ctaSecondary: String
   heroIcon: String
@@ -338,7 +341,7 @@ input HomepageChiSonoFeaturesMutation {
 
 input HomepageChiSonoMutation {
   title: String
-  description: JSON
+  description: RichText
   image: String
   features: [HomepageChiSonoFeaturesMutation]
 }
@@ -353,7 +356,7 @@ input HomepageServiziServicesMutation {
 input HomepageServiziMutation {
   title: String
   subtitle: String
-  description: JSON
+  description: RichText
   services: [HomepageServiziServicesMutation]
 }
 
@@ -391,7 +394,7 @@ input PostMutation {
   date: String
   excerpt: String
   coverImage: String
-  body: JSON
+  body: RichText
 }
 
 schema {

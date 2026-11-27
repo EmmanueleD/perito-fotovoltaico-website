@@ -2,18 +2,22 @@
   "name": "danilo-fulminis-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x || 24.x"
+  },
   "scripts": {
     "dev": "TINA_PUBLIC_IS_LOCAL=true tinacms dev -c \"next dev --turbopack\"",
     "build": "node scripts/with-env.mjs tinacms build && node scripts/with-env.mjs next build",
     "build:static": "node scripts/with-env.mjs tinacms build --skip-cloud-checks --skip-indexing --skip-search-index && node scripts/with-env.mjs next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",
     "@tailwindcss/typography": "^0.5.16",
-    "@tinacms/auth": "^1.1.0",
-    "@tinacms/cli": "^1.10.1",
+    "@tinacms/auth": "1.1.5",
+    "@tinacms/cli": "4.0.5",
     "framer-motion": "^12.23.6",
     "lucide-react": "^0.525.0",
     "next": "15.4.8",
@@ -21,7 +25,7 @@
     "react-dom": "19.1.0",
     "slate": "^0.118.1",
     "slate-react": "^0.117.4",
-    "tinacms": "^2.8.1"
+    "tinacms": "3.15.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

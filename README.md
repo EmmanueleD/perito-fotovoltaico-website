@@ -4,20 +4,51 @@ Sito web professionale per Danilo Fulminis, perito industriale specializzato in 
 
 ## Stack Tecnologico
 
-- **Next.js 15.4.3** - Framework React
-- **TinaCMS 2.8.1** - Content Management System
+- **Next.js 15.4.8** - Framework React
+- **TinaCMS 3.15.2** - Content Management System
 - **TailwindCSS** - Styling
 - **TypeScript** - Type safety
 
 ## Sviluppo Locale
 
+Usare **Node.js 24**, come nel workflow di deploy. La CLI TinaCMS 4 richiede
+Node.js 22 o 24.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Apri [http://localhost:3000](http://localhost:3000) per vedere il sito.
 TinaCMS admin: [http://localhost:3000/admin](http://localhost:3000/admin)
+
+### Test
+
+```bash
+npm test
+npx tsc --noEmit --incremental false
+```
+
+I test usano il runner integrato di Node.js e contenuti temporanei esterni al
+progetto. Verificano il blog senza `content/posts`, il caricamento degli articoli
+esistenti e la propagazione degli errori diversi da una cartella mancante.
+Senza articoli, il blog rimane vuoto e l'export non richiede una cartella segnaposto.
+Per aggirare il limite di Next.js 15 sull'export di route dinamiche senza parametri,
+viene usato lo slug tecnico `__empty_blog__`, che termina nel normale `notFound()`:
+non crea un articolo e non compare nell'elenco del blog.
+
+### Aggiornamenti TinaCMS e accesso al pannello
+
+Il nuovo sistema di autenticazione TinaCloud richiede TinaCMS **3.12 o successivo**.
+Aggiornare insieme `tinacms` e `@tinacms/cli`, quindi avviare `npm run dev` per
+rigenerare i file Tina, incluso `tina/tina-lock.json`. Versionare il lockfile npm,
+il lockfile Tina e l'SDK generato, incluso `tina/__generated__/types.js`.
+
+La modifica locale non aggiorna il pannello online: serve una nuova build e un
+deploy. Gli asset del pannello generati da `npm run dev` puntano a localhost:
+non copiarli sul sito online. Il workflow rigenera il pannello per la produzione.
+Dopo il deploy, accedere a `/admin/index.html` con un account autorizzato al
+progetto TinaCloud.
 
 ## Deploy su Vercel
 

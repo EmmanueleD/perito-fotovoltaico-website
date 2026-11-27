@@ -39,13 +39,10 @@ export async function getHomepageContent(): Promise<HomepageContent> {
 }
 
 export async function getBlogPosts(): Promise<BlogPost[]> {
-  const entries = await readdir(postsDirectory, { withFileTypes: true });
-  const markdownFiles = entries
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .map((entry) => entry.name);
+  const slugs = await getBlogSlugs();
 
   const posts = await Promise.all(
-    markdownFiles.map(async (fileName) => getBlogPostBySlug(fileName.replace(/\.md$/, "")))
+    slugs.map((slug) => getBlogPostBySlug(slug))
   );
 
   return posts.sort((a, b) => {
@@ -72,10 +69,22 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost> {
 }
 
 export async function getBlogSlugs(): Promise<string[]> {
-  const entries = await readdir(postsDirectory, { withFileTypes: true });
+  const entries = await readdir(postsDirectory, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") {
+      return [];
+    }
+    throw error;
+  });
   return entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
     .map((entry) => entry.name.replace(/\.md$/, ""));
+}
+
+export async function getBlogStaticParams(): Promise<Array<{ slug: string }>> {
+  const slugs = await getBlogSlugs();
+  // Next.js 15 static export rejects an empty parameter list. This missing slug
+  // reaches the page's existing notFound() path without inventing an article.
+  return (slugs.length > 0 ? slugs : ["__empty_blog__"]).map((slug) => ({ slug }));
 }
 
 function normalizeRichText(value: unknown): RichTextRoot | undefined {
