@@ -129,7 +129,7 @@ jobs:
           ssh-keyscan -p "${CPANEL_PORT:-22}" "${CPANEL_HOST}" >> ~/.ssh/known_hosts
 
           lftp \
-            -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/cpanel_deploy_key -p ${CPANEL_PORT:-22}'; mirror --reverse --verbose --only-newer --exclude-glob .DS_Store --exclude-glob __MACOSX out ${CPANEL_TARGET_DIR}; bye" \
+            -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/cpanel_deploy_key -p ${CPANEL_PORT:-22}'; mirror --reverse --verbose --transfer-all --exclude-glob .DS_Store --exclude-glob __MACOSX out ${CPANEL_TARGET_DIR}; bye" \
             "sftp://${CPANEL_USER}@${CPANEL_HOST}"
 
       - name: Deploy over FTP/FTPS
@@ -145,5 +145,5 @@ jobs:
           lftp \
             -u "${CPANEL_USER},${CPANEL_PASSWORD}" \
             -p "${CPANEL_PORT:-21}" \
-            -e "set ftp:ssl-force ${ftp_ssl}; set ftp:ssl-protect-data ${ftp_ssl}; put -O ${CPANEL_TARGET_DIR} out/.htaccess; mirror --reverse --verbose --only-newer --exclude-glob .DS_Store --exclude-glob __MACOSX out ${CPANEL_TARGET_DIR}; bye" \
+            -e "set ftp:ssl-force ${ftp_ssl}; set ftp:ssl-protect-data ${ftp_ssl}; put -O ${CPANEL_TARGET_DIR} out/.htaccess; mirror --reverse --verbose --transfer-all --exclude-glob .DS_Store --exclude-glob __MACOSX out ${CPANEL_TARGET_DIR}; bye" \
             "${CPANEL_HOST}"
