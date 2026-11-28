@@ -55,7 +55,7 @@ export default function RichTextContent({
     <TinaMarkdown
       content={content as never}
       components={{
-        p: (props) => (
+        p: (props?: { children?: React.ReactNode }) => (
           <p className="mb-4 leading-relaxed">
             {props?.children}
           </p>

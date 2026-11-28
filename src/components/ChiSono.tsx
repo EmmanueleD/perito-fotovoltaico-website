@@ -62,7 +62,7 @@ export default function ChiSono({ data }: ChiSonoProps) {
             <div className="text-base md:text-lg text-gray-700 mb-8 leading-relaxed text-left max-w-3xl mx-auto" data-tina-field={tinaField(data, "description")}>
               <div className="prose max-w-none">
                 {data?.description ? (
-                  <
+                  <RichTextContent content={data.description} />
                 ) : (
                   <p>
                     Con oltre <span className="font-semibold text-blue-800">15 anni di esperienza</span> nel settore energetico,
