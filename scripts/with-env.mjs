@@ -10,14 +10,25 @@ if (!command) {
   process.exit(1);
 }
 
-loadEnvFile(".env.local");
-loadEnvFile(".env");
+if (process.env.SKIP_ENV_FILES !== "true") {
+  loadEnvFile(".env.local");
+  loadEnvFile(".env");
+}
+if (
+  command === "tinacms" &&
+  args[0] === "build" &&
+  args.includes("--skip-cloud-checks") &&
+  !process.env.NEXT_PUBLIC_TINA_CLIENT_ID &&
+  !process.env.TINA_TOKEN
+) {
+  args.push("--local", "--noTelemetry");
+}
 prependLocalBinToPath();
 
 const child = spawn(command, args, {
   stdio: "inherit",
   shell: process.platform === "win32",
-  env: process.env
+  env: process.env,
 });
 
 child.on("exit", (code, signal) => {

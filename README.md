@@ -138,3 +138,34 @@ configurare `CPANEL_TARGET_DIR=/`.
 - `/tina` - Configurazione TinaCMS
 - `/public` - Assets statici
 # Schema sync trigger
+
+
+## Native page composition
+
+Use Tina’s standard forms, ordered block lists and media picker: no custom editor or widgets.
+
+1. Run `npm ci`, then `npm run dev` and open `/admin/index.html` in local mode.
+2. Edit **Homepage**, or create a document under **Pagine**. Use a single lowercase address (letters, numbers, hyphens), identical to the filename. Reserved routes (`blog`, `admin`, `privacy`, `cookie`, `api`, assets and framework routes) fail validation. Nested addresses are intentionally unsupported.
+3. Add/reorder the eight block types. Links are limited to two (one for Text and image); items stay within their block. Choose theme backgrounds and compact/normal/wide spacing rather than arbitrary CSS.
+4. Add a page to **Impostazioni sito → Menu principale** separately; creation never changes navigation.
+5. Set SEO title, description, share image and no-index per page; site defaults live in **Impostazioni sito**.
+
+### Content and compatibility
+
+The four editorial collections are Pagine, Articoli, Impostazioni sito and Tema. Homepage is a fifth, protected technical singleton using the same eight blocks: Tina hides create/delete and matches only `home.json`. Settings/theme similarly match their sole documents. These are CMS UI restrictions, not repository write permissions.
+
+Homepage blocks copy the existing real hero/profile/service/contact content; the old JSON fields remain as a reversible archive, are not exposed in Tina and are not the active composition. Git retains the original format. Contact values now come only from `content/settings/site.json` in both block and shell; archived homepage contact fields are ignored. No placeholder contacts are rendered on read failure. Missing/corrupt homepage, invalid essential site contacts, malformed pages and invalid theme values fail the build instead of falling back. Unknown files in the pages collection fail validation rather than shadowing reserved routes.
+
+Articles retain the separate Markdown collection and empty-blog behavior. `gray-matter` replaces partial frontmatter parsing; `react-markdown` renders Markdown without raw HTML; Tina rich-text uses its native renderer with guarded links/images. These direct dependencies avoid maintaining another partial parser. Tests use the explicit development dependency `esbuild` to execute real TSX output.
+
+### Controlled theme coverage
+
+`content/settings/theme.json` controls six colors, bundled Siemens Sans/system/Georgia font choices, base size, heading scale, spacing unit/section spacing, card/button radii and content width. Numeric limits and six-digit hex values are checked both in native forms and at build time. Values map to actual CSS consumers; responsive layouts stay in code. Current defaults retain Siemens Sans, blue/green and the real studio assets.
+
+Full token coverage: block homepage, generic pages, header and footer. Shared body typography/background also reaches blog/privacy/cookie. Legacy route interiors, MePA banner and cookie controls retain their existing component-specific colors and spacing; those are not a fully theme-controlled redesign. No automatic contrast checker is included: editors must choose accessible colors.
+
+### Preview and publishing
+
+Local Tina GraphQL supplies the real query/variables/data to `useTina`; the protected homepage and generic page route share the block preview. Ordinary static visitors render filesystem data, not a cloud request. Unsaved homepage block title changes were verified in the native preview iframe and reset without saving. Global theme/settings live updates are **not verified or promised**; save and refresh the local site to inspect them. Production cloud preview requires the configured TinaCloud project/branch and remains an account-owner verification step.
+
+`npm test`, `npx tsc --noEmit --incremental false`, and `npm run build:static` check the local export. The latter skips loading local env files; without client ID/token it explicitly builds a local-only admin for verification. **Do not deploy that local-only admin artifact.** In cPanel CI the existing public client ID and read-only token environment values generate the cloud-connected admin instead; a partial configuration fails instead of silently selecting local mode. The existing cPanel workflow builds `out/`, writes its static `.htaccess`, and uploads that artifact. New pages and theme changes require that normal repository build/publish flow; no server-side Next runtime is needed. This intervention performs no remote deployment or account/credential inspection.

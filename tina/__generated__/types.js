@@ -5,64 +5,291 @@ export function gql(strings, ...args) {
   });
   return str;
 }
+export const PagePartsFragmentDoc = gql`
+    fragment PageParts on Page {
+  __typename
+  title
+  seoTitle
+  seoDescription
+  shareImage
+  noIndex
+  blocks {
+    __typename
+    ... on PageBlocksIntro {
+      title
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksText {
+      title
+      body
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksImageText {
+      title
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksCards {
+      title
+      body
+      columns
+      items {
+        __typename
+        title
+        body
+        image
+        imageAlt
+        icon
+        link {
+          __typename
+          label
+          url
+        }
+      }
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksPoints {
+      title
+      body
+      layout
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksFaq {
+      title
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksCta {
+      title
+      body
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksContacts {
+      title
+      body
+      visibleFields
+      showMap
+      id
+      background
+      spacing
+    }
+  }
+  slug
+}
+    `;
+export const SitePartsFragmentDoc = gql`
+    fragment SiteParts on Site {
+  __typename
+  name
+  logo
+  tagline
+  email
+  phone
+  address
+  workingHours
+  mapUrl
+  navigation {
+    __typename
+    label
+    url
+  }
+  footerLinks {
+    __typename
+    label
+    url
+  }
+  socials {
+    __typename
+    label
+    url
+  }
+  seoTitle
+  seoDescription
+  shareImage
+}
+    `;
+export const ThemePartsFragmentDoc = gql`
+    fragment ThemeParts on Theme {
+  __typename
+  brand
+  accent
+  background
+  surface
+  text
+  secondaryText
+  headingFont
+  bodyFont
+  baseSize
+  headingScale
+  spacingUnit
+  sectionSpacing
+  cardRadius
+  buttonRadius
+  contentWidth
+}
+    `;
 export const HomepagePartsFragmentDoc = gql`
     fragment HomepageParts on Homepage {
   __typename
-  hero {
+  title
+  seoTitle
+  seoDescription
+  shareImage
+  noIndex
+  blocks {
     __typename
-    name
-    surname
-    title
-    subtitle
-    description
-    ctaPrimary
-    ctaSecondary
-    heroIcon
-  }
-  chiSono {
-    __typename
-    title
-    description
-    image
-    features {
-      __typename
+    ... on HomepageBlocksIntro {
       title
-      description
-      icon
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
     }
-  }
-  servizi {
-    __typename
-    title
-    subtitle
-    description
-    services {
-      __typename
+    ... on HomepageBlocksText {
       title
-      description
-      icon
-      features
+      body
+      layout
+      id
+      background
+      spacing
     }
-  }
-  contatti {
-    __typename
-    title
-    description
-    address
-    phone
-    email
-    workingHours
-    mapUrl
-    zonesTitle
-    zonesDescription
-    zonesList {
-      __typename
-      name
+    ... on HomepageBlocksImageText {
+      title
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
     }
-    appointmentTitle
-    appointmentDescription
-    callButtonText
-    emailButtonText
+    ... on HomepageBlocksCards {
+      title
+      body
+      columns
+      items {
+        __typename
+        title
+        body
+        image
+        imageAlt
+        icon
+        link {
+          __typename
+          label
+          url
+        }
+      }
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksPoints {
+      title
+      body
+      layout
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksFaq {
+      title
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksCta {
+      title
+      body
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksContacts {
+      title
+      body
+      visibleFields
+      showMap
+      id
+      background
+      spacing
+    }
   }
 }
     `;
@@ -77,6 +304,177 @@ export const PostPartsFragmentDoc = gql`
   body
 }
     `;
+export const PageDocument = gql`
+    query page($relativePath: String!) {
+  page(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PageParts
+  }
+}
+    ${PagePartsFragmentDoc}`;
+export const PageConnectionDocument = gql`
+    query pageConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PageFilter) {
+  pageConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PageParts
+      }
+    }
+  }
+}
+    ${PagePartsFragmentDoc}`;
+export const SiteDocument = gql`
+    query site($relativePath: String!) {
+  site(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...SiteParts
+  }
+}
+    ${SitePartsFragmentDoc}`;
+export const SiteConnectionDocument = gql`
+    query siteConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: SiteFilter) {
+  siteConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...SiteParts
+      }
+    }
+  }
+}
+    ${SitePartsFragmentDoc}`;
+export const ThemeDocument = gql`
+    query theme($relativePath: String!) {
+  theme(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...ThemeParts
+  }
+}
+    ${ThemePartsFragmentDoc}`;
+export const ThemeConnectionDocument = gql`
+    query themeConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: ThemeFilter) {
+  themeConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...ThemeParts
+      }
+    }
+  }
+}
+    ${ThemePartsFragmentDoc}`;
 export const HomepageDocument = gql`
     query homepage($relativePath: String!) {
   homepage(relativePath: $relativePath) {
@@ -193,6 +591,24 @@ export const PostConnectionDocument = gql`
     ${PostPartsFragmentDoc}`;
 export function getSdk(requester) {
   return {
+    page(variables, options) {
+      return requester(PageDocument, variables, options);
+    },
+    pageConnection(variables, options) {
+      return requester(PageConnectionDocument, variables, options);
+    },
+    site(variables, options) {
+      return requester(SiteDocument, variables, options);
+    },
+    siteConnection(variables, options) {
+      return requester(SiteConnectionDocument, variables, options);
+    },
+    theme(variables, options) {
+      return requester(ThemeDocument, variables, options);
+    },
+    themeConnection(variables, options) {
+      return requester(ThemeConnectionDocument, variables, options);
+    },
     homepage(variables, options) {
       return requester(HomepageDocument, variables, options);
     },

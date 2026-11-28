@@ -84,6 +84,12 @@ export type Query = {
   collections: Array<Collection>;
   node: Node;
   document: DocumentNode;
+  page: Page;
+  pageConnection: PageConnection;
+  site: Site;
+  siteConnection: SiteConnection;
+  theme: Theme;
+  themeConnection: ThemeConnection;
   homepage: Homepage;
   homepageConnection: HomepageConnection;
   post: Post;
@@ -109,6 +115,51 @@ export type QueryNodeArgs = {
 export type QueryDocumentArgs = {
   collection?: InputMaybe<Scalars['String']['input']>;
   relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryPageArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryPageConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PageFilter>;
+};
+
+
+export type QuerySiteArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QuerySiteConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<SiteFilter>;
+};
+
+
+export type QueryThemeArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryThemeConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<ThemeFilter>;
 };
 
 
@@ -142,6 +193,9 @@ export type QueryPostConnectionArgs = {
 };
 
 export type DocumentFilter = {
+  page?: InputMaybe<PageFilter>;
+  site?: InputMaybe<SiteFilter>;
+  theme?: InputMaybe<ThemeFilter>;
   homepage?: InputMaybe<HomepageFilter>;
   post?: InputMaybe<PostFilter>;
 };
@@ -183,80 +237,154 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = Homepage | Post | Folder;
+export type DocumentNode = Page | Site | Theme | Homepage | Post | Folder;
 
-export type HomepageHero = {
-  __typename?: 'HomepageHero';
-  name: Scalars['String']['output'];
-  surname: Scalars['String']['output'];
-  title: Scalars['String']['output'];
-  subtitle: Scalars['String']['output'];
-  description: Scalars['RichText']['output'];
-  ctaPrimary: Scalars['String']['output'];
-  ctaSecondary: Scalars['String']['output'];
-  heroIcon?: Maybe<Scalars['String']['output']>;
+export type PageBlocksIntroLinks = {
+  __typename?: 'PageBlocksIntroLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
 };
 
-export type HomepageChiSonoFeatures = {
-  __typename?: 'HomepageChiSonoFeatures';
-  title: Scalars['String']['output'];
-  description: Scalars['String']['output'];
-  icon?: Maybe<Scalars['String']['output']>;
-};
-
-export type HomepageChiSono = {
-  __typename?: 'HomepageChiSono';
-  title: Scalars['String']['output'];
-  description: Scalars['RichText']['output'];
+export type PageBlocksIntro = {
+  __typename?: 'PageBlocksIntro';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
   image?: Maybe<Scalars['String']['output']>;
-  features?: Maybe<Array<Maybe<HomepageChiSonoFeatures>>>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  links?: Maybe<Array<Maybe<PageBlocksIntroLinks>>>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
 };
 
-export type HomepageServiziServices = {
-  __typename?: 'HomepageServiziServices';
+export type PageBlocksText = {
+  __typename?: 'PageBlocksText';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocksImageTextLinks = {
+  __typename?: 'PageBlocksImageTextLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type PageBlocksImageText = {
+  __typename?: 'PageBlocksImageText';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  links?: Maybe<Array<Maybe<PageBlocksImageTextLinks>>>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocksCardsItemsLink = {
+  __typename?: 'PageBlocksCardsItemsLink';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type PageBlocksCardsItems = {
+  __typename?: 'PageBlocksCardsItems';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<PageBlocksCardsItemsLink>;
+};
+
+export type PageBlocksCards = {
+  __typename?: 'PageBlocksCards';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  columns?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<PageBlocksCardsItems>>>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocksPointsItems = {
+  __typename?: 'PageBlocksPointsItems';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+};
+
+export type PageBlocksPoints = {
+  __typename?: 'PageBlocksPoints';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  layout?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<PageBlocksPointsItems>>>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocksFaqItems = {
+  __typename?: 'PageBlocksFaqItems';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+};
+
+export type PageBlocksFaq = {
+  __typename?: 'PageBlocksFaq';
+  title?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<PageBlocksFaqItems>>>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocksCtaLinks = {
+  __typename?: 'PageBlocksCtaLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type PageBlocksCta = {
+  __typename?: 'PageBlocksCta';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  links?: Maybe<Array<Maybe<PageBlocksCtaLinks>>>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocksContacts = {
+  __typename?: 'PageBlocksContacts';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  visibleFields?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  showMap?: Maybe<Scalars['Boolean']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type PageBlocks = PageBlocksIntro | PageBlocksText | PageBlocksImageText | PageBlocksCards | PageBlocksPoints | PageBlocksFaq | PageBlocksCta | PageBlocksContacts;
+
+export type Page = Node & Document & {
+  __typename?: 'Page';
   title: Scalars['String']['output'];
-  description: Scalars['String']['output'];
-  icon: Scalars['String']['output'];
-  features?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-};
-
-export type HomepageServizi = {
-  __typename?: 'HomepageServizi';
-  title: Scalars['String']['output'];
-  subtitle?: Maybe<Scalars['String']['output']>;
-  description?: Maybe<Scalars['RichText']['output']>;
-  services?: Maybe<Array<Maybe<HomepageServiziServices>>>;
-};
-
-export type HomepageContattiZonesList = {
-  __typename?: 'HomepageContattiZonesList';
-  name: Scalars['String']['output'];
-};
-
-export type HomepageContatti = {
-  __typename?: 'HomepageContatti';
-  title: Scalars['String']['output'];
-  description: Scalars['String']['output'];
-  address: Scalars['String']['output'];
-  phone: Scalars['String']['output'];
-  email: Scalars['String']['output'];
-  workingHours: Scalars['String']['output'];
-  mapUrl: Scalars['String']['output'];
-  zonesTitle: Scalars['String']['output'];
-  zonesDescription: Scalars['String']['output'];
-  zonesList?: Maybe<Array<Maybe<HomepageContattiZonesList>>>;
-  appointmentTitle: Scalars['String']['output'];
-  appointmentDescription: Scalars['String']['output'];
-  callButtonText: Scalars['String']['output'];
-  emailButtonText: Scalars['String']['output'];
-};
-
-export type Homepage = Node & Document & {
-  __typename?: 'Homepage';
-  hero?: Maybe<HomepageHero>;
-  chiSono?: Maybe<HomepageChiSono>;
-  servizi?: Maybe<HomepageServizi>;
-  contatti?: Maybe<HomepageContatti>;
+  seoTitle?: Maybe<Scalars['String']['output']>;
+  seoDescription?: Maybe<Scalars['String']['output']>;
+  shareImage?: Maybe<Scalars['String']['output']>;
+  noIndex?: Maybe<Scalars['Boolean']['output']>;
+  blocks?: Maybe<Array<Maybe<PageBlocks>>>;
+  slug: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
@@ -269,12 +397,6 @@ export type StringFilter = {
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type RichTextFilter = {
-  startsWith?: InputMaybe<Scalars['String']['input']>;
-  eq?: InputMaybe<Scalars['String']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
 export type ImageFilter = {
   startsWith?: InputMaybe<Scalars['String']['input']>;
   eq?: InputMaybe<Scalars['String']['input']>;
@@ -282,70 +404,606 @@ export type ImageFilter = {
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type HomepageHeroFilter = {
-  name?: InputMaybe<StringFilter>;
-  surname?: InputMaybe<StringFilter>;
-  title?: InputMaybe<StringFilter>;
-  subtitle?: InputMaybe<StringFilter>;
-  description?: InputMaybe<RichTextFilter>;
-  ctaPrimary?: InputMaybe<StringFilter>;
-  ctaSecondary?: InputMaybe<StringFilter>;
-  heroIcon?: InputMaybe<ImageFilter>;
+export type BooleanFilter = {
+  eq?: InputMaybe<Scalars['Boolean']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
-export type HomepageChiSonoFeaturesFilter = {
-  title?: InputMaybe<StringFilter>;
-  description?: InputMaybe<StringFilter>;
-  icon?: InputMaybe<StringFilter>;
+export type RichTextFilter = {
+  startsWith?: InputMaybe<Scalars['String']['input']>;
+  eq?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
-export type HomepageChiSonoFilter = {
+export type PageBlocksIntroLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksIntroFilter = {
   title?: InputMaybe<StringFilter>;
-  description?: InputMaybe<RichTextFilter>;
+  body?: InputMaybe<RichTextFilter>;
   image?: InputMaybe<ImageFilter>;
-  features?: InputMaybe<HomepageChiSonoFeaturesFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  links?: InputMaybe<PageBlocksIntroLinksFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
 };
 
-export type HomepageServiziServicesFilter = {
+export type PageBlocksTextFilter = {
   title?: InputMaybe<StringFilter>;
-  description?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksImageTextLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksImageTextFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  links?: InputMaybe<PageBlocksImageTextLinksFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksCardsItemsLinkFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksCardsItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
   icon?: InputMaybe<StringFilter>;
-  features?: InputMaybe<StringFilter>;
+  link?: InputMaybe<PageBlocksCardsItemsLinkFilter>;
 };
 
-export type HomepageServiziFilter = {
+export type PageBlocksCardsFilter = {
   title?: InputMaybe<StringFilter>;
-  subtitle?: InputMaybe<StringFilter>;
-  description?: InputMaybe<RichTextFilter>;
-  services?: InputMaybe<HomepageServiziServicesFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  columns?: InputMaybe<StringFilter>;
+  items?: InputMaybe<PageBlocksCardsItemsFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
 };
 
-export type HomepageContattiZonesListFilter = {
+export type PageBlocksPointsItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type PageBlocksPointsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  layout?: InputMaybe<StringFilter>;
+  items?: InputMaybe<PageBlocksPointsItemsFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksFaqItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type PageBlocksFaqFilter = {
+  title?: InputMaybe<StringFilter>;
+  items?: InputMaybe<PageBlocksFaqItemsFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksCtaLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksCtaFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  links?: InputMaybe<PageBlocksCtaLinksFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksContactsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  visibleFields?: InputMaybe<StringFilter>;
+  showMap?: InputMaybe<BooleanFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type PageBlocksFilter = {
+  intro?: InputMaybe<PageBlocksIntroFilter>;
+  text?: InputMaybe<PageBlocksTextFilter>;
+  imageText?: InputMaybe<PageBlocksImageTextFilter>;
+  cards?: InputMaybe<PageBlocksCardsFilter>;
+  points?: InputMaybe<PageBlocksPointsFilter>;
+  faq?: InputMaybe<PageBlocksFaqFilter>;
+  cta?: InputMaybe<PageBlocksCtaFilter>;
+  contacts?: InputMaybe<PageBlocksContactsFilter>;
+};
+
+export type PageFilter = {
+  title?: InputMaybe<StringFilter>;
+  seoTitle?: InputMaybe<StringFilter>;
+  seoDescription?: InputMaybe<StringFilter>;
+  shareImage?: InputMaybe<ImageFilter>;
+  noIndex?: InputMaybe<BooleanFilter>;
+  blocks?: InputMaybe<PageBlocksFilter>;
+  slug?: InputMaybe<StringFilter>;
+};
+
+export type PageConnectionEdges = {
+  __typename?: 'PageConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Page>;
+};
+
+export type PageConnection = Connection & {
+  __typename?: 'PageConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<PageConnectionEdges>>>;
+};
+
+export type SiteNavigation = {
+  __typename?: 'SiteNavigation';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type SiteFooterLinks = {
+  __typename?: 'SiteFooterLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type SiteSocials = {
+  __typename?: 'SiteSocials';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type Site = Node & Document & {
+  __typename?: 'Site';
+  name: Scalars['String']['output'];
+  logo: Scalars['String']['output'];
+  tagline?: Maybe<Scalars['String']['output']>;
+  email: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  address: Scalars['String']['output'];
+  workingHours: Scalars['String']['output'];
+  mapUrl?: Maybe<Scalars['String']['output']>;
+  navigation?: Maybe<Array<Maybe<SiteNavigation>>>;
+  footerLinks?: Maybe<Array<Maybe<SiteFooterLinks>>>;
+  socials?: Maybe<Array<Maybe<SiteSocials>>>;
+  seoTitle: Scalars['String']['output'];
+  seoDescription: Scalars['String']['output'];
+  shareImage?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type SiteNavigationFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type SiteFooterLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type SiteSocialsFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type SiteFilter = {
   name?: InputMaybe<StringFilter>;
-};
-
-export type HomepageContattiFilter = {
-  title?: InputMaybe<StringFilter>;
-  description?: InputMaybe<StringFilter>;
-  address?: InputMaybe<StringFilter>;
-  phone?: InputMaybe<StringFilter>;
+  logo?: InputMaybe<ImageFilter>;
+  tagline?: InputMaybe<StringFilter>;
   email?: InputMaybe<StringFilter>;
+  phone?: InputMaybe<StringFilter>;
+  address?: InputMaybe<StringFilter>;
   workingHours?: InputMaybe<StringFilter>;
   mapUrl?: InputMaybe<StringFilter>;
-  zonesTitle?: InputMaybe<StringFilter>;
-  zonesDescription?: InputMaybe<StringFilter>;
-  zonesList?: InputMaybe<HomepageContattiZonesListFilter>;
-  appointmentTitle?: InputMaybe<StringFilter>;
-  appointmentDescription?: InputMaybe<StringFilter>;
-  callButtonText?: InputMaybe<StringFilter>;
-  emailButtonText?: InputMaybe<StringFilter>;
+  navigation?: InputMaybe<SiteNavigationFilter>;
+  footerLinks?: InputMaybe<SiteFooterLinksFilter>;
+  socials?: InputMaybe<SiteSocialsFilter>;
+  seoTitle?: InputMaybe<StringFilter>;
+  seoDescription?: InputMaybe<StringFilter>;
+  shareImage?: InputMaybe<ImageFilter>;
+};
+
+export type SiteConnectionEdges = {
+  __typename?: 'SiteConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Site>;
+};
+
+export type SiteConnection = Connection & {
+  __typename?: 'SiteConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<SiteConnectionEdges>>>;
+};
+
+export type Theme = Node & Document & {
+  __typename?: 'Theme';
+  brand: Scalars['String']['output'];
+  accent: Scalars['String']['output'];
+  background: Scalars['String']['output'];
+  surface: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  secondaryText: Scalars['String']['output'];
+  headingFont: Scalars['String']['output'];
+  bodyFont: Scalars['String']['output'];
+  baseSize: Scalars['Float']['output'];
+  headingScale: Scalars['Float']['output'];
+  spacingUnit: Scalars['Float']['output'];
+  sectionSpacing: Scalars['Float']['output'];
+  cardRadius: Scalars['Float']['output'];
+  buttonRadius: Scalars['Float']['output'];
+  contentWidth: Scalars['Float']['output'];
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type NumberFilter = {
+  lt?: InputMaybe<Scalars['Float']['input']>;
+  lte?: InputMaybe<Scalars['Float']['input']>;
+  gte?: InputMaybe<Scalars['Float']['input']>;
+  gt?: InputMaybe<Scalars['Float']['input']>;
+  eq?: InputMaybe<Scalars['Float']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+};
+
+export type ThemeFilter = {
+  brand?: InputMaybe<StringFilter>;
+  accent?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  surface?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  secondaryText?: InputMaybe<StringFilter>;
+  headingFont?: InputMaybe<StringFilter>;
+  bodyFont?: InputMaybe<StringFilter>;
+  baseSize?: InputMaybe<NumberFilter>;
+  headingScale?: InputMaybe<NumberFilter>;
+  spacingUnit?: InputMaybe<NumberFilter>;
+  sectionSpacing?: InputMaybe<NumberFilter>;
+  cardRadius?: InputMaybe<NumberFilter>;
+  buttonRadius?: InputMaybe<NumberFilter>;
+  contentWidth?: InputMaybe<NumberFilter>;
+};
+
+export type ThemeConnectionEdges = {
+  __typename?: 'ThemeConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Theme>;
+};
+
+export type ThemeConnection = Connection & {
+  __typename?: 'ThemeConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<ThemeConnectionEdges>>>;
+};
+
+export type HomepageBlocksIntroLinks = {
+  __typename?: 'HomepageBlocksIntroLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type HomepageBlocksIntro = {
+  __typename?: 'HomepageBlocksIntro';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  links?: Maybe<Array<Maybe<HomepageBlocksIntroLinks>>>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksText = {
+  __typename?: 'HomepageBlocksText';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksImageTextLinks = {
+  __typename?: 'HomepageBlocksImageTextLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type HomepageBlocksImageText = {
+  __typename?: 'HomepageBlocksImageText';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  links?: Maybe<Array<Maybe<HomepageBlocksImageTextLinks>>>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksCardsItemsLink = {
+  __typename?: 'HomepageBlocksCardsItemsLink';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type HomepageBlocksCardsItems = {
+  __typename?: 'HomepageBlocksCardsItems';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  imageAlt?: Maybe<Scalars['String']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<HomepageBlocksCardsItemsLink>;
+};
+
+export type HomepageBlocksCards = {
+  __typename?: 'HomepageBlocksCards';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  columns?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<HomepageBlocksCardsItems>>>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksPointsItems = {
+  __typename?: 'HomepageBlocksPointsItems';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+};
+
+export type HomepageBlocksPoints = {
+  __typename?: 'HomepageBlocksPoints';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  layout?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<HomepageBlocksPointsItems>>>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksFaqItems = {
+  __typename?: 'HomepageBlocksFaqItems';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+};
+
+export type HomepageBlocksFaq = {
+  __typename?: 'HomepageBlocksFaq';
+  title?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<HomepageBlocksFaqItems>>>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksCtaLinks = {
+  __typename?: 'HomepageBlocksCtaLinks';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type HomepageBlocksCta = {
+  __typename?: 'HomepageBlocksCta';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  links?: Maybe<Array<Maybe<HomepageBlocksCtaLinks>>>;
+  layout?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocksContacts = {
+  __typename?: 'HomepageBlocksContacts';
+  title?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['RichText']['output']>;
+  visibleFields?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  showMap?: Maybe<Scalars['Boolean']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  background?: Maybe<Scalars['String']['output']>;
+  spacing?: Maybe<Scalars['String']['output']>;
+};
+
+export type HomepageBlocks = HomepageBlocksIntro | HomepageBlocksText | HomepageBlocksImageText | HomepageBlocksCards | HomepageBlocksPoints | HomepageBlocksFaq | HomepageBlocksCta | HomepageBlocksContacts;
+
+export type Homepage = Node & Document & {
+  __typename?: 'Homepage';
+  title: Scalars['String']['output'];
+  seoTitle?: Maybe<Scalars['String']['output']>;
+  seoDescription?: Maybe<Scalars['String']['output']>;
+  shareImage?: Maybe<Scalars['String']['output']>;
+  noIndex?: Maybe<Scalars['Boolean']['output']>;
+  blocks?: Maybe<Array<Maybe<HomepageBlocks>>>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type HomepageBlocksIntroLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksIntroFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  links?: InputMaybe<HomepageBlocksIntroLinksFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksTextFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksImageTextLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksImageTextFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  links?: InputMaybe<HomepageBlocksImageTextLinksFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksCardsItemsLinkFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksCardsItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  image?: InputMaybe<ImageFilter>;
+  imageAlt?: InputMaybe<StringFilter>;
+  icon?: InputMaybe<StringFilter>;
+  link?: InputMaybe<HomepageBlocksCardsItemsLinkFilter>;
+};
+
+export type HomepageBlocksCardsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  columns?: InputMaybe<StringFilter>;
+  items?: InputMaybe<HomepageBlocksCardsItemsFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksPointsItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type HomepageBlocksPointsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  layout?: InputMaybe<StringFilter>;
+  items?: InputMaybe<HomepageBlocksPointsItemsFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksFaqItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type HomepageBlocksFaqFilter = {
+  title?: InputMaybe<StringFilter>;
+  items?: InputMaybe<HomepageBlocksFaqItemsFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksCtaLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksCtaFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  links?: InputMaybe<HomepageBlocksCtaLinksFilter>;
+  layout?: InputMaybe<StringFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksContactsFilter = {
+  title?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+  visibleFields?: InputMaybe<StringFilter>;
+  showMap?: InputMaybe<BooleanFilter>;
+  id?: InputMaybe<StringFilter>;
+  background?: InputMaybe<StringFilter>;
+  spacing?: InputMaybe<StringFilter>;
+};
+
+export type HomepageBlocksFilter = {
+  intro?: InputMaybe<HomepageBlocksIntroFilter>;
+  text?: InputMaybe<HomepageBlocksTextFilter>;
+  imageText?: InputMaybe<HomepageBlocksImageTextFilter>;
+  cards?: InputMaybe<HomepageBlocksCardsFilter>;
+  points?: InputMaybe<HomepageBlocksPointsFilter>;
+  faq?: InputMaybe<HomepageBlocksFaqFilter>;
+  cta?: InputMaybe<HomepageBlocksCtaFilter>;
+  contacts?: InputMaybe<HomepageBlocksContactsFilter>;
 };
 
 export type HomepageFilter = {
-  hero?: InputMaybe<HomepageHeroFilter>;
-  chiSono?: InputMaybe<HomepageChiSonoFilter>;
-  servizi?: InputMaybe<HomepageServiziFilter>;
-  contatti?: InputMaybe<HomepageContattiFilter>;
+  title?: InputMaybe<StringFilter>;
+  seoTitle?: InputMaybe<StringFilter>;
+  seoDescription?: InputMaybe<StringFilter>;
+  shareImage?: InputMaybe<ImageFilter>;
+  noIndex?: InputMaybe<BooleanFilter>;
+  blocks?: InputMaybe<HomepageBlocksFilter>;
 };
 
 export type HomepageConnectionEdges = {
@@ -411,6 +1069,12 @@ export type Mutation = {
   deleteDocument: DocumentNode;
   createDocument: DocumentNode;
   createFolder: DocumentNode;
+  updatePage: Page;
+  createPage: Page;
+  updateSite: Site;
+  createSite: Site;
+  updateTheme: Theme;
+  createTheme: Theme;
   updateHomepage: Homepage;
   createHomepage: Homepage;
   updatePost: Post;
@@ -451,6 +1115,42 @@ export type MutationCreateFolderArgs = {
 };
 
 
+export type MutationUpdatePageArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PageMutation;
+};
+
+
+export type MutationCreatePageArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PageMutation;
+};
+
+
+export type MutationUpdateSiteArgs = {
+  relativePath: Scalars['String']['input'];
+  params: SiteMutation;
+};
+
+
+export type MutationCreateSiteArgs = {
+  relativePath: Scalars['String']['input'];
+  params: SiteMutation;
+};
+
+
+export type MutationUpdateThemeArgs = {
+  relativePath: Scalars['String']['input'];
+  params: ThemeMutation;
+};
+
+
+export type MutationCreateThemeArgs = {
+  relativePath: Scalars['String']['input'];
+  params: ThemeMutation;
+};
+
+
 export type MutationUpdateHomepageArgs = {
   relativePath: Scalars['String']['input'];
   params: HomepageMutation;
@@ -475,80 +1175,351 @@ export type MutationCreatePostArgs = {
 };
 
 export type DocumentUpdateMutation = {
+  page?: InputMaybe<PageMutation>;
+  site?: InputMaybe<SiteMutation>;
+  theme?: InputMaybe<ThemeMutation>;
   homepage?: InputMaybe<HomepageMutation>;
   post?: InputMaybe<PostMutation>;
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type DocumentMutation = {
+  page?: InputMaybe<PageMutation>;
+  site?: InputMaybe<SiteMutation>;
+  theme?: InputMaybe<ThemeMutation>;
   homepage?: InputMaybe<HomepageMutation>;
   post?: InputMaybe<PostMutation>;
 };
 
-export type HomepageHeroMutation = {
-  name?: InputMaybe<Scalars['String']['input']>;
-  surname?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['RichText']['input']>;
-  ctaPrimary?: InputMaybe<Scalars['String']['input']>;
-  ctaSecondary?: InputMaybe<Scalars['String']['input']>;
-  heroIcon?: InputMaybe<Scalars['String']['input']>;
+export type PageBlocksIntroLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type HomepageChiSonoFeaturesMutation = {
+export type PageBlocksIntroMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  icon?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type HomepageChiSonoMutation = {
-  title?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['RichText']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
-  features?: InputMaybe<Array<InputMaybe<HomepageChiSonoFeaturesMutation>>>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  links?: InputMaybe<Array<InputMaybe<PageBlocksIntroLinksMutation>>>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type HomepageServiziServicesMutation = {
+export type PageBlocksTextMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksImageTextLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksImageTextMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  links?: InputMaybe<Array<InputMaybe<PageBlocksImageTextLinksMutation>>>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksCardsItemsLinkMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksCardsItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<Scalars['String']['input']>;
-  features?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  link?: InputMaybe<PageBlocksCardsItemsLinkMutation>;
 };
 
-export type HomepageServiziMutation = {
+export type PageBlocksCardsMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['RichText']['input']>;
-  services?: InputMaybe<Array<InputMaybe<HomepageServiziServicesMutation>>>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  columns?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<PageBlocksCardsItemsMutation>>>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type HomepageContattiZonesListMutation = {
+export type PageBlocksPointsItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+};
+
+export type PageBlocksPointsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<PageBlocksPointsItemsMutation>>>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksFaqItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+};
+
+export type PageBlocksFaqMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<PageBlocksFaqItemsMutation>>>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksCtaLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksCtaMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  links?: InputMaybe<Array<InputMaybe<PageBlocksCtaLinksMutation>>>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksContactsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  visibleFields?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  showMap?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PageBlocksMutation = {
+  intro?: InputMaybe<PageBlocksIntroMutation>;
+  text?: InputMaybe<PageBlocksTextMutation>;
+  imageText?: InputMaybe<PageBlocksImageTextMutation>;
+  cards?: InputMaybe<PageBlocksCardsMutation>;
+  points?: InputMaybe<PageBlocksPointsMutation>;
+  faq?: InputMaybe<PageBlocksFaqMutation>;
+  cta?: InputMaybe<PageBlocksCtaMutation>;
+  contacts?: InputMaybe<PageBlocksContactsMutation>;
+};
+
+export type PageMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  seoTitle?: InputMaybe<Scalars['String']['input']>;
+  seoDescription?: InputMaybe<Scalars['String']['input']>;
+  shareImage?: InputMaybe<Scalars['String']['input']>;
+  noIndex?: InputMaybe<Scalars['Boolean']['input']>;
+  blocks?: InputMaybe<Array<InputMaybe<PageBlocksMutation>>>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SiteNavigationMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SiteFooterLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SiteSocialsMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SiteMutation = {
   name?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type HomepageContattiMutation = {
-  title?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  address?: InputMaybe<Scalars['String']['input']>;
-  phone?: InputMaybe<Scalars['String']['input']>;
+  logo?: InputMaybe<Scalars['String']['input']>;
+  tagline?: InputMaybe<Scalars['String']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
+  phone?: InputMaybe<Scalars['String']['input']>;
+  address?: InputMaybe<Scalars['String']['input']>;
   workingHours?: InputMaybe<Scalars['String']['input']>;
   mapUrl?: InputMaybe<Scalars['String']['input']>;
-  zonesTitle?: InputMaybe<Scalars['String']['input']>;
-  zonesDescription?: InputMaybe<Scalars['String']['input']>;
-  zonesList?: InputMaybe<Array<InputMaybe<HomepageContattiZonesListMutation>>>;
-  appointmentTitle?: InputMaybe<Scalars['String']['input']>;
-  appointmentDescription?: InputMaybe<Scalars['String']['input']>;
-  callButtonText?: InputMaybe<Scalars['String']['input']>;
-  emailButtonText?: InputMaybe<Scalars['String']['input']>;
+  navigation?: InputMaybe<Array<InputMaybe<SiteNavigationMutation>>>;
+  footerLinks?: InputMaybe<Array<InputMaybe<SiteFooterLinksMutation>>>;
+  socials?: InputMaybe<Array<InputMaybe<SiteSocialsMutation>>>;
+  seoTitle?: InputMaybe<Scalars['String']['input']>;
+  seoDescription?: InputMaybe<Scalars['String']['input']>;
+  shareImage?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ThemeMutation = {
+  brand?: InputMaybe<Scalars['String']['input']>;
+  accent?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  surface?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  secondaryText?: InputMaybe<Scalars['String']['input']>;
+  headingFont?: InputMaybe<Scalars['String']['input']>;
+  bodyFont?: InputMaybe<Scalars['String']['input']>;
+  baseSize?: InputMaybe<Scalars['Float']['input']>;
+  headingScale?: InputMaybe<Scalars['Float']['input']>;
+  spacingUnit?: InputMaybe<Scalars['Float']['input']>;
+  sectionSpacing?: InputMaybe<Scalars['Float']['input']>;
+  cardRadius?: InputMaybe<Scalars['Float']['input']>;
+  buttonRadius?: InputMaybe<Scalars['Float']['input']>;
+  contentWidth?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type HomepageBlocksIntroLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksIntroMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  links?: InputMaybe<Array<InputMaybe<HomepageBlocksIntroLinksMutation>>>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksTextMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksImageTextLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksImageTextMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  links?: InputMaybe<Array<InputMaybe<HomepageBlocksImageTextLinksMutation>>>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksCardsItemsLinkMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksCardsItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  imageAlt?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+  link?: InputMaybe<HomepageBlocksCardsItemsLinkMutation>;
+};
+
+export type HomepageBlocksCardsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  columns?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<HomepageBlocksCardsItemsMutation>>>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksPointsItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+};
+
+export type HomepageBlocksPointsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<HomepageBlocksPointsItemsMutation>>>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksFaqItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+};
+
+export type HomepageBlocksFaqMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<HomepageBlocksFaqItemsMutation>>>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksCtaLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksCtaMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  links?: InputMaybe<Array<InputMaybe<HomepageBlocksCtaLinksMutation>>>;
+  layout?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksContactsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['RichText']['input']>;
+  visibleFields?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  showMap?: InputMaybe<Scalars['Boolean']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  background?: InputMaybe<Scalars['String']['input']>;
+  spacing?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type HomepageBlocksMutation = {
+  intro?: InputMaybe<HomepageBlocksIntroMutation>;
+  text?: InputMaybe<HomepageBlocksTextMutation>;
+  imageText?: InputMaybe<HomepageBlocksImageTextMutation>;
+  cards?: InputMaybe<HomepageBlocksCardsMutation>;
+  points?: InputMaybe<HomepageBlocksPointsMutation>;
+  faq?: InputMaybe<HomepageBlocksFaqMutation>;
+  cta?: InputMaybe<HomepageBlocksCtaMutation>;
+  contacts?: InputMaybe<HomepageBlocksContactsMutation>;
 };
 
 export type HomepageMutation = {
-  hero?: InputMaybe<HomepageHeroMutation>;
-  chiSono?: InputMaybe<HomepageChiSonoMutation>;
-  servizi?: InputMaybe<HomepageServiziMutation>;
-  contatti?: InputMaybe<HomepageContattiMutation>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  seoTitle?: InputMaybe<Scalars['String']['input']>;
+  seoDescription?: InputMaybe<Scalars['String']['input']>;
+  shareImage?: InputMaybe<Scalars['String']['input']>;
+  noIndex?: InputMaybe<Scalars['Boolean']['input']>;
+  blocks?: InputMaybe<Array<InputMaybe<HomepageBlocksMutation>>>;
 };
 
 export type PostMutation = {
@@ -567,12 +1538,6 @@ export type StringFilter = {
   in?: Array<string | null | undefined> | null | undefined;
 };
 
-export type RichTextFilter = {
-  startsWith?: string | null | undefined;
-  eq?: string | null | undefined;
-  exists?: boolean | null | undefined;
-};
-
 export type ImageFilter = {
   startsWith?: string | null | undefined;
   eq?: string | null | undefined;
@@ -580,70 +1545,356 @@ export type ImageFilter = {
   in?: Array<string | null | undefined> | null | undefined;
 };
 
-export type HomepageHeroFilter = {
-  name?: StringFilter | null | undefined;
-  surname?: StringFilter | null | undefined;
-  title?: StringFilter | null | undefined;
-  subtitle?: StringFilter | null | undefined;
-  description?: RichTextFilter | null | undefined;
-  ctaPrimary?: StringFilter | null | undefined;
-  ctaSecondary?: StringFilter | null | undefined;
-  heroIcon?: ImageFilter | null | undefined;
+export type BooleanFilter = {
+  eq?: boolean | null | undefined;
+  exists?: boolean | null | undefined;
 };
 
-export type HomepageChiSonoFeaturesFilter = {
-  title?: StringFilter | null | undefined;
-  description?: StringFilter | null | undefined;
-  icon?: StringFilter | null | undefined;
+export type RichTextFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
 };
 
-export type HomepageChiSonoFilter = {
+export type PageBlocksIntroLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type PageBlocksIntroFilter = {
   title?: StringFilter | null | undefined;
-  description?: RichTextFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
   image?: ImageFilter | null | undefined;
-  features?: HomepageChiSonoFeaturesFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  links?: PageBlocksIntroLinksFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
 };
 
-export type HomepageServiziServicesFilter = {
+export type PageBlocksTextFilter = {
   title?: StringFilter | null | undefined;
-  description?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type PageBlocksImageTextLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type PageBlocksImageTextFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  links?: PageBlocksImageTextLinksFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCardsItemsLinkFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCardsItemsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
   icon?: StringFilter | null | undefined;
-  features?: StringFilter | null | undefined;
+  link?: PageBlocksCardsItemsLinkFilter | null | undefined;
 };
 
-export type HomepageServiziFilter = {
+export type PageBlocksCardsFilter = {
   title?: StringFilter | null | undefined;
-  subtitle?: StringFilter | null | undefined;
-  description?: RichTextFilter | null | undefined;
-  services?: HomepageServiziServicesFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  columns?: StringFilter | null | undefined;
+  items?: PageBlocksCardsItemsFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
 };
 
-export type HomepageContattiZonesListFilter = {
+export type PageBlocksPointsItemsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+};
+
+export type PageBlocksPointsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  items?: PageBlocksPointsItemsFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type PageBlocksFaqItemsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+};
+
+export type PageBlocksFaqFilter = {
+  title?: StringFilter | null | undefined;
+  items?: PageBlocksFaqItemsFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCtaLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCtaFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  links?: PageBlocksCtaLinksFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type PageBlocksContactsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  visibleFields?: StringFilter | null | undefined;
+  showMap?: BooleanFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type PageBlocksFilter = {
+  intro?: PageBlocksIntroFilter | null | undefined;
+  text?: PageBlocksTextFilter | null | undefined;
+  imageText?: PageBlocksImageTextFilter | null | undefined;
+  cards?: PageBlocksCardsFilter | null | undefined;
+  points?: PageBlocksPointsFilter | null | undefined;
+  faq?: PageBlocksFaqFilter | null | undefined;
+  cta?: PageBlocksCtaFilter | null | undefined;
+  contacts?: PageBlocksContactsFilter | null | undefined;
+};
+
+export type PageFilter = {
+  title?: StringFilter | null | undefined;
+  seoTitle?: StringFilter | null | undefined;
+  seoDescription?: StringFilter | null | undefined;
+  shareImage?: ImageFilter | null | undefined;
+  noIndex?: BooleanFilter | null | undefined;
+  blocks?: PageBlocksFilter | null | undefined;
+  slug?: StringFilter | null | undefined;
+};
+
+export type SiteNavigationFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type SiteFooterLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type SiteSocialsFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type SiteFilter = {
   name?: StringFilter | null | undefined;
-};
-
-export type HomepageContattiFilter = {
-  title?: StringFilter | null | undefined;
-  description?: StringFilter | null | undefined;
-  address?: StringFilter | null | undefined;
-  phone?: StringFilter | null | undefined;
+  logo?: ImageFilter | null | undefined;
+  tagline?: StringFilter | null | undefined;
   email?: StringFilter | null | undefined;
+  phone?: StringFilter | null | undefined;
+  address?: StringFilter | null | undefined;
   workingHours?: StringFilter | null | undefined;
   mapUrl?: StringFilter | null | undefined;
-  zonesTitle?: StringFilter | null | undefined;
-  zonesDescription?: StringFilter | null | undefined;
-  zonesList?: HomepageContattiZonesListFilter | null | undefined;
-  appointmentTitle?: StringFilter | null | undefined;
-  appointmentDescription?: StringFilter | null | undefined;
-  callButtonText?: StringFilter | null | undefined;
-  emailButtonText?: StringFilter | null | undefined;
+  navigation?: SiteNavigationFilter | null | undefined;
+  footerLinks?: SiteFooterLinksFilter | null | undefined;
+  socials?: SiteSocialsFilter | null | undefined;
+  seoTitle?: StringFilter | null | undefined;
+  seoDescription?: StringFilter | null | undefined;
+  shareImage?: ImageFilter | null | undefined;
+};
+
+export type NumberFilter = {
+  lt?: number | null | undefined;
+  lte?: number | null | undefined;
+  gte?: number | null | undefined;
+  gt?: number | null | undefined;
+  eq?: number | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<number | null | undefined> | null | undefined;
+};
+
+export type ThemeFilter = {
+  brand?: StringFilter | null | undefined;
+  accent?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  surface?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+  secondaryText?: StringFilter | null | undefined;
+  headingFont?: StringFilter | null | undefined;
+  bodyFont?: StringFilter | null | undefined;
+  baseSize?: NumberFilter | null | undefined;
+  headingScale?: NumberFilter | null | undefined;
+  spacingUnit?: NumberFilter | null | undefined;
+  sectionSpacing?: NumberFilter | null | undefined;
+  cardRadius?: NumberFilter | null | undefined;
+  buttonRadius?: NumberFilter | null | undefined;
+  contentWidth?: NumberFilter | null | undefined;
+};
+
+export type HomepageBlocksIntroLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksIntroFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  links?: HomepageBlocksIntroLinksFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksTextFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksImageTextLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksImageTextFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  links?: HomepageBlocksImageTextLinksFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksCardsItemsLinkFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksCardsItemsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  image?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  icon?: StringFilter | null | undefined;
+  link?: HomepageBlocksCardsItemsLinkFilter | null | undefined;
+};
+
+export type HomepageBlocksCardsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  columns?: StringFilter | null | undefined;
+  items?: HomepageBlocksCardsItemsFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksPointsItemsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+};
+
+export type HomepageBlocksPointsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  items?: HomepageBlocksPointsItemsFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksFaqItemsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+};
+
+export type HomepageBlocksFaqFilter = {
+  title?: StringFilter | null | undefined;
+  items?: HomepageBlocksFaqItemsFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksCtaLinksFilter = {
+  label?: StringFilter | null | undefined;
+  url?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksCtaFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  links?: HomepageBlocksCtaLinksFilter | null | undefined;
+  layout?: StringFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksContactsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: RichTextFilter | null | undefined;
+  visibleFields?: StringFilter | null | undefined;
+  showMap?: BooleanFilter | null | undefined;
+  id?: StringFilter | null | undefined;
+  background?: StringFilter | null | undefined;
+  spacing?: StringFilter | null | undefined;
+};
+
+export type HomepageBlocksFilter = {
+  intro?: HomepageBlocksIntroFilter | null | undefined;
+  text?: HomepageBlocksTextFilter | null | undefined;
+  imageText?: HomepageBlocksImageTextFilter | null | undefined;
+  cards?: HomepageBlocksCardsFilter | null | undefined;
+  points?: HomepageBlocksPointsFilter | null | undefined;
+  faq?: HomepageBlocksFaqFilter | null | undefined;
+  cta?: HomepageBlocksCtaFilter | null | undefined;
+  contacts?: HomepageBlocksContactsFilter | null | undefined;
 };
 
 export type HomepageFilter = {
-  hero?: HomepageHeroFilter | null | undefined;
-  chiSono?: HomepageChiSonoFilter | null | undefined;
-  servizi?: HomepageServiziFilter | null | undefined;
-  contatti?: HomepageContattiFilter | null | undefined;
+  title?: StringFilter | null | undefined;
+  seoTitle?: StringFilter | null | undefined;
+  seoDescription?: StringFilter | null | undefined;
+  shareImage?: ImageFilter | null | undefined;
+  noIndex?: BooleanFilter | null | undefined;
+  blocks?: HomepageBlocksFilter | null | undefined;
 };
 
 export type DatetimeFilter = {
@@ -663,16 +1914,124 @@ export type PostFilter = {
   body?: RichTextFilter | null | undefined;
 };
 
-export type HomepagePartsFragment = { __typename: 'Homepage', hero: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: TinaMarkdownContent, ctaPrimary: string, ctaSecondary: string, heroIcon: string | null } | null, chiSono: { __typename: 'HomepageChiSono', title: string, description: TinaMarkdownContent, image: string | null, features: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon: string | null } | null> | null } | null, servizi: { __typename: 'HomepageServizi', title: string, subtitle: string | null, description: TinaMarkdownContent | null, services: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features: Array<string | null> | null } | null> | null } | null, contatti: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null };
+export type PagePartsFragment = { __typename: 'Page', title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, slug: string, blocks: Array<
+    | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, url: string } | null> | null }
+    | { __typename: 'PageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
+    | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, url: string } | null> | null }
+    | { __typename: 'PageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'PageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
+    | { __typename: 'PageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+    | { __typename: 'PageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+    | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, url: string } | null> | null }
+    | { __typename: 'PageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
+   | null> | null };
+
+export type SitePartsFragment = { __typename: 'Site', name: string, logo: string, tagline: string | null, email: string, phone: string, address: string, workingHours: string, mapUrl: string | null, seoTitle: string, seoDescription: string, shareImage: string | null, navigation: Array<{ __typename: 'SiteNavigation', label: string, url: string } | null> | null, footerLinks: Array<{ __typename: 'SiteFooterLinks', label: string, url: string } | null> | null, socials: Array<{ __typename: 'SiteSocials', label: string, url: string } | null> | null };
+
+export type ThemePartsFragment = { __typename: 'Theme', brand: string, accent: string, background: string, surface: string, text: string, secondaryText: string, headingFont: string, bodyFont: string, baseSize: number, headingScale: number, spacingUnit: number, sectionSpacing: number, cardRadius: number, buttonRadius: number, contentWidth: number };
+
+export type HomepagePartsFragment = { __typename: 'Homepage', title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, blocks: Array<
+    | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, url: string } | null> | null }
+    | { __typename: 'HomepageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
+    | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, url: string } | null> | null }
+    | { __typename: 'HomepageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'HomepageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
+    | { __typename: 'HomepageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+    | { __typename: 'HomepageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+    | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, url: string } | null> | null }
+    | { __typename: 'HomepageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
+   | null> | null };
 
 export type PostPartsFragment = { __typename: 'Post', title: string, tags: Array<string | null> | null, date: string, excerpt: string | null, coverImage: string | null, body: TinaMarkdownContent | null };
+
+export type PageQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type PageQuery = { page: { __typename: 'Page', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, slug: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
+      | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, url: string } | null> | null }
+      | { __typename: 'PageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
+      | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, url: string } | null> | null }
+      | { __typename: 'PageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'PageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
+      | { __typename: 'PageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+      | { __typename: 'PageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+      | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, url: string } | null> | null }
+      | { __typename: 'PageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
+     | null> | null } };
+
+export type PageConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: PageFilter | null | undefined;
+}>;
+
+
+export type PageConnectionQuery = { pageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Page', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, slug: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
+          | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, url: string } | null> | null }
+          | { __typename: 'PageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
+          | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, url: string } | null> | null }
+          | { __typename: 'PageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'PageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
+          | { __typename: 'PageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+          | { __typename: 'PageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+          | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, url: string } | null> | null }
+          | { __typename: 'PageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
+         | null> | null } | null } | null> | null } };
+
+export type SiteQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type SiteQuery = { site: { __typename: 'Site', id: string, name: string, logo: string, tagline: string | null, email: string, phone: string, address: string, workingHours: string, mapUrl: string | null, seoTitle: string, seoDescription: string, shareImage: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, navigation: Array<{ __typename: 'SiteNavigation', label: string, url: string } | null> | null, footerLinks: Array<{ __typename: 'SiteFooterLinks', label: string, url: string } | null> | null, socials: Array<{ __typename: 'SiteSocials', label: string, url: string } | null> | null } };
+
+export type SiteConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: SiteFilter | null | undefined;
+}>;
+
+
+export type SiteConnectionQuery = { siteConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Site', id: string, name: string, logo: string, tagline: string | null, email: string, phone: string, address: string, workingHours: string, mapUrl: string | null, seoTitle: string, seoDescription: string, shareImage: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, navigation: Array<{ __typename: 'SiteNavigation', label: string, url: string } | null> | null, footerLinks: Array<{ __typename: 'SiteFooterLinks', label: string, url: string } | null> | null, socials: Array<{ __typename: 'SiteSocials', label: string, url: string } | null> | null } | null } | null> | null } };
+
+export type ThemeQueryVariables = Exact<{
+  relativePath: string;
+}>;
+
+
+export type ThemeQuery = { theme: { __typename: 'Theme', id: string, brand: string, accent: string, background: string, surface: string, text: string, secondaryText: string, headingFont: string, bodyFont: string, baseSize: number, headingScale: number, spacingUnit: number, sectionSpacing: number, cardRadius: number, buttonRadius: number, contentWidth: number, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+
+export type ThemeConnectionQueryVariables = Exact<{
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: ThemeFilter | null | undefined;
+}>;
+
+
+export type ThemeConnectionQuery = { themeConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Theme', id: string, brand: string, accent: string, background: string, surface: string, text: string, secondaryText: string, headingFont: string, bodyFont: string, baseSize: number, headingScale: number, spacingUnit: number, sectionSpacing: number, cardRadius: number, buttonRadius: number, contentWidth: number, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export type HomepageQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type HomepageQuery = { homepage: { __typename: 'Homepage', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: TinaMarkdownContent, ctaPrimary: string, ctaSecondary: string, heroIcon: string | null } | null, chiSono: { __typename: 'HomepageChiSono', title: string, description: TinaMarkdownContent, image: string | null, features: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon: string | null } | null> | null } | null, servizi: { __typename: 'HomepageServizi', title: string, subtitle: string | null, description: TinaMarkdownContent | null, services: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features: Array<string | null> | null } | null> | null } | null, contatti: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null } };
+export type HomepageQuery = { homepage: { __typename: 'Homepage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
+      | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, url: string } | null> | null }
+      | { __typename: 'HomepageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
+      | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, url: string } | null> | null }
+      | { __typename: 'HomepageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'HomepageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
+      | { __typename: 'HomepageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+      | { __typename: 'HomepageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+      | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, url: string } | null> | null }
+      | { __typename: 'HomepageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
+     | null> | null } };
 
 export type HomepageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -684,7 +2043,16 @@ export type HomepageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type HomepageConnectionQuery = { homepageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Homepage', id: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, hero: { __typename: 'HomepageHero', name: string, surname: string, title: string, subtitle: string, description: TinaMarkdownContent, ctaPrimary: string, ctaSecondary: string, heroIcon: string | null } | null, chiSono: { __typename: 'HomepageChiSono', title: string, description: TinaMarkdownContent, image: string | null, features: Array<{ __typename: 'HomepageChiSonoFeatures', title: string, description: string, icon: string | null } | null> | null } | null, servizi: { __typename: 'HomepageServizi', title: string, subtitle: string | null, description: TinaMarkdownContent | null, services: Array<{ __typename: 'HomepageServiziServices', title: string, description: string, icon: string, features: Array<string | null> | null } | null> | null } | null, contatti: { __typename: 'HomepageContatti', title: string, description: string, address: string, phone: string, email: string, workingHours: string, mapUrl: string, zonesTitle: string, zonesDescription: string, appointmentTitle: string, appointmentDescription: string, callButtonText: string, emailButtonText: string, zonesList: Array<{ __typename: 'HomepageContattiZonesList', name: string } | null> | null } | null } | null } | null> | null } };
+export type HomepageConnectionQuery = { homepageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Homepage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
+          | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, url: string } | null> | null }
+          | { __typename: 'HomepageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
+          | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, url: string } | null> | null }
+          | { __typename: 'HomepageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'HomepageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
+          | { __typename: 'HomepageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+          | { __typename: 'HomepageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
+          | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, url: string } | null> | null }
+          | { __typename: 'HomepageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
+         | null> | null } | null } | null> | null } };
 
 export type PostQueryVariables = Exact<{
   relativePath: string;
@@ -705,64 +2073,291 @@ export type PostConnectionQueryVariables = Exact<{
 
 export type PostConnectionQuery = { postConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Post', id: string, title: string, tags: Array<string | null> | null, date: string, excerpt: string | null, coverImage: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
+export const PagePartsFragmentDoc = gql`
+    fragment PageParts on Page {
+  __typename
+  title
+  seoTitle
+  seoDescription
+  shareImage
+  noIndex
+  blocks {
+    __typename
+    ... on PageBlocksIntro {
+      title
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksText {
+      title
+      body
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksImageText {
+      title
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksCards {
+      title
+      body
+      columns
+      items {
+        __typename
+        title
+        body
+        image
+        imageAlt
+        icon
+        link {
+          __typename
+          label
+          url
+        }
+      }
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksPoints {
+      title
+      body
+      layout
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksFaq {
+      title
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksCta {
+      title
+      body
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on PageBlocksContacts {
+      title
+      body
+      visibleFields
+      showMap
+      id
+      background
+      spacing
+    }
+  }
+  slug
+}
+    `;
+export const SitePartsFragmentDoc = gql`
+    fragment SiteParts on Site {
+  __typename
+  name
+  logo
+  tagline
+  email
+  phone
+  address
+  workingHours
+  mapUrl
+  navigation {
+    __typename
+    label
+    url
+  }
+  footerLinks {
+    __typename
+    label
+    url
+  }
+  socials {
+    __typename
+    label
+    url
+  }
+  seoTitle
+  seoDescription
+  shareImage
+}
+    `;
+export const ThemePartsFragmentDoc = gql`
+    fragment ThemeParts on Theme {
+  __typename
+  brand
+  accent
+  background
+  surface
+  text
+  secondaryText
+  headingFont
+  bodyFont
+  baseSize
+  headingScale
+  spacingUnit
+  sectionSpacing
+  cardRadius
+  buttonRadius
+  contentWidth
+}
+    `;
 export const HomepagePartsFragmentDoc = gql`
     fragment HomepageParts on Homepage {
   __typename
-  hero {
+  title
+  seoTitle
+  seoDescription
+  shareImage
+  noIndex
+  blocks {
     __typename
-    name
-    surname
-    title
-    subtitle
-    description
-    ctaPrimary
-    ctaSecondary
-    heroIcon
-  }
-  chiSono {
-    __typename
-    title
-    description
-    image
-    features {
-      __typename
+    ... on HomepageBlocksIntro {
       title
-      description
-      icon
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
     }
-  }
-  servizi {
-    __typename
-    title
-    subtitle
-    description
-    services {
-      __typename
+    ... on HomepageBlocksText {
       title
-      description
-      icon
-      features
+      body
+      layout
+      id
+      background
+      spacing
     }
-  }
-  contatti {
-    __typename
-    title
-    description
-    address
-    phone
-    email
-    workingHours
-    mapUrl
-    zonesTitle
-    zonesDescription
-    zonesList {
-      __typename
-      name
+    ... on HomepageBlocksImageText {
+      title
+      body
+      image
+      imageAlt
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
     }
-    appointmentTitle
-    appointmentDescription
-    callButtonText
-    emailButtonText
+    ... on HomepageBlocksCards {
+      title
+      body
+      columns
+      items {
+        __typename
+        title
+        body
+        image
+        imageAlt
+        icon
+        link {
+          __typename
+          label
+          url
+        }
+      }
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksPoints {
+      title
+      body
+      layout
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksFaq {
+      title
+      items {
+        __typename
+        title
+        body
+      }
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksCta {
+      title
+      body
+      links {
+        __typename
+        label
+        url
+      }
+      layout
+      id
+      background
+      spacing
+    }
+    ... on HomepageBlocksContacts {
+      title
+      body
+      visibleFields
+      showMap
+      id
+      background
+      spacing
+    }
   }
 }
     `;
@@ -777,6 +2372,177 @@ export const PostPartsFragmentDoc = gql`
   body
 }
     `;
+export const PageDocument = gql`
+    query page($relativePath: String!) {
+  page(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PageParts
+  }
+}
+    ${PagePartsFragmentDoc}`;
+export const PageConnectionDocument = gql`
+    query pageConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PageFilter) {
+  pageConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PageParts
+      }
+    }
+  }
+}
+    ${PagePartsFragmentDoc}`;
+export const SiteDocument = gql`
+    query site($relativePath: String!) {
+  site(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...SiteParts
+  }
+}
+    ${SitePartsFragmentDoc}`;
+export const SiteConnectionDocument = gql`
+    query siteConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: SiteFilter) {
+  siteConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...SiteParts
+      }
+    }
+  }
+}
+    ${SitePartsFragmentDoc}`;
+export const ThemeDocument = gql`
+    query theme($relativePath: String!) {
+  theme(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...ThemeParts
+  }
+}
+    ${ThemePartsFragmentDoc}`;
+export const ThemeConnectionDocument = gql`
+    query themeConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: ThemeFilter) {
+  themeConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...ThemeParts
+      }
+    }
+  }
+}
+    ${ThemePartsFragmentDoc}`;
 export const HomepageDocument = gql`
     query homepage($relativePath: String!) {
   homepage(relativePath: $relativePath) {
@@ -894,7 +2660,25 @@ export const PostConnectionDocument = gql`
 export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R>
   export function getSdk<C>(requester: Requester<C>) {
     return {
-      homepage(variables: HomepageQueryVariables, options?: C): Promise<{data: HomepageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HomepageQueryVariables, query: string}> {
+      page(variables: PageQueryVariables, options?: C): Promise<{data: PageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageQueryVariables, query: string}> {
+        return requester<{data: PageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageQueryVariables, query: string}, PageQueryVariables>(PageDocument, variables, options);
+      },
+    pageConnection(variables?: PageConnectionQueryVariables, options?: C): Promise<{data: PageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageConnectionQueryVariables, query: string}> {
+        return requester<{data: PageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PageConnectionQueryVariables, query: string}, PageConnectionQueryVariables>(PageConnectionDocument, variables, options);
+      },
+    site(variables: SiteQueryVariables, options?: C): Promise<{data: SiteQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SiteQueryVariables, query: string}> {
+        return requester<{data: SiteQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SiteQueryVariables, query: string}, SiteQueryVariables>(SiteDocument, variables, options);
+      },
+    siteConnection(variables?: SiteConnectionQueryVariables, options?: C): Promise<{data: SiteConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SiteConnectionQueryVariables, query: string}> {
+        return requester<{data: SiteConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SiteConnectionQueryVariables, query: string}, SiteConnectionQueryVariables>(SiteConnectionDocument, variables, options);
+      },
+    theme(variables: ThemeQueryVariables, options?: C): Promise<{data: ThemeQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ThemeQueryVariables, query: string}> {
+        return requester<{data: ThemeQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ThemeQueryVariables, query: string}, ThemeQueryVariables>(ThemeDocument, variables, options);
+      },
+    themeConnection(variables?: ThemeConnectionQueryVariables, options?: C): Promise<{data: ThemeConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ThemeConnectionQueryVariables, query: string}> {
+        return requester<{data: ThemeConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: ThemeConnectionQueryVariables, query: string}, ThemeConnectionQueryVariables>(ThemeConnectionDocument, variables, options);
+      },
+    homepage(variables: HomepageQueryVariables, options?: C): Promise<{data: HomepageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HomepageQueryVariables, query: string}> {
         return requester<{data: HomepageQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HomepageQueryVariables, query: string}, HomepageQueryVariables>(HomepageDocument, variables, options);
       },
     homepageConnection(variables?: HomepageConnectionQueryVariables, options?: C): Promise<{data: HomepageConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: HomepageConnectionQueryVariables, query: string}> {
