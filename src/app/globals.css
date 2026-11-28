@@ -92,3 +92,256 @@ h1,h2,h3,h4,h5,h6 {font-family:var(--editorial-headingFont);}
 p, span, a, li, td, th, label, input, textarea, button, select, option {
   font-family: inherit;
 }
+
+
+/* ==================================================
+   STUDIO FULMINIS - PREMIUM EDITORIAL DESIGN
+   ================================================== */
+
+/* HEADER */
+
+.editorial-header {
+    background: var(--editorial-brand);
+    color: var(--editorial-background);
+    border-bottom: 1px solid var(--editorial-accent);
+}
+
+.editorial-header-inner {
+    min-height: 5rem;
+    gap: 1.5rem;
+}
+
+.editorial-brand {
+    color: var(--editorial-accent);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-shrink: 0;
+}
+
+.editorial-brand > img {
+    order: -1;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.editorial-brand strong {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+.editorial-brand small {
+    color: var(--editorial-background);
+    font-size: 0.8rem;
+    letter-spacing: 0.055em;
+}
+
+.editorial-header nav {
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.editorial-header nav a {
+    color: var(--editorial-background);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.editorial-header nav a:hover {
+    color: var(--editorial-accent);
+}
+
+.editorial-menu-toggle {
+    color: var(--editorial-background);
+}
+
+/* BUTTONS */
+
+.editorial-button {
+    background: var(--editorial-accent);
+    color: #141414;
+    font-weight: 700;
+    padding: 0.85em 1.4em;
+    border: 1px solid var(--editorial-accent);
+    transition: filter 0.2s ease,
+                transform 0.2s ease;
+}
+
+.editorial-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.editorial-links .editorial-button + .editorial-button {
+    background: transparent;
+    color: var(--editorial-brand);
+}
+
+.editorial-section[data-background="brand"]
+.editorial-links .editorial-button + .editorial-button {
+    color: var(--editorial-accent);
+}
+
+/* HERO */
+
+#hero {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+#hero .editorial-split {
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+#hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.5rem;
+}
+
+#hero .editorial-prose {
+    line-height: 1.65;
+}
+
+#hero[data-background="brand"] .editorial-prose strong {
+    color: var(--editorial-accent);
+}
+
+#hero .editorial-split > img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: var(--editorial-cardRadius);
+}
+
+/* COMMERCIAL CARDS */
+
+#soluzioni {
+    background: var(--editorial-surface);
+}
+
+#soluzioni > .editorial-container > h2 {
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+#soluzioni > .editorial-container > .editorial-prose {
+    text-align: center;
+    margin-inline: auto;
+    color: var(--editorial-secondaryText);
+}
+
+#soluzioni .editorial-grid {
+    gap: 1.5rem;
+    margin-top: 2rem;
+    align-items: stretch;
+}
+
+#soluzioni .editorial-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    background: var(--editorial-background);
+    border-radius: var(--editorial-cardRadius);
+    border: 1px solid #e5e5e5;
+    transition: box-shadow 0.25s ease,
+                transform 0.25s ease;
+}
+
+#soluzioni .editorial-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    transform: translateY(-3px);
+}
+
+#soluzioni .editorial-card > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+#soluzioni .editorial-card > h3 {
+    margin: 1.25rem 1.25rem 0.5rem;
+}
+
+#soluzioni .editorial-card > .editorial-prose {
+    margin-inline: 1.25rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: var(--editorial-secondaryText);
+}
+
+#soluzioni .editorial-card > a {
+    margin: auto 1.25rem 1.25rem;
+    padding-top: 0.5rem;
+    color: #806324;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#soluzioni .editorial-card > a:hover {
+    text-decoration: underline;
+}
+
+/* NAVIGATION ANCHORS */
+
+.editorial-section[id] {
+    scroll-margin-top: 6rem;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .editorial-header-inner {
+        min-height: 4rem;
+    }
+
+    .editorial-brand > img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .editorial-brand strong {
+        font-size: 1.1rem;
+    }
+
+    .editorial-header nav {
+        background: var(--editorial-brand);
+        border-bottom: 1px solid
+            var(--editorial-accent);
+    }
+
+    #hero {
+        padding-block: 2.5rem;
+    }
+
+    #hero .editorial-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    #hero h1 {
+        font-size: 2.35rem;
+    }
+
+    #hero .editorial-split > img {
+        max-height: 300px;
+    }
+
+    #soluzioni .editorial-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editorial-section[id] {
+        scroll-margin-top: 5rem;
+    }
+}
+
+/* END STUDIO FULMINIS PREMIUM DESIGN */
