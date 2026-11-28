@@ -160,6 +160,8 @@ Articles retain the separate Markdown collection and empty-blog behavior. `gray-
 
 ### Controlled theme coverage
 
+Theme colors use Tina's built-in color picker, with hexadecimal output and the existing six-digit validation. Click a color swatch to choose a value visually or enter its hex code; no custom editor widget is used.
+
 `content/settings/theme.json` controls six colors, bundled Siemens Sans/system/Georgia font choices, base size, heading scale, spacing unit/section spacing, card/button radii and content width. Numeric limits and six-digit hex values are checked both in native forms and at build time. Values map to actual CSS consumers; responsive layouts stay in code. Current defaults retain Siemens Sans, blue/green and the real studio assets.
 
 Full token coverage: block homepage, generic pages, header and footer. Shared body typography/background also reaches blog/privacy/cookie. Legacy route interiors, MePA banner and cookie controls retain their existing component-specific colors and spacing; those are not a fully theme-controlled redesign. No automatic contrast checker is included: editors must choose accessible colors.

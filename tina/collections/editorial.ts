@@ -93,6 +93,9 @@ export const themeCollection: Collection = {
       label,
       required: true,
       ui: {
+        component: "color",
+        colorFormat: "hex",
+        widget: "sketch",
         validate: (value) =>
           /^#[0-9a-f]{6}$/i.test(value ?? "")
             ? undefined

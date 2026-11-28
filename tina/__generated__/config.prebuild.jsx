@@ -307,6 +307,9 @@ var themeCollection = {
       label,
       required: true,
       ui: {
+        component: "color",
+        colorFormat: "hex",
+        widget: "sketch",
         validate: (value) => /^#[0-9a-f]{6}$/i.test(value ?? "") ? void 0 : "Usa # e sei cifre esadecimali"
       }
     })),
