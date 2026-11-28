@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "TINA_PUBLIC_IS_LOCAL=true tinacms dev -c \"next dev --turbopack\"",
     "build": "node scripts/with-env.mjs tinacms build && node scripts/with-env.mjs next build",
-    "build:static": "node scripts/with-env.mjs tinacms build --skip-cloud-checks --skip-indexing --skip-search-index && node scripts/with-env.mjs next build",
+    "build:static": "SKIP_ENV_FILES=true node scripts/with-env.mjs tinacms build --skip-cloud-checks --skip-indexing --skip-search-index && SKIP_ENV_FILES=true node scripts/with-env.mjs next build",
     "start": "next start",
     "lint": "next lint",
     "test": "node --test tests/*.test.mjs"
@@ -19,6 +19,7 @@
     "@tinacms/auth": "1.1.5",
     "@tinacms/cli": "4.0.5",
     "framer-motion": "^12.23.6",
+    "gray-matter": "^4.0.3",
     "lucide-react": "^0.525.0",
     "next": "15.4.8",
     "react": "19.1.0",
@@ -35,6 +36,7 @@
     "@types/node": "^20.19.9",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "15.4.8",
     "tailwindcss": "^4",

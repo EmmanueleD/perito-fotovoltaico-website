@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   env: {
-    TINA_PUBLIC_IS_LOCAL: 'false',
-    TINA_IS_LOCAL: 'false'
+    TINA_PUBLIC_IS_LOCAL: process.env.TINA_PUBLIC_IS_LOCAL || 'false',
+    TINA_IS_LOCAL: process.env.TINA_PUBLIC_IS_LOCAL || 'false'
   },
   eslint: {
     // Warning: This allows production builds to successfully complete even if

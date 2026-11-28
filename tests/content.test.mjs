@@ -76,3 +76,13 @@ test("invalid posts paths are not silently treated as an empty blog", (t) => {
     assert.match(result.stderr, /ENOTDIR/);
   }
 });
+
+ test("missing and invalid homepage fail fast", (t) => {
+ const root = fixture(t);
+ assert.equal(query(root, "content.getHomepageContent()").status, 1);
+ mkdirSync(path.join(root, "content/homepage"), { recursive: true });
+ for (const value of ["{", "{}", JSON.stringify({hero:{title:""}})]) {
+ writeFileSync(path.join(root, "content/homepage/home.json"), value);
+ assert.equal(query(root, "content.getHomepageContent()").status, 1);
+ }
+ });

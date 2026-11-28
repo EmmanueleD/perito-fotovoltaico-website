@@ -57,6 +57,12 @@ type Query {
   collections: [Collection!]!
   node(id: String): Node!
   document(collection: String, relativePath: String): DocumentNode!
+  page(relativePath: String): Page!
+  pageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PageFilter): PageConnection!
+  site(relativePath: String): Site!
+  siteConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: SiteFilter): SiteConnection!
+  theme(relativePath: String): Theme!
+  themeConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: ThemeFilter): ThemeConnection!
   homepage(relativePath: String): Homepage!
   homepageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: HomepageFilter): HomepageConnection!
   post(relativePath: String): Post!
@@ -64,6 +70,9 @@ type Query {
 }
 
 input DocumentFilter {
+  page: PageFilter
+  site: SiteFilter
+  theme: ThemeFilter
   homepage: HomepageFilter
   post: PostFilter
 }
@@ -91,72 +100,141 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Homepage | Post | Folder
+union DocumentNode = Page | Site | Theme | Homepage | Post | Folder
 
-type HomepageHero {
-  name: String!
-  surname: String!
-  title: String!
-  subtitle: String!
-  description: RichText!
-  ctaPrimary: String!
-  ctaSecondary: String!
-  heroIcon: String
+type PageBlocksIntroLinks {
+  label: String!
+  target: String
+  url: String
 }
 
-type HomepageChiSonoFeatures {
-  title: String!
-  description: String!
-  icon: String
-}
-
-type HomepageChiSono {
-  title: String!
-  description: RichText!
+type PageBlocksIntro {
+  title: String
+  body: RichText
   image: String
-  features: [HomepageChiSonoFeatures]
+  imageAlt: String
+  links: [PageBlocksIntroLinks]
+  layout: String
+  id: String
+  background: String
+  spacing: String
 }
 
-type HomepageServiziServices {
+type PageBlocksText {
+  title: String
+  body: RichText
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type PageBlocksImageTextLinks {
+  label: String!
+  target: String
+  url: String
+}
+
+type PageBlocksImageText {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  links: [PageBlocksImageTextLinks]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type PageBlocksCardsItemsLink {
+  label: String!
+  url: String!
+}
+
+type PageBlocksCardsItems {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  icon: String
+  link: PageBlocksCardsItemsLink
+}
+
+type PageBlocksCards {
+  title: String
+  body: RichText
+  columns: String
+  items: [PageBlocksCardsItems]
+  id: String
+  background: String
+  spacing: String
+}
+
+type PageBlocksPointsItems {
+  title: String
+  body: RichText
+}
+
+type PageBlocksPoints {
+  title: String
+  body: RichText
+  layout: String
+  items: [PageBlocksPointsItems]
+  id: String
+  background: String
+  spacing: String
+}
+
+type PageBlocksFaqItems {
+  title: String
+  body: RichText
+}
+
+type PageBlocksFaq {
+  title: String
+  items: [PageBlocksFaqItems]
+  id: String
+  background: String
+  spacing: String
+}
+
+type PageBlocksCtaLinks {
+  label: String!
+  target: String
+  url: String
+}
+
+type PageBlocksCta {
+  title: String
+  body: RichText
+  links: [PageBlocksCtaLinks]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type PageBlocksContacts {
+  title: String
+  body: RichText
+  visibleFields: [String]
+  showMap: Boolean
+  id: String
+  background: String
+  spacing: String
+}
+
+union PageBlocks = PageBlocksIntro | PageBlocksText | PageBlocksImageText | PageBlocksCards | PageBlocksPoints | PageBlocksFaq | PageBlocksCta | PageBlocksContacts
+
+type Page implements Node & Document {
   title: String!
-  description: String!
-  icon: String!
-  features: [String]
-}
-
-type HomepageServizi {
-  title: String!
-  subtitle: String
-  description: RichText
-  services: [HomepageServiziServices]
-}
-
-type HomepageContattiZonesList {
-  name: String!
-}
-
-type HomepageContatti {
-  title: String!
-  description: String!
-  address: String!
-  phone: String!
-  email: String!
-  workingHours: String!
-  mapUrl: String!
-  zonesTitle: String!
-  zonesDescription: String!
-  zonesList: [HomepageContattiZonesList]
-  appointmentTitle: String!
-  appointmentDescription: String!
-  callButtonText: String!
-  emailButtonText: String!
-}
-
-type Homepage implements Node & Document {
-  hero: HomepageHero
-  chiSono: HomepageChiSono
-  servizi: HomepageServizi
-  contatti: HomepageContatti
+  seoTitle: String
+  seoDescription: String
+  shareImage: String
+  noIndex: Boolean
+  blocks: [PageBlocks]
+  slug: String!
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -169,12 +247,6 @@ input StringFilter {
   in: [String]
 }
 
-input RichTextFilter {
-  startsWith: String
-  eq: String
-  exists: Boolean
-}
-
 input ImageFilter {
   startsWith: String
   eq: String
@@ -182,70 +254,588 @@ input ImageFilter {
   in: [String]
 }
 
-input HomepageHeroFilter {
-  name: StringFilter
-  surname: StringFilter
-  title: StringFilter
-  subtitle: StringFilter
-  description: RichTextFilter
-  ctaPrimary: StringFilter
-  ctaSecondary: StringFilter
-  heroIcon: ImageFilter
+input BooleanFilter {
+  eq: Boolean
+  exists: Boolean
 }
 
-input HomepageChiSonoFeaturesFilter {
-  title: StringFilter
-  description: StringFilter
-  icon: StringFilter
+input RichTextFilter {
+  startsWith: String
+  eq: String
+  exists: Boolean
 }
 
-input HomepageChiSonoFilter {
+input PageBlocksIntroLinksFilter {
+  label: StringFilter
+  target: StringFilter
+  url: StringFilter
+}
+
+input PageBlocksIntroFilter {
   title: StringFilter
-  description: RichTextFilter
+  body: RichTextFilter
   image: ImageFilter
-  features: HomepageChiSonoFeaturesFilter
+  imageAlt: StringFilter
+  links: PageBlocksIntroLinksFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
 }
 
-input HomepageServiziServicesFilter {
+input PageBlocksTextFilter {
   title: StringFilter
-  description: StringFilter
+  body: RichTextFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input PageBlocksImageTextLinksFilter {
+  label: StringFilter
+  target: StringFilter
+  url: StringFilter
+}
+
+input PageBlocksImageTextFilter {
+  title: StringFilter
+  body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  links: PageBlocksImageTextLinksFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input PageBlocksCardsItemsLinkFilter {
+  label: StringFilter
+  url: StringFilter
+}
+
+input PageBlocksCardsItemsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
   icon: StringFilter
-  features: StringFilter
+  link: PageBlocksCardsItemsLinkFilter
 }
 
-input HomepageServiziFilter {
+input PageBlocksCardsFilter {
   title: StringFilter
-  subtitle: StringFilter
-  description: RichTextFilter
-  services: HomepageServiziServicesFilter
+  body: RichTextFilter
+  columns: StringFilter
+  items: PageBlocksCardsItemsFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
 }
 
-input HomepageContattiZonesListFilter {
+input PageBlocksPointsItemsFilter {
+  title: StringFilter
+  body: RichTextFilter
+}
+
+input PageBlocksPointsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  layout: StringFilter
+  items: PageBlocksPointsItemsFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input PageBlocksFaqItemsFilter {
+  title: StringFilter
+  body: RichTextFilter
+}
+
+input PageBlocksFaqFilter {
+  title: StringFilter
+  items: PageBlocksFaqItemsFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input PageBlocksCtaLinksFilter {
+  label: StringFilter
+  target: StringFilter
+  url: StringFilter
+}
+
+input PageBlocksCtaFilter {
+  title: StringFilter
+  body: RichTextFilter
+  links: PageBlocksCtaLinksFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input PageBlocksContactsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  visibleFields: StringFilter
+  showMap: BooleanFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input PageBlocksFilter {
+  intro: PageBlocksIntroFilter
+  text: PageBlocksTextFilter
+  imageText: PageBlocksImageTextFilter
+  cards: PageBlocksCardsFilter
+  points: PageBlocksPointsFilter
+  faq: PageBlocksFaqFilter
+  cta: PageBlocksCtaFilter
+  contacts: PageBlocksContactsFilter
+}
+
+input PageFilter {
+  title: StringFilter
+  seoTitle: StringFilter
+  seoDescription: StringFilter
+  shareImage: ImageFilter
+  noIndex: BooleanFilter
+  blocks: PageBlocksFilter
+  slug: StringFilter
+}
+
+type PageConnectionEdges {
+  cursor: String!
+  node: Page
+}
+
+type PageConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [PageConnectionEdges]
+}
+
+type SiteNavigation {
+  label: String!
+  url: String!
+}
+
+type SiteFooterLinks {
+  label: String!
+  url: String!
+}
+
+type SiteSocials {
+  label: String!
+  url: String!
+}
+
+type Site implements Node & Document {
+  name: String!
+  logo: String!
+  tagline: String
+  email: String!
+  phone: String!
+  address: String!
+  workingHours: String!
+  mapUrl: String
+  navigation: [SiteNavigation]
+  footerLinks: [SiteFooterLinks]
+  socials: [SiteSocials]
+  seoTitle: String!
+  seoDescription: String!
+  shareImage: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input SiteNavigationFilter {
+  label: StringFilter
+  url: StringFilter
+}
+
+input SiteFooterLinksFilter {
+  label: StringFilter
+  url: StringFilter
+}
+
+input SiteSocialsFilter {
+  label: StringFilter
+  url: StringFilter
+}
+
+input SiteFilter {
   name: StringFilter
-}
-
-input HomepageContattiFilter {
-  title: StringFilter
-  description: StringFilter
-  address: StringFilter
-  phone: StringFilter
+  logo: ImageFilter
+  tagline: StringFilter
   email: StringFilter
+  phone: StringFilter
+  address: StringFilter
   workingHours: StringFilter
   mapUrl: StringFilter
-  zonesTitle: StringFilter
-  zonesDescription: StringFilter
-  zonesList: HomepageContattiZonesListFilter
-  appointmentTitle: StringFilter
-  appointmentDescription: StringFilter
-  callButtonText: StringFilter
-  emailButtonText: StringFilter
+  navigation: SiteNavigationFilter
+  footerLinks: SiteFooterLinksFilter
+  socials: SiteSocialsFilter
+  seoTitle: StringFilter
+  seoDescription: StringFilter
+  shareImage: ImageFilter
+}
+
+type SiteConnectionEdges {
+  cursor: String!
+  node: Site
+}
+
+type SiteConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [SiteConnectionEdges]
+}
+
+type Theme implements Node & Document {
+  brand: String!
+  accent: String!
+  background: String!
+  surface: String!
+  text: String!
+  secondaryText: String!
+  headingFont: String!
+  bodyFont: String!
+  baseSize: Float!
+  headingScale: Float!
+  spacingUnit: Float!
+  sectionSpacing: Float!
+  cardRadius: Float!
+  buttonRadius: Float!
+  contentWidth: Float!
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input NumberFilter {
+  lt: Float
+  lte: Float
+  gte: Float
+  gt: Float
+  eq: Float
+  exists: Boolean
+  in: [Float]
+}
+
+input ThemeFilter {
+  brand: StringFilter
+  accent: StringFilter
+  background: StringFilter
+  surface: StringFilter
+  text: StringFilter
+  secondaryText: StringFilter
+  headingFont: StringFilter
+  bodyFont: StringFilter
+  baseSize: NumberFilter
+  headingScale: NumberFilter
+  spacingUnit: NumberFilter
+  sectionSpacing: NumberFilter
+  cardRadius: NumberFilter
+  buttonRadius: NumberFilter
+  contentWidth: NumberFilter
+}
+
+type ThemeConnectionEdges {
+  cursor: String!
+  node: Theme
+}
+
+type ThemeConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [ThemeConnectionEdges]
+}
+
+type HomepageBlocksIntroLinks {
+  label: String!
+  target: String
+  url: String
+}
+
+type HomepageBlocksIntro {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  links: [HomepageBlocksIntroLinks]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksText {
+  title: String
+  body: RichText
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksImageTextLinks {
+  label: String!
+  target: String
+  url: String
+}
+
+type HomepageBlocksImageText {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  links: [HomepageBlocksImageTextLinks]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksCardsItemsLink {
+  label: String!
+  url: String!
+}
+
+type HomepageBlocksCardsItems {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  icon: String
+  link: HomepageBlocksCardsItemsLink
+}
+
+type HomepageBlocksCards {
+  title: String
+  body: RichText
+  columns: String
+  items: [HomepageBlocksCardsItems]
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksPointsItems {
+  title: String
+  body: RichText
+}
+
+type HomepageBlocksPoints {
+  title: String
+  body: RichText
+  layout: String
+  items: [HomepageBlocksPointsItems]
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksFaqItems {
+  title: String
+  body: RichText
+}
+
+type HomepageBlocksFaq {
+  title: String
+  items: [HomepageBlocksFaqItems]
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksCtaLinks {
+  label: String!
+  target: String
+  url: String
+}
+
+type HomepageBlocksCta {
+  title: String
+  body: RichText
+  links: [HomepageBlocksCtaLinks]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+type HomepageBlocksContacts {
+  title: String
+  body: RichText
+  visibleFields: [String]
+  showMap: Boolean
+  id: String
+  background: String
+  spacing: String
+}
+
+union HomepageBlocks = HomepageBlocksIntro | HomepageBlocksText | HomepageBlocksImageText | HomepageBlocksCards | HomepageBlocksPoints | HomepageBlocksFaq | HomepageBlocksCta | HomepageBlocksContacts
+
+type Homepage implements Node & Document {
+  title: String!
+  seoTitle: String
+  seoDescription: String
+  shareImage: String
+  noIndex: Boolean
+  blocks: [HomepageBlocks]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input HomepageBlocksIntroLinksFilter {
+  label: StringFilter
+  target: StringFilter
+  url: StringFilter
+}
+
+input HomepageBlocksIntroFilter {
+  title: StringFilter
+  body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  links: HomepageBlocksIntroLinksFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksTextFilter {
+  title: StringFilter
+  body: RichTextFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksImageTextLinksFilter {
+  label: StringFilter
+  target: StringFilter
+  url: StringFilter
+}
+
+input HomepageBlocksImageTextFilter {
+  title: StringFilter
+  body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  links: HomepageBlocksImageTextLinksFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksCardsItemsLinkFilter {
+  label: StringFilter
+  url: StringFilter
+}
+
+input HomepageBlocksCardsItemsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  icon: StringFilter
+  link: HomepageBlocksCardsItemsLinkFilter
+}
+
+input HomepageBlocksCardsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  columns: StringFilter
+  items: HomepageBlocksCardsItemsFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksPointsItemsFilter {
+  title: StringFilter
+  body: RichTextFilter
+}
+
+input HomepageBlocksPointsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  layout: StringFilter
+  items: HomepageBlocksPointsItemsFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksFaqItemsFilter {
+  title: StringFilter
+  body: RichTextFilter
+}
+
+input HomepageBlocksFaqFilter {
+  title: StringFilter
+  items: HomepageBlocksFaqItemsFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksCtaLinksFilter {
+  label: StringFilter
+  target: StringFilter
+  url: StringFilter
+}
+
+input HomepageBlocksCtaFilter {
+  title: StringFilter
+  body: RichTextFilter
+  links: HomepageBlocksCtaLinksFilter
+  layout: StringFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksContactsFilter {
+  title: StringFilter
+  body: RichTextFilter
+  visibleFields: StringFilter
+  showMap: BooleanFilter
+  id: StringFilter
+  background: StringFilter
+  spacing: StringFilter
+}
+
+input HomepageBlocksFilter {
+  intro: HomepageBlocksIntroFilter
+  text: HomepageBlocksTextFilter
+  imageText: HomepageBlocksImageTextFilter
+  cards: HomepageBlocksCardsFilter
+  points: HomepageBlocksPointsFilter
+  faq: HomepageBlocksFaqFilter
+  cta: HomepageBlocksCtaFilter
+  contacts: HomepageBlocksContactsFilter
 }
 
 input HomepageFilter {
-  hero: HomepageHeroFilter
-  chiSono: HomepageChiSonoFilter
-  servizi: HomepageServiziFilter
-  contatti: HomepageContattiFilter
+  title: StringFilter
+  seoTitle: StringFilter
+  seoDescription: StringFilter
+  shareImage: ImageFilter
+  noIndex: BooleanFilter
+  blocks: HomepageBlocksFilter
 }
 
 type HomepageConnectionEdges {
@@ -305,6 +895,12 @@ type Mutation {
   deleteDocument(collection: String, relativePath: String!): DocumentNode!
   createDocument(collection: String, relativePath: String!, params: DocumentMutation!): DocumentNode!
   createFolder(collection: String, relativePath: String!): DocumentNode!
+  updatePage(relativePath: String!, params: PageMutation!): Page!
+  createPage(relativePath: String!, params: PageMutation!): Page!
+  updateSite(relativePath: String!, params: SiteMutation!): Site!
+  createSite(relativePath: String!, params: SiteMutation!): Site!
+  updateTheme(relativePath: String!, params: ThemeMutation!): Theme!
+  createTheme(relativePath: String!, params: ThemeMutation!): Theme!
   updateHomepage(relativePath: String!, params: HomepageMutation!): Homepage!
   createHomepage(relativePath: String!, params: HomepageMutation!): Homepage!
   updatePost(relativePath: String!, params: PostMutation!): Post!
@@ -312,80 +908,357 @@ type Mutation {
 }
 
 input DocumentUpdateMutation {
+  page: PageMutation
+  site: SiteMutation
+  theme: ThemeMutation
   homepage: HomepageMutation
   post: PostMutation
   relativePath: String
 }
 
 input DocumentMutation {
+  page: PageMutation
+  site: SiteMutation
+  theme: ThemeMutation
   homepage: HomepageMutation
   post: PostMutation
 }
 
-input HomepageHeroMutation {
-  name: String
-  surname: String
-  title: String
-  subtitle: String
-  description: RichText
-  ctaPrimary: String
-  ctaSecondary: String
-  heroIcon: String
+input PageBlocksIntroLinksMutation {
+  label: String
+  target: String
+  url: String
 }
 
-input HomepageChiSonoFeaturesMutation {
+input PageBlocksIntroMutation {
   title: String
-  description: String
-  icon: String
-}
-
-input HomepageChiSonoMutation {
-  title: String
-  description: RichText
+  body: RichText
   image: String
-  features: [HomepageChiSonoFeaturesMutation]
+  imageAlt: String
+  links: [PageBlocksIntroLinksMutation]
+  layout: String
+  id: String
+  background: String
+  spacing: String
 }
 
-input HomepageServiziServicesMutation {
+input PageBlocksTextMutation {
   title: String
-  description: String
+  body: RichText
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input PageBlocksImageTextLinksMutation {
+  label: String
+  target: String
+  url: String
+}
+
+input PageBlocksImageTextMutation {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  links: [PageBlocksImageTextLinksMutation]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input PageBlocksCardsItemsLinkMutation {
+  label: String
+  url: String
+}
+
+input PageBlocksCardsItemsMutation {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
   icon: String
-  features: [String]
+  link: PageBlocksCardsItemsLinkMutation
 }
 
-input HomepageServiziMutation {
+input PageBlocksCardsMutation {
   title: String
-  subtitle: String
-  description: RichText
-  services: [HomepageServiziServicesMutation]
+  body: RichText
+  columns: String
+  items: [PageBlocksCardsItemsMutation]
+  id: String
+  background: String
+  spacing: String
 }
 
-input HomepageContattiZonesListMutation {
+input PageBlocksPointsItemsMutation {
+  title: String
+  body: RichText
+}
+
+input PageBlocksPointsMutation {
+  title: String
+  body: RichText
+  layout: String
+  items: [PageBlocksPointsItemsMutation]
+  id: String
+  background: String
+  spacing: String
+}
+
+input PageBlocksFaqItemsMutation {
+  title: String
+  body: RichText
+}
+
+input PageBlocksFaqMutation {
+  title: String
+  items: [PageBlocksFaqItemsMutation]
+  id: String
+  background: String
+  spacing: String
+}
+
+input PageBlocksCtaLinksMutation {
+  label: String
+  target: String
+  url: String
+}
+
+input PageBlocksCtaMutation {
+  title: String
+  body: RichText
+  links: [PageBlocksCtaLinksMutation]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input PageBlocksContactsMutation {
+  title: String
+  body: RichText
+  visibleFields: [String]
+  showMap: Boolean
+  id: String
+  background: String
+  spacing: String
+}
+
+input PageBlocksMutation {
+  intro: PageBlocksIntroMutation
+  text: PageBlocksTextMutation
+  imageText: PageBlocksImageTextMutation
+  cards: PageBlocksCardsMutation
+  points: PageBlocksPointsMutation
+  faq: PageBlocksFaqMutation
+  cta: PageBlocksCtaMutation
+  contacts: PageBlocksContactsMutation
+}
+
+input PageMutation {
+  title: String
+  seoTitle: String
+  seoDescription: String
+  shareImage: String
+  noIndex: Boolean
+  blocks: [PageBlocksMutation]
+  slug: String
+}
+
+input SiteNavigationMutation {
+  label: String
+  url: String
+}
+
+input SiteFooterLinksMutation {
+  label: String
+  url: String
+}
+
+input SiteSocialsMutation {
+  label: String
+  url: String
+}
+
+input SiteMutation {
   name: String
-}
-
-input HomepageContattiMutation {
-  title: String
-  description: String
-  address: String
-  phone: String
+  logo: String
+  tagline: String
   email: String
+  phone: String
+  address: String
   workingHours: String
   mapUrl: String
-  zonesTitle: String
-  zonesDescription: String
-  zonesList: [HomepageContattiZonesListMutation]
-  appointmentTitle: String
-  appointmentDescription: String
-  callButtonText: String
-  emailButtonText: String
+  navigation: [SiteNavigationMutation]
+  footerLinks: [SiteFooterLinksMutation]
+  socials: [SiteSocialsMutation]
+  seoTitle: String
+  seoDescription: String
+  shareImage: String
+}
+
+input ThemeMutation {
+  brand: String
+  accent: String
+  background: String
+  surface: String
+  text: String
+  secondaryText: String
+  headingFont: String
+  bodyFont: String
+  baseSize: Float
+  headingScale: Float
+  spacingUnit: Float
+  sectionSpacing: Float
+  cardRadius: Float
+  buttonRadius: Float
+  contentWidth: Float
+}
+
+input HomepageBlocksIntroLinksMutation {
+  label: String
+  target: String
+  url: String
+}
+
+input HomepageBlocksIntroMutation {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  links: [HomepageBlocksIntroLinksMutation]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksTextMutation {
+  title: String
+  body: RichText
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksImageTextLinksMutation {
+  label: String
+  target: String
+  url: String
+}
+
+input HomepageBlocksImageTextMutation {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  links: [HomepageBlocksImageTextLinksMutation]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksCardsItemsLinkMutation {
+  label: String
+  url: String
+}
+
+input HomepageBlocksCardsItemsMutation {
+  title: String
+  body: RichText
+  image: String
+  imageAlt: String
+  icon: String
+  link: HomepageBlocksCardsItemsLinkMutation
+}
+
+input HomepageBlocksCardsMutation {
+  title: String
+  body: RichText
+  columns: String
+  items: [HomepageBlocksCardsItemsMutation]
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksPointsItemsMutation {
+  title: String
+  body: RichText
+}
+
+input HomepageBlocksPointsMutation {
+  title: String
+  body: RichText
+  layout: String
+  items: [HomepageBlocksPointsItemsMutation]
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksFaqItemsMutation {
+  title: String
+  body: RichText
+}
+
+input HomepageBlocksFaqMutation {
+  title: String
+  items: [HomepageBlocksFaqItemsMutation]
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksCtaLinksMutation {
+  label: String
+  target: String
+  url: String
+}
+
+input HomepageBlocksCtaMutation {
+  title: String
+  body: RichText
+  links: [HomepageBlocksCtaLinksMutation]
+  layout: String
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksContactsMutation {
+  title: String
+  body: RichText
+  visibleFields: [String]
+  showMap: Boolean
+  id: String
+  background: String
+  spacing: String
+}
+
+input HomepageBlocksMutation {
+  intro: HomepageBlocksIntroMutation
+  text: HomepageBlocksTextMutation
+  imageText: HomepageBlocksImageTextMutation
+  cards: HomepageBlocksCardsMutation
+  points: HomepageBlocksPointsMutation
+  faq: HomepageBlocksFaqMutation
+  cta: HomepageBlocksCtaMutation
+  contacts: HomepageBlocksContactsMutation
 }
 
 input HomepageMutation {
-  hero: HomepageHeroMutation
-  chiSono: HomepageChiSonoMutation
-  servizi: HomepageServiziMutation
-  contatti: HomepageContattiMutation
+  title: String
+  seoTitle: String
+  seoDescription: String
+  shareImage: String
+  noIndex: Boolean
+  blocks: [HomepageBlocksMutation]
 }
 
 input PostMutation {

@@ -1,106 +1,54 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { getSiteSettings, getTheme } from "@/lib/editorial/loaders";
+import { themeVariables } from "@/lib/editorial/model";
+import { SiteProvider } from "@/components/editorial/SiteContext";
+import Footer from "@/components/Footer";
+import type { CSSProperties } from "react";
 import Header from "@/components/Header";
 import CookieBanner from "@/components/CookieBanner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"]
-});
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://perito-fotovoltaico-website.vercel.app";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"]
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://perito-fotovoltaico-website.vercel.app";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title:
-    "Studio Fulminis | Progettazione elettrica e termotecnica",
-  description:
-    "Studio Fulminis, con sedi a Parma e Cesena: progettazione di impianti elettrici, meccanici e termotecnici, fotovoltaico, automazione ed efficienza energetica..",
-  keywords:
-    "fotovoltaico, pannelli solari, energia rinnovabile, impianti fotovoltaici, Milano, Lombardia, perito industriale, sostenibilità",
-  authors: [{ name: "Danilo Fulminis" }],
-  creator: "Danilo Fulminis",
-  publisher: "Studio Fulminis",
-  robots: "index, follow",
-  icons: {
-    icon: [
-      { url: "/images/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" }
-    ],
-    apple: [
-      { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
-    ],
-    other: [
-      {
-        url: "/images/android-chrome-192x192.png",
-        sizes: "192x192",
-        type: "image/png"
-      },
-      {
-        url: "/images/android-chrome-512x512.png",
-        sizes: "512x512",
-        type: "image/png"
-      }
-    ]
-  },
-  openGraph: {
-    type: "website",
-    locale: "it_IT",
-    url: "https://perito-fotovoltaico-website.vercel.app",
-    siteName: "Studio Fulminis",
-    title: "Danilo Fulminis - Specialista Sistemi Fotovoltaici",
-    description:
-      "Progettazione e installazione di sistemi fotovoltaici in Lombardia. Oltre 15 anni di esperienza nel settore dell'energia rinnovabile.",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Danilo Fulminis - Perito Industriale Fotovoltaico"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Danilo Fulminis - Specialista Sistemi Fotovoltaici",
-    description:
-      "Progettazione e installazione di sistemi fotovoltaici in Lombardia. Energia sostenibile accessibile a tutti.",
-    images: ["/images/og-image.jpg"]
-  },
-  manifest: "/site.webmanifest"
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteSettings();
+  return {
+    title: site.seoTitle,
+    description: site.seoDescription,
+    robots: "index, follow",
+    openGraph: {
+      title: site.seoTitle,
+      description: site.seoDescription,
+      images: site.shareImage ? [site.shareImage] : [],
+    },
+    icons: { icon: "/images/favicon-32x32.png" },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1e40af"
+  themeColor: "#1e40af",
 };
 
-export default function RootLayout({
-  children
+export default async function RootLayout({
+  children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const site = await getSiteSettings();
+  const variables = themeVariables(await getTheme());
   return (
     <html lang="it">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="antialiased">
-        <Header />
-        <div className="pt-16 md:pt-20">{children}</div>
-        <CookieBanner />
+      <body className="antialiased" style={variables as CSSProperties}>
+        <SiteProvider site={site}>
+          <Header />
+          <div className="pt-16 md:pt-20">{children}</div>
+          <Footer />
+          <CookieBanner />
+        </SiteProvider>
       </body>
     </html>
   );
