@@ -165,15 +165,14 @@
     "emailButtonText": "Invia email"
   },
   "title": "Studio Fulminis",
+  "seoTitle": "Studio Fulminis | Progettazione impianti elettrici e termotecnici",
+  "seoDescription": "Studio di progettazione elettrica, meccanica e termotecnica a Cesena e Parma. Consulenza tecnica per privati, aziende e imprese installatrici.",
   "blocks": [
     {
-      "_template": "intro",
-      "id": "hero",
       "title": "Studio fulminis – Ingegneria industriale ",
       "body": "Progettazione elettrica, meccanica e termotecnica, automazione ed efficienza energetica\n\nStudio Fulminis è uno studio professionale specializzato nella progettazione di impianti elettrici, meccanici e termotecnici, automazione, energie rinnovabili ed efficienza energetica.\n\nDiretto da Danilo Fulminis, Perito Industriale Laureato, offre servizi di progettazione integrata e consulenza tecnica per il settore civile, industriale e terziario, rivolgendosi ad aziende, installatori, professionisti e privati.\n",
       "image": "/images/solologonuovo.png",
       "imageAlt": "Studio Fulminis",
-      "layout": "split",
       "links": [
         {
           "label": "Richiedi una consulenza tecnica",
@@ -183,145 +182,158 @@
           "label": "CONTATTAMI",
           "url": "/#contatti"
         }
-      ]
+      ],
+      "layout": "",
+      "id": "hero",
+      "_template": "intro"
     },
     {
-      "_template": "imageText",
-      "id": "chi-sono",
       "title": "Profilo professionale",
       "body": "Danilo Fulminis è **Perito Industriale Laureato**, iscritto all'Albo di Forlì-Cesena, laureato in Ingegneria Industriale ad indirizzo Energetico e abilitato all'esercizio della professione nei settori dell'elettronica e delle telecomunicazioni, della meccanica e dell'efficienza energetica.\n\nÈ titolare di **Studio Fulminis – Ingegneria Industriale**, studio professionale orientato alla progettazione integrata degli impianti tecnologici, con competenze nell'impiantistica elettrica, meccanica e termotecnica, nell'automazione, nelle energie rinnovabili e nell'efficienza energetica.\n\nL'attività professionale si rivolge ai settori civile, industriale e terziario, offrendo servizi di progettazione e consulenza tecnica per impianti elettrici, cabine di trasformazione MT/BT, impianti fotovoltaici e sistemi di accumulo, impianti termici, riscaldamento e climatizzazione, sistemi a pompa di calore, ventilazione, impianti fluidotecnici e interventi di riqualificazione energetica.\n\nL'approccio multidisciplinare consente di affrontare la progettazione attraverso una visione complessiva dell'edificio e dei processi produttivi, coordinando gli aspetti elettrici, meccanici ed energetici con particolare attenzione alla sicurezza, alla sostenibilità, all'affidabilità degli impianti e all'ottimizzazione dei costi di esercizio.\n\n**Studio Fulminis** opera principalmente in Emilia-Romagna, con particolare riferimento a Cesena, Forlì, Ravenna, Cervia, Cesenatico, Rimini e Parma, con disponibilità ad assumere incarichi professionali su tutto il territorio nazionale.\n\nL'attività copre l'intero percorso progettuale, dal rilievo tecnico e dallo studio di fattibilità all'analisi dei consumi energetici, dalla progettazione esecutiva alla direzione lavori, fino alla gestione delle pratiche tecniche e autorizzative di competenza. Ogni progetto viene sviluppato nel rispetto delle disposizioni legislative, delle normative CEI e UNI, delle direttive europee e degli standard di sicurezza applicabili.\n\nParallelamente all'attività libero-professionale, Danilo Fulminis svolge attività di docenza nell'ambito dell'Elettronica e delle Scienze Elettriche presso l'Istituto Tecnico Aeronautico Francesco Baracca di Forlì.\n\nInsegnare e progettare sono due espressioni della stessa passione per la tecnologia. Il rigore metodologico, l'aggiornamento professionale e la ricerca di soluzioni tecniche efficaci rappresentano i principi su cui si fonda l'attività di Studio Fulminis.\n",
       "image": "/photo_2025-09-22_23-13-50.jpg",
       "imageAlt": "Danilo Fulminis",
       "layout": "right",
-      "background": "surface"
+      "id": "chi-sono",
+      "background": "surface",
+      "_template": "imageText"
     },
     {
-      "_template": "cards",
-      "id": "servizi",
       "title": "Servizi di progettazione ",
       "body": "Progettazione integrata di impianti elettrici, meccanici e termotecnici, automazione, energie rinnovabili ed efficienza energetica.\n\nStudio Fulminis – Ingegneria Industriale offre servizi professionali di progettazione impiantistica, consulenza tecnica, direzione lavori ed efficientamento energetico nei settori civile, industriale e terziario.\n\nL'integrazione delle competenze elettriche, meccaniche e termotecniche consente di sviluppare soluzioni progettuali coordinate, dalla distribuzione dell'energia elettrica agli impianti di riscaldamento e climatizzazione, dalla produzione di energia da fonti rinnovabili all'automazione e all'ottimizzazione dei consumi energetici.\n\nLo studio affianca aziende, imprese installatrici, professionisti, amministratori condominiali e committenti privati durante l'intero percorso progettuale, dagli studi di fattibilità alla progettazione esecutiva, dalla gestione delle pratiche autorizzative alla direzione lavori e alle verifiche tecniche.\n\nSicurezza, conformità normativa, affidabilità ed efficienza energetica costituiscono i principi fondamentali di ogni intervento.\n\nStudio Fulminis opera a Cesena, Forlì, Ravenna, Cervia, Cesenatico, Rimini, Parma e in tutto il territorio nazionale.\n",
       "columns": "3",
       "items": [
         {
           "title": "Classificazione ATEX - Luoghi con Pericolo di Esplosione",
-          "body": "Viene redatto il Documento sulla Protezione contro le Esplosioni (DPCE) per ambienti in cui si formano atmosfere potenzialmente esplosive da gas, vapori e nebbie (CEI EN 60079-10-1) o da polveri combustibili (CEI EN 60079-10-2), in conformità alla Direttiva 1999/92/CE e al D.Lgs. 81/2008 Titolo XI. L'attività comprende la classificazione e delimitazione delle zone pericolose, la verifica dell'adeguatezza delle attrezzature installate e la definizione delle misure tecniche e organizzative da adottare. Tra i contesti tipici: cabine di verniciatura e carteggiatura, depositi di solventi, stazioni di saldatura con gas tecnici, lavorazioni di materie plastiche e impianti di macinazione.",
+          "body": "Viene redatto il Documento sulla Protezione contro le Esplosioni (DPCE) per ambienti in cui si formano atmosfere potenzialmente esplosive da gas, vapori e nebbie (CEI EN 60079-10-1) o da polveri combustibili (CEI EN 60079-10-2), in conformità alla Direttiva 1999/92/CE e al D.Lgs. 81/2008 Titolo XI. L'attività comprende la classificazione e delimitazione delle zone pericolose, la verifica dell'adeguatezza delle attrezzature installate e la definizione delle misure tecniche e organizzative da adottare. Tra i contesti tipici: cabine di verniciatura e carteggiatura, depositi di solventi, stazioni di saldatura con gas tecnici, lavorazioni di materie plastiche e impianti di macinazione.\n",
           "icon": "Shield"
         },
         {
           "title": "Pratiche amministrative e allacciamento",
-          "body": "Studio Fulminis gestisce tutte le pratiche burocratiche legate alla connessione in rete e all'allaccio degli impianti: portali Enel, GSE, Agenzia delle Dogane, pratiche SUAP e comunicazioni agli enti competenti. Vengono curati la compilazione dei file tecnici XML, le dichiarazioni di conformità, gli allegati normativi e tutta la documentazione richiesta in fase istruttoria, riducendo i tempi di attesa e sollevando il cliente da ogni onere amministrativo.",
+          "body": "Studio Fulminis gestisce tutte le pratiche burocratiche legate alla connessione in rete e all'allaccio degli impianti: portali Enel, GSE, Agenzia delle Dogane, pratiche SUAP e comunicazioni agli enti competenti. Vengono curati la compilazione dei file tecnici XML, le dichiarazioni di conformità, gli allegati normativi e tutta la documentazione richiesta in fase istruttoria, riducendo i tempi di attesa e sollevando il cliente da ogni onere amministrativo.\n",
           "icon": "BarChart3"
         },
         {
           "title": "Consulenze tecniche e rispondenze elettriche",
-          "body": "Vengono eseguite verifiche documentali e sopralluoghi tecnici per impianti elettrici esistenti, comprese cabine di media tensione e quadri di distribuzione industriale. L'obiettivo è accertare la conformità alle norme CEI 64-8 e al DM 37/08, identificare le non conformità e fornire indicazioni chiare e concrete sugli interventi necessari per l'adeguamento. Il risultato è sempre una relazione tecnica strutturata, utilizzabile sia internamente che ai fini delle pratiche autorizzative.",
+          "body": "Vengono eseguite verifiche documentali e sopralluoghi tecnici per impianti elettrici esistenti, comprese cabine di media tensione e quadri di distribuzione industriale. L'obiettivo è accertare la conformità alle norme CEI 64-8 e al DM 37/08, identificare le non conformità e fornire indicazioni chiare e concrete sugli interventi necessari per l'adeguamento. Il risultato è sempre una relazione tecnica strutturata, utilizzabile sia internamente che ai fini delle pratiche autorizzative.\n",
           "icon": "Wrench"
         },
         {
           "title": "Direzione lavori e verifiche tecniche",
-          "body": "Lo studio segue la direzione lavori per gli interventi di nuova realizzazione e adeguamento, coordinando imprese installatrici e fornitori per garantire l'esecuzione a regola d'arte e nel rispetto del progetto. A conclusione dei lavori viene rilasciata la documentazione tecnica completa: dichiarazione di conformità ai sensi del DM 37/08, relazione di verifica e, ove richiesto, report fotografico dell'impianto realizzato.",
+          "body": "Lo studio segue la direzione lavori per gli interventi di nuova realizzazione e adeguamento, coordinando imprese installatrici e fornitori per garantire l'esecuzione a regola d'arte e nel rispetto del progetto. A conclusione dei lavori viene rilasciata la documentazione tecnica completa: dichiarazione di conformità ai sensi del DM 37/08, relazione di verifica e, ove richiesto, report fotografico dell'impianto realizzato.\n",
           "icon": "Check"
         },
         {
           "title": "Progettazione impianti fotovoltaici",
-          "body": "Vengono sviluppati progetti fotovoltaici per utenze agricole, industriali e commerciali, seguendo ogni fase dal primo sopralluogo fino alla messa in servizio: studio di fattibilità, progetto esecutivo, pratiche GSE e direzione lavori. Ogni impianto è dimensionato sui reali profili di consumo e sulla normativa CEI 0-21 e CEI 0-16, con l'obiettivo di massimizzare l'autoconsumo e garantire la conformità tecnica. Vengono gestiti anche l'iter documentale per bandi Parco Agrisolare, PNRR Energia e i trasferimenti di titolarità per successione.\n\n- progettazione su misura\n- riduzione dei costi\n- massimizzare l'efficienza energetica",
+          "body": "Vengono sviluppati progetti fotovoltaici per utenze agricole, industriali e commerciali, seguendo ogni fase dal primo sopralluogo fino alla messa in servizio: studio di fattibilità, progetto esecutivo, pratiche GSE e direzione lavori. Ogni impianto è dimensionato sui reali profili di consumo e sulla normativa CEI 0-21 e CEI 0-16, con l'obiettivo di massimizzare l'autoconsumo e garantire la conformità tecnica. Vengono gestiti anche l'iter documentale per bandi Parco Agrisolare, PNRR Energia e i trasferimenti di titolarità per successione.\n\n* progettazione su misura\n* riduzione dei costi\n* massimizzare l'efficienza energetica\n",
           "icon": "Sun"
         },
         {
           "title": "Progettazione impianti elettrici civili e industriali",
-          "body": "Vengono progettati impianti elettrici di nuova realizzazione e adeguamento per contesti civili, commerciali e industriali, con particolare attenzione a sicurezza, continuità di servizio e ottimizzazione dei consumi. Tutti gli elaborati sono sviluppati nel rispetto delle norme CEI 64-8 e dei decreti ministeriali vigenti e comprendono analisi dei carichi, schemi unifilari, calcolo delle protezioni, verifiche di coordinamento e relazioni di calcolo pronte per deposito.",
+          "body": "Vengono progettati impianti elettrici di nuova realizzazione e adeguamento per contesti civili, commerciali e industriali, con particolare attenzione a sicurezza, continuità di servizio e ottimizzazione dei consumi. Tutti gli elaborati sono sviluppati nel rispetto delle norme CEI 64-8 e dei decreti ministeriali vigenti e comprendono analisi dei carichi, schemi unifilari, calcolo delle protezioni, verifiche di coordinamento e relazioni di calcolo pronte per deposito.\n",
           "icon": "Lightbulb"
         },
         {
           "title": "Progettazione impianti termici e di riscaldamento",
-          "body": "Centrali termiche, generatori, pompe di calore e sistemi di distribuzione del calore.",
+          "body": "Centrali termiche, generatori, pompe di calore e sistemi di distribuzione del calore.\n",
           "icon": "Settings"
         },
         {
           "title": "Progettazione impianti di climatizzazione e ventilazione",
-          "body": "Climatizzazione estiva e invernale, trattamento dell'aria e VMC.",
+          "body": "Climatizzazione estiva e invernale, trattamento dell'aria e VMC.\n",
           "icon": "Sun"
         },
         {
           "title": "Progettazione impianti meccanici e fluidotecnici",
-          "body": "Circuiti idraulici, reti di distribuzione, pompe e sistemi tecnologici industriali.",
+          "body": "Circuiti idraulici, reti di distribuzione, pompe e sistemi tecnologici industriali.\n",
           "icon": "Wrench"
         },
         {
           "title": "Progettazione impianti idrico-sanitari e distribuzione gas",
-          "body": "Dimensionamento delle reti, distribuzione dei fluidi e sicurezza impiantistica.",
+          "body": "Dimensionamento delle reti, distribuzione dei fluidi e sicurezza impiantistica.\n",
           "icon": "BarChart3"
         },
         {
           "title": "Efficienza energetica e riqualificazione degli impianti",
-          "body": "Analisi dei consumi, individuazione degli sprechi e ottimizzazione energetica.",
+          "body": "Analisi dei consumi, individuazione degli sprechi e ottimizzazione energetica.\n",
           "icon": "Shield"
         },
         {
           "title": "Progettazione energetica degli edifici e relazioni ex Legge 10",
-          "body": "Fabbisogni energetici, prestazioni dell'edificio e verifiche energetiche.",
+          "body": "Fabbisogni energetici, prestazioni dell'edificio e verifiche energetiche.\n",
           "icon": "Check"
         },
         {
           "title": "Comunità energetiche rinnovabili e autoconsumo",
-          "body": "Studi di fattibilità tecnica ed energetica, configurazioni di autoconsumo.",
+          "body": "Studi di fattibilità tecnica ed energetica, configurazioni di autoconsumo.\n",
           "icon": "Calculator"
         },
         {
           "title": "Progettazione infrastrutture di ricarica per veicoli elettrici",
-          "body": "Wallbox, colonnine, gestione della potenza e integrazione con il fotovoltaico.",
+          "body": "Wallbox, colonnine, gestione della potenza e integrazione con il fotovoltaico.\n",
           "icon": "Sun"
         }
-      ]
+      ],
+      "id": "servizi",
+      "_template": "cards"
     },
     {
-      "_template": "contacts",
-      "id": "contatti",
       "title": "Contattaci",
-      "body": "Siamo qui per rispondere alle tue domande e fornirti le soluzioni migliori per le tue esigenze energetiche.",
+      "body": "Siamo qui per rispondere alle tue domande e fornirti le soluzioni migliori per le tue esigenze energetiche.\n",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address",
+        "workingHours"
+      ],
       "showMap": true,
-      "visibleFields": ["email", "phone", "address", "workingHours"],
-      "background": "surface"
+      "id": "contatti",
+      "background": "surface",
+      "_template": "contacts"
     },
     {
-      "_template": "points",
-      "id": "zone-intervento",
       "title": "Zone di intervento",
-      "body": "Copriamo tutto il territorio nazionale",
+      "body": "Copriamo tutto il territorio nazionale\n",
       "layout": "simple",
       "items": [
         {
-          "title": "Cesena e provincia"
+          "title": "Cesena e provincia",
+          "body": ""
         },
         {
-          "title": "Forli e provincia"
+          "title": "Forli e provincia",
+          "body": ""
         },
         {
-          "title": "Brescia e provincia"
+          "title": "Brescia e provincia",
+          "body": ""
         },
         {
-          "title": "Parma e provincia"
+          "title": "Parma e provincia",
+          "body": ""
         },
         {
-          "title": "Varese e provincia"
+          "title": "Varese e provincia",
+          "body": ""
         },
         {
-          "title": "Lecco e provincia"
+          "title": "Lecco e provincia",
+          "body": ""
         },
         {
-          "title": "Monza e Brianza"
+          "title": "Monza e Brianza",
+          "body": ""
         },
         {
-          "title": "Pavia e provincia"
+          "title": "Pavia e provincia",
+          "body": ""
         }
-      ]
+      ],
+      "id": "zone-intervento",
+      "_template": "points"
     },
     {
-      "_template": "cta",
-      "id": "consulenza",
       "title": "Prenota una consulenza",
-      "body": "Contattami per fissare un appuntamento gratuito e senza impegno per valutare la soluzione migliore per le tue esigenze energetiche.",
-      "layout": "neutral",
+      "body": "Contattami per fissare un appuntamento gratuito e senza impegno per valutare la soluzione migliore per le tue esigenze energetiche.\n",
       "links": [
         {
           "label": "Chiama ora",
@@ -331,7 +343,10 @@
           "label": "Invia email",
           "target": "email"
         }
-      ]
+      ],
+      "layout": "neutral",
+      "id": "consulenza",
+      "_template": "cta"
     }
   ]
 }
