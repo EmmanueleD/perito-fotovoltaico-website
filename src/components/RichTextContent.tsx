@@ -4,6 +4,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { ReactNode } from "react";
 
 interface RichTextContentProps {
   content?: unknown;
@@ -55,7 +56,7 @@ export default function RichTextContent({
     <TinaMarkdown
       content={content as never}
       components={{
-        p: (props?: { children?: React.ReactNode }) => (
+        p: (props?: { children?: ReactNode }) => (
           <p className="mb-4 leading-relaxed">
             {props?.children}
           </p>

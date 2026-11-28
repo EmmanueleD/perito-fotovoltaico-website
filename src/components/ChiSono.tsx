@@ -56,7 +56,16 @@ export default function ChiSono({ data }: ChiSonoProps) {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-8 text-center" data-tina-field={tinaField(data, "title")}>
-  {data?.title ? data.title.split(' ').map((word, index) => index === 0 ? word : <span key={index} className="text-blue-800">{word}</span>) : <>Chi <span className="text-blue-800">Sono</span></>}
+  {data?.title ? (
+  <>
+    {data.title.split(' ')[0]}{' '}
+    <span className="text-blue-800">
+      {data.title.split(' ').slice(1).join(' ')}
+    </span>
+  </>
+) : (
+  <>Chi <span className="text-blue-800">Sono</span></>
+)}
             </h2>
             
             <div className="text-base md:text-lg text-gray-700 mb-8 leading-relaxed text-left max-w-3xl mx-auto" data-tina-field={tinaField(data, "description")}>
