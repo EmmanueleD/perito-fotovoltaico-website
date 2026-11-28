@@ -40,3 +40,5 @@ next-env.d.ts
 
 node_modules
 .env
+# Local Pi runtime state
+.atl/
