@@ -181,8 +181,9 @@
           "url": "/#contatti"
         },
         {
-          "label": "CONTATTAMI",
-          "url": "/#contatti"
+          "label": "\tScopri i servizi",
+          "target": "url",
+          "url": "https://www.studiofulminis.it/#servizi"
         }
       ],
       "layout": "",
