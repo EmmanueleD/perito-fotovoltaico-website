@@ -11,6 +11,7 @@ tags:
   - Studio Fulminis
 date: 2026-11-26T23:31:31.141Z
 excerpt: 'Quando è obbligatorio il progetto elettrico secondo il DM 37/08? Limiti di potenza, superfici, obblighi normativi e ruolo del progettista. Guida tecnica di Studio Fulminis.'
+coverImage: /Obbligo-del-progetto-elettrico.png
 ---
 
 Quando si realizza, si modifica o si amplia un impianto elettrico, una delle domande più frequenti riguarda l'obbligo di progetto e la necessità di rivolgersi a un professionista abilitato. Il riferimento normativo principale è il Decreto Ministeriale 37/2008, che disciplina gli impianti al servizio degli edifici.
