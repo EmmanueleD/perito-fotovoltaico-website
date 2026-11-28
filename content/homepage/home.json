@@ -170,13 +170,14 @@
   "shareImage": "/Banner_oro_fondo_bianco1.png",
   "blocks": [
     {
-      "title": "Studio fulminis – Ingegneria industriale ",
-      "body": "Progettazione elettrica, meccanica e termotecnica, automazione ed efficienza energetica\n\nStudio Fulminis è uno studio professionale specializzato nella progettazione di impianti elettrici, meccanici e termotecnici, automazione, energie rinnovabili ed efficienza energetica.\n\nDiretto da Danilo Fulminis, Perito Industriale Laureato, offre servizi di progettazione integrata e consulenza tecnica per il settore civile, industriale e terziario, rivolgendosi ad aziende, installatori, professionisti e privati.\n",
+      "title": "Prima di installare, progettiamo.",
+      "body": "**L'esperienza del cantiere. La competenza della progettazione.**\n\nProgettazione elettrica, meccanica e termotecnica, automazione ed efficienza energetica.\n\n**Studio Fulminis – Ingegneria Industriale** affianca privati, aziende e imprese installatrici nella scelta e nella progettazione delle soluzioni impiantistiche, con competenza tecnica, esperienza operativa e indipendenza professionale.\n",
       "image": "/images/solologonuovo.png",
       "imageAlt": "Studio Fulminis",
       "links": [
         {
-          "label": "Richiedi una consulenza tecnica",
+          "label": "Parliamo del tuo progetto",
+          "target": "email",
           "url": "/#contatti"
         },
         {
