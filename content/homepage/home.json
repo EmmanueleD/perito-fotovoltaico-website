@@ -204,6 +204,14 @@
             "label": "Scopri come collaborare",
             "url": "https://www.studiofulminis.it/#contatti"
           }
+        },
+        {
+          "title": "Sei un privato?",
+          "body": "**La tua casa, le tue esigenze.**\n\nDevi ristrutturare, realizzare nuovi impianti o migliorare l'efficienza energetica della tua abitazione? Una consulenza tecnica indipendente per scegliere consapevolmente, valutare i preventivi e progettare prima di iniziare i lavori.\n",
+          "link": {
+            "label": "Soluzioni per la tua casa",
+            "url": "https://www.studiofulminis.it/#contatti"
+          }
         }
       ],
       "id": "soluzioni",
