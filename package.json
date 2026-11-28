@@ -25,6 +25,7 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "slate": "^0.118.1",
     "slate-react": "^0.117.4",
     "tinacms": "3.15.2"

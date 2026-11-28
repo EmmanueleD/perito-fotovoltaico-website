@@ -9,13 +9,12 @@ import type {
   BlogPost,
   HomepageContent,
   RichTextRoot,
+  RichTextValue,
 } from "@/lib/content-types";
 
 const contentDirectory = path.join(process.cwd(), "content");
 const homepagePath = path.join(contentDirectory, "homepage", "home.json");
 const postsDirectory = path.join(contentDirectory, "posts");
-
-const richTextFields = new Set(["description", "body"]);
 
 export async function getHomepageContent(): Promise<HomepageContent> {
   const rawContent = await readFile(homepagePath, "utf8");
@@ -114,27 +113,12 @@ export async function getBlogStaticParams(): Promise<Array<{ slug: string }>> {
   }));
 }
 
-function normalizeRichText(value: unknown): RichTextRoot | undefined {
-  if (typeof value !== "string") {
-    return isRichTextRoot(value) ? value : undefined;
+function normalizeRichText(value: unknown): RichTextValue {
+  if (typeof value === "string") {
+    return value.trim() || undefined;
   }
 
-  const paragraphs = value
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-
-  if (paragraphs.length === 0) {
-    return undefined;
-  }
-
-  return {
-    type: "root",
-    children: paragraphs.map((paragraph) => ({
-      type: "p",
-      children: [{ type: "text", text: paragraph }],
-    })),
-  } satisfies RichTextRoot;
+  return isRichTextRoot(value) ? value : undefined;
 }
 
 function isRichTextRoot(value: unknown): value is RichTextRoot {

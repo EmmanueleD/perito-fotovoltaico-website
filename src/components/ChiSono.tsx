@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Award, Users, Lightbulb, Shield, Star, Check, BarChart } from 'lucide-react'
-import { TinaMarkdown } from 'tinacms/dist/rich-text'
+import RichTextContent from "@/components/RichTextContent";
 import { tinaField } from "tinacms/dist/react"
 import type { HomepageChiSono, HomepageFeature } from "@/lib/content-types"
 
@@ -33,7 +33,7 @@ export default function ChiSono({ data }: ChiSonoProps) {
               {data?.image || "/IMG_9618.jpeg" ? (
                 <img 
                   src={data?.image || "/IMG_9618.jpeg"} 
-                  alt="Danilo Fulminis - Perito Industriale specializzato in sistemi fotovoltaici e energie rinnovabili" 
+                 alt="Danilo Fulminis - Perito Industriale Laureato, progettazione elettrica, meccanica, termotecnica ed efficienza energetica"
                   data-tina-field={tinaField(data, "image")}
                   className="w-full h-auto object-contain max-h-[500px] md:max-h-[600px]"
                 />
@@ -56,13 +56,22 @@ export default function ChiSono({ data }: ChiSonoProps) {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-8 text-center" data-tina-field={tinaField(data, "title")}>
-  {data?.title ? data.title.split(' ').map((word, index) => index === 0 ? word : <span key={index} className="text-blue-800">{word}</span>) : <>Chi <span className="text-blue-800">Sono</span></>}
+  {data?.title ? (
+  <>
+    {data.title.split(' ')[0]}{' '}
+    <span className="text-blue-800">
+      {data.title.split(' ').slice(1).join(' ')}
+    </span>
+  </>
+) : (
+  <>Chi <span className="text-blue-800">Sono</span></>
+)}
             </h2>
             
-            <div className="text-lg text-gray-700 mb-8 leading-relaxed text-center max-w-3xl mx-auto" data-tina-field={tinaField(data, "description")}>
+            <div className="text-base md:text-lg text-gray-700 mb-8 leading-relaxed text-left max-w-3xl mx-auto" data-tina-field={tinaField(data, "description")}>
               <div className="prose max-w-none">
                 {data?.description ? (
-                  <TinaMarkdown content={data.description as never} />
+                  <RichTextContent content={data.description} />
                 ) : (
                   <p>
                     Con oltre <span className="font-semibold text-blue-800">15 anni di esperienza</span> nel settore energetico,

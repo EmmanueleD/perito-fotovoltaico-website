@@ -13,7 +13,7 @@ export type RichTextRoot = {
   children: RichTextBlock[];
 };
 
-export type RichTextValue = RichTextRoot | null | undefined;
+export type RichTextValue = string | RichTextRoot | null | undefined;
 
 export interface HomepageHero {
   [key: string]: unknown;
