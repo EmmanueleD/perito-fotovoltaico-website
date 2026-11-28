@@ -39,7 +39,13 @@
       "url": "/cookie"
     }
   ],
-  "socials": [],
+  "socials": [
+    {
+      "label": "www.linkedin.com",
+      "url": "www.linkedin.com/in/danilo-fulminis-1451308b"
+    }
+  ],
   "seoTitle": "Studio Fulminis | Progettazione elettrica e termotecnica",
-  "seoDescription": "Studio Fulminis, con sedi a Parma e Cesena: progettazione di impianti elettrici, meccanici e termotecnici, fotovoltaico, automazione ed efficienza energetica."
+  "seoDescription": "Progettazione di impianti elettrici, meccanici e termotecnici, automazione ed efficienza energetica a Cesena e Parma. Consulenza per privati, installatori e aziende.",
+  "shareImage": "/Banner_oro_fondo_scuro.png"
 }
