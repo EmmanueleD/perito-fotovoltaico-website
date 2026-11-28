@@ -196,6 +196,16 @@
       "title": "Come possiamo aiutarti?",
       "body": "Esigenze differenti. Un unico riferimento tecnico.\n",
       "columns": "3",
+      "items": [
+        {
+          "title": "Sei un installatore?",
+          "body": "**Conosco il tuo lavoro. È stato anche il mio.**\n\nIl tuo ufficio tecnico esterno, con l'esperienza di chi conosce le esigenze del cantiere. Progettazione e supporto tecnico concretamente orientati alla realizzazione degli impianti.\n",
+          "link": {
+            "label": "Scopri come collaborare",
+            "url": "https://www.studiofulminis.it/#contatti"
+          }
+        }
+      ],
       "id": "soluzioni",
       "background": "surface",
       "spacing": "normal",
