@@ -1,12 +1,12 @@
 {
-  "phone": "+39 351 4804500",
+  "name": "Studio Fulminis",
+  "logo": "/Simbolo_oro_trasparente.svg",
+  "tagline": "Ingegneria industriale",
   "email": "info@studiofulminis.it",
+  "phone": "+39 351 4804500",
   "address": "Via Violone, 264 Cesena (FC) - Via Buffolara 57/b Parma (PR)",
   "workingHours": "Lun-Ven: 9:00 - 18:00",
   "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11858.02992042182!2d12.23969471557754!3d44.1385098875493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132ca4c72441c673%3A0xa9c91aa75fd5cbb5!2sRocca%20Malatestiana!5e1!3m2!1sit!2sit!4v1757870847736!5m2!1sit!2sit",
-  "name": "Studio Fulminis",
-  "logo": "/images/logo.png",
-  "tagline": "Ingegneria industriale",
   "navigation": [
     {
       "label": "Home",
