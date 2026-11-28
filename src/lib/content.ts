@@ -1,3 +1,4 @@
+import matter from "gray-matter";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import type { BlogPost, HomepageContent, RichTextRoot } from "@/lib/content-types";
@@ -14,6 +15,9 @@ const richTextFields = new Set([
 export async function getHomepageContent(): Promise<HomepageContent> {
   const rawContent = await readFile(homepagePath, "utf8");
   const parsed = JSON.parse(rawContent) as HomepageContent;
+  if (!parsed.hero?.title?.trim() || !parsed.hero?.name?.trim() || !parsed.chiSono?.title?.trim() || !parsed.servizi?.title?.trim() || !parsed.contatti?.email?.includes("@") || !parsed.contatti?.address?.trim() || !parsed.contatti?.phone?.trim()) {
+    throw new Error("Invalid essential homepage content");
+  }
 
   return {
     ...parsed,
@@ -55,7 +59,8 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost> {
   const filePath = path.join(postsDirectory, `${slug}.md`);
   const rawContent = await readFile(filePath, "utf8");
-  const { frontmatter, body } = parseMarkdownDocument(rawContent);
+  const { data: frontmatter, content: body } = matter(rawContent);
+  if (frontmatter.date instanceof Date) frontmatter.date = frontmatter.date.toISOString().slice(0, 10);
 
   return {
     slug,
@@ -122,95 +127,6 @@ function isRichTextRoot(value: unknown): value is RichTextRoot {
 }
 
 type FrontmatterValue = string | string[];
-type Frontmatter = Record<string, FrontmatterValue>;
-
-function parseMarkdownDocument(rawContent: string): {
-  frontmatter: Frontmatter;
-  body: string;
-} {
-  if (!rawContent.startsWith("---\n")) {
-    return { frontmatter: {}, body: rawContent };
-  }
-
-  const endIndex = rawContent.indexOf("\n---", 4);
-  if (endIndex === -1) {
-    return { frontmatter: {}, body: rawContent };
-  }
-
-  const frontmatterBlock = rawContent.slice(4, endIndex);
-  const body = rawContent.slice(endIndex + 4).replace(/^\s*\n/, "");
-
-  return {
-    frontmatter: parseFrontmatter(frontmatterBlock),
-    body
-  };
-}
-
-function parseFrontmatter(block: string): Frontmatter {
-  const lines = block.split("\n");
-  const result: Frontmatter = {};
-
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index];
-    if (!line.trim()) {
-      continue;
-    }
-
-    const keyValueMatch = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
-    if (!keyValueMatch) {
-      continue;
-    }
-
-    const [, key, rawValue] = keyValueMatch;
-
-    if (rawValue === "") {
-      const values: string[] = [];
-      while (lines[index + 1]?.startsWith("  - ")) {
-        index += 1;
-        values.push(unquote(lines[index].slice(4).trim()));
-      }
-      result[key] = values;
-      continue;
-    }
-
-    if (rawValue === ">-") {
-      const foldedLines: string[] = [];
-      while (lines[index + 1]?.startsWith("  ")) {
-        index += 1;
-        foldedLines.push(lines[index].trim());
-      }
-      result[key] = foldedLines.join(" ");
-      continue;
-    }
-
-    if (richTextFields.has(key) && rawValue === "|") {
-      const blockLines: string[] = [];
-      while (lines[index + 1]?.startsWith("  ")) {
-        index += 1;
-        blockLines.push(lines[index].slice(2));
-      }
-      result[key] = blockLines.join("\n");
-      continue;
-    }
-
-    result[key] = unquote(rawValue);
-  }
-
-  return result;
-}
-
-function readString(value: FrontmatterValue | undefined, fallback: string): string {
-  return typeof value === "string" && value.trim() ? value : fallback;
-}
-
-function readOptionalString(value: FrontmatterValue | undefined): string | undefined {
-  return typeof value === "string" && value.trim() ? value : undefined;
-}
-
-function readStringArray(value: FrontmatterValue | undefined): string[] {
-  return Array.isArray(value) ? value : [];
-}
-
-function unquote(value: string): string {
-  return value.replace(/^['"]|['"]$/g, "");
-}
+function readString(value: FrontmatterValue | undefined, fallback: string): string { return typeof value === "string" && value.trim() ? value : fallback; }
+function readOptionalString(value: FrontmatterValue | undefined): string | undefined { return typeof value === "string" && value.trim() ? value : undefined; }
+function readStringArray(value: FrontmatterValue | undefined): string[] { return Array.isArray(value) ? value : []; }
