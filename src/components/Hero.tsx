@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TinaMarkdown } from "tinacms/dist/rich-text";
+import RichTextContent from "@/components/RichTextContent";
 import { tinaField } from "tinacms/dist/react";
 import { Sun } from "lucide-react";
 import Image from "next/image";
@@ -71,7 +71,7 @@ export default function Hero({ data }: HeroProps) {
             className="text-xl md:text-2xl text-gray-600 mb-12 text-center font-semibold uppercase tracking-wide"
             data-tina-field={tinaField(data, "subtitle")}
           >
-            {data?.subtitle || "SPECIALISTA IN SISTEMI FOTOVOLTAICI"}
+            {data?.subtitle || "PROGETTAZIONE ELETTRICA, MECCANICA E TERMOTECNICA"}
           </p>
 
           {/* Description */}
@@ -80,16 +80,7 @@ export default function Hero({ data }: HeroProps) {
             data-tina-field={tinaField(data, "description")}
           >
             {data?.description ? (
-              <TinaMarkdown
-                content={data.description as never}
-                components={{
-                  p: (props?: { children: React.ReactNode }) => (
-                    <p className="text-lg md:text-xl text-gray-700 mb-4">
-                      {props?.children}
-                    </p>
-                  ),
-                }}
-              />
+             <RichTextContent content={data.description} /> 
             ) : (
               <p>
                 Con oltre{" "}

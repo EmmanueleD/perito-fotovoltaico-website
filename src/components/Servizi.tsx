@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { Sun, Settings, BarChart3, Shield, Wrench, Calculator, Lightbulb, Check } from 'lucide-react'
 import { tinaField } from "tinacms/dist/react"
-import { TinaMarkdown } from 'tinacms/dist/rich-text'
+import RichTextContent from "@/components/RichTextContent";
 import type { ComponentType, SVGProps } from 'react'
 import type { HomepageService, HomepageServizi } from "@/lib/content-types"
 
@@ -57,7 +57,7 @@ export default function Servizi({ data }: ServiziProps) {
           )}
           {data?.description && (
             <div className="prose max-w-3xl mx-auto mt-6" data-tina-field={tinaField(data, "description")}>
-              <TinaMarkdown content={data.description as never} />
+              <RichTextContent content={data.description} />
             </div>
           )}
         </motion.div>
@@ -96,7 +96,7 @@ export default function Servizi({ data }: ServiziProps) {
                   className="text-gray-600 mb-6 flex-grow"
                   data-tina-field={tinaField(data, `services.${index}.description`)}
                 >
-                  {service.description}
+                  <RichTextContent content={service.description} />
                 </div>
 
                 {/* Features */}
@@ -130,10 +130,12 @@ export default function Servizi({ data }: ServiziProps) {
         >
           <div className="bg-white border border-gray-200 p-8 shadow-lg">
             <h3 className="text-2xl font-bold mb-4 text-center text-gray-800">
-              Pronto per il tuo progetto fotovoltaico?
+              Hai un impianto da realizzare o modificare?
             </h3>
             <p className="text-lg mb-8 text-gray-600 text-center">
-              Contattami per una consulenza personalizzata e scopri come risparmiare con l'energia solare.
+              Affidati a uno studio di progettazione indipendente.
+Affianchiamo privati, aziende e imprese installatrici
+nello sviluppo di soluzioni impiantistiche integrate.
             </p>
             <motion.button
               onClick={scrollToContact}
@@ -141,7 +143,7 @@ export default function Servizi({ data }: ServiziProps) {
               whileTap={{ scale: 0.95 }}
               className="bg-blue-800 text-white px-8 py-4 text-lg font-semibold hover:bg-blue-900 transition-colors shadow-md cursor-pointer"
             >
-              Richiedi preventivo gratuito
+              Richiedi una consulenza tecnica
             </motion.button>
           </div>
         </motion.div>
