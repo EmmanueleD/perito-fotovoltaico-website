@@ -202,3 +202,31 @@ test(
     for (const heading of fonts.headings) assert.match(heading, /Georgia/);
   },
 );
+test("F6 unresolved action settings degrade to a link without href instead of breaking the block", () => {
+  const blocks = [
+    {
+      _template: "cta",
+      id: "consulenza",
+      title: "Prenota una consulenza",
+      body: "Testo di prova.",
+      layout: "neutral",
+      links: [
+        { label: "Chiama ora", target: "phone" },
+        { label: "Invia email", target: "email" },
+        { label: "Indirizzo web" },
+      ],
+    },
+  ];
+  for (const settings of [
+    site,
+    { ...site, phone: "", email: "" },
+    { ...site, phone: "n/d", email: "" },
+  ]) {
+    const html = render.blocks(blocks, settings);
+    assert.match(html, /Prenota una consulenza/);
+    assert.doesNotMatch(html, /href="(?:tel:|mailto:)"/);
+  }
+  const resolved = render.blocks(blocks, site);
+  assert.match(resolved, /href="tel:/);
+  assert.match(resolved, /href="mailto:/);
+});

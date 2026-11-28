@@ -85,11 +85,17 @@ export function permittedUrl(value: string): string | undefined {
     return undefined;
   }
 }
-export function actionUrl(action: EditorialAction, site: SiteSettings): string {
-  if (action.target === "phone")
-    return safeUrl(`tel:${site.phone.replace(/[^+\d]/g, "")}`);
-  if (action.target === "email") return safeUrl(`mailto:${site.email}`);
-  return safeUrl(action.url ?? "");
+export function actionUrl(
+  action: EditorialAction,
+  site: SiteSettings,
+): string | undefined {
+  if (action.target === "phone") {
+    const digits = site.phone.replace(/[^+\d]/g, "");
+    return digits ? permittedUrl(`tel:${digits}`) : undefined;
+  }
+  if (action.target === "email")
+    return site.email ? permittedUrl(`mailto:${site.email}`) : undefined;
+  return permittedUrl(action.url ?? "");
 }
 export interface SiteSettings {
   name: string;
