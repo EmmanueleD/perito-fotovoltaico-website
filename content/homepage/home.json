@@ -212,6 +212,14 @@
             "label": "Soluzioni per la tua casa",
             "url": "https://www.studiofulminis.it/#contatti"
           }
+        },
+        {
+          "title": "Hai un'azienda?",
+          "body": "Impianti industriali, nuovi macchinari, ampliamenti produttivi, adeguamenti tecnologici ed efficienza energetica. Un riferimento tecnico indipendente per pianificare e valorizzare gli investimenti della tua impresa.\n",
+          "link": {
+            "label": "Soluzioni per le imprese",
+            "url": "https://www.studiofulminis.it/#contatti"
+          }
         }
       ],
       "id": "soluzioni",
