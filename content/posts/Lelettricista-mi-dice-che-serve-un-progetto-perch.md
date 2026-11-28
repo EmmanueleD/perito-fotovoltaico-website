@@ -1,5 +1,5 @@
 ---
-title: 'L''elettricista mi dice che serve un progetto: perché?'
+title: 'L’elettricista mi dice che serve un progetto: perché?'
 tags:
   - Progettazione elettrica
   - Impianti elettrici
