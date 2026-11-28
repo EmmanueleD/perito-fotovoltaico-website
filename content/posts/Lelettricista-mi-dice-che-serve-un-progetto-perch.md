@@ -11,6 +11,7 @@ tags:
   - Studio Fulminis
 date: 2026-11-28T10:28:31.829Z
 excerpt: 'L''elettricista ti ha detto che serve un progetto? Scopri perché progettare un impianto prima dei lavori può ridurre gli imprevisti, migliorare la sicurezza e tutelare il tuo investimento.'
+coverImage: /Progettare-Prima_-Consulenza-Elettrica-Familiare.png
 ---
 
 Stai ristrutturando casa, ampliando la tua attività commerciale oppure modificando un impianto elettrico esistente. Hai contattato un elettricista per un preventivo e, durante il sopralluogo, ti viene detto che occorre rivolgersi a un progettista.
@@ -127,7 +128,7 @@ Se stai programmando una ristrutturazione o un nuovo intervento impiantistico a 
 
 **<span style="color: #6A4C93">Prima di installare, progettiamo.</span>**
 
-Riferimento normativo: Decreto Ministeriale 22 gennaio 2008, n. 37, articoli 5, 7 e 11. 
+Riferimento normativo: Decreto Ministeriale 22 gennaio 2008, n. 37, articoli 5, 7 e 11.
 
 Le indicazioni sono di carattere generale e non sostituiscono la valutazione tecnica del singolo intervento.
 
@@ -135,4 +136,4 @@ Autore: Danilo Fulminis – Perito Industriale Laureato
 
 Studio Fulminis – Ingegneria Industriale
 
-www\.studiofulminis.it
+[www.studiofulminis.it](http://www.studiofulminis.it)
