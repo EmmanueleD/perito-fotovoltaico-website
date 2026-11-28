@@ -1,17 +1,17 @@
 {
-  "brand": "#1e40af",
-  "accent": "#16a34a",
+  "brand": "#000000",
+  "accent": "#D6B05F",
   "background": "#ffffff",
-  "surface": "#f9fafb",
-  "text": "#1f2937",
-  "secondaryText": "#4b5563",
+  "surface": "#F5F5F3",
+  "text": "#222222",
+  "secondaryText": "#555B63",
   "headingFont": "siemens",
   "bodyFont": "siemens",
-  "baseSize": 16,
-  "headingScale": 1.25,
+  "baseSize": 17,
+  "headingScale": 1.35,
   "spacingUnit": 8,
-  "sectionSpacing": 10,
-  "cardRadius": 12,
-  "buttonRadius": 8,
-  "contentWidth": 1280
+  "sectionSpacing": 9,
+  "cardRadius": 8,
+  "buttonRadius": 5,
+  "contentWidth": 1360
 }
