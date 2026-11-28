@@ -186,6 +186,8 @@
       ],
       "layout": "",
       "id": "hero",
+      "background": "brand",
+      "spacing": "compact",
       "_template": "intro"
     },
     {
