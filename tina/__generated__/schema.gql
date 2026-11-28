@@ -104,7 +104,8 @@ union DocumentNode = Page | Site | Theme | Homepage | Post | Folder
 
 type PageBlocksIntroLinks {
   label: String!
-  url: String!
+  target: String
+  url: String
 }
 
 type PageBlocksIntro {
@@ -130,7 +131,8 @@ type PageBlocksText {
 
 type PageBlocksImageTextLinks {
   label: String!
-  url: String!
+  target: String
+  url: String
 }
 
 type PageBlocksImageText {
@@ -199,7 +201,8 @@ type PageBlocksFaq {
 
 type PageBlocksCtaLinks {
   label: String!
-  url: String!
+  target: String
+  url: String
 }
 
 type PageBlocksCta {
@@ -264,6 +267,7 @@ input RichTextFilter {
 
 input PageBlocksIntroLinksFilter {
   label: StringFilter
+  target: StringFilter
   url: StringFilter
 }
 
@@ -290,6 +294,7 @@ input PageBlocksTextFilter {
 
 input PageBlocksImageTextLinksFilter {
   label: StringFilter
+  target: StringFilter
   url: StringFilter
 }
 
@@ -359,6 +364,7 @@ input PageBlocksFaqFilter {
 
 input PageBlocksCtaLinksFilter {
   label: StringFilter
+  target: StringFilter
   url: StringFilter
 }
 
@@ -554,7 +560,8 @@ type ThemeConnection implements Connection {
 
 type HomepageBlocksIntroLinks {
   label: String!
-  url: String!
+  target: String
+  url: String
 }
 
 type HomepageBlocksIntro {
@@ -580,7 +587,8 @@ type HomepageBlocksText {
 
 type HomepageBlocksImageTextLinks {
   label: String!
-  url: String!
+  target: String
+  url: String
 }
 
 type HomepageBlocksImageText {
@@ -649,7 +657,8 @@ type HomepageBlocksFaq {
 
 type HomepageBlocksCtaLinks {
   label: String!
-  url: String!
+  target: String
+  url: String
 }
 
 type HomepageBlocksCta {
@@ -688,6 +697,7 @@ type Homepage implements Node & Document {
 
 input HomepageBlocksIntroLinksFilter {
   label: StringFilter
+  target: StringFilter
   url: StringFilter
 }
 
@@ -714,6 +724,7 @@ input HomepageBlocksTextFilter {
 
 input HomepageBlocksImageTextLinksFilter {
   label: StringFilter
+  target: StringFilter
   url: StringFilter
 }
 
@@ -783,6 +794,7 @@ input HomepageBlocksFaqFilter {
 
 input HomepageBlocksCtaLinksFilter {
   label: StringFilter
+  target: StringFilter
   url: StringFilter
 }
 
@@ -914,6 +926,7 @@ input DocumentMutation {
 
 input PageBlocksIntroLinksMutation {
   label: String
+  target: String
   url: String
 }
 
@@ -940,6 +953,7 @@ input PageBlocksTextMutation {
 
 input PageBlocksImageTextLinksMutation {
   label: String
+  target: String
   url: String
 }
 
@@ -1009,6 +1023,7 @@ input PageBlocksFaqMutation {
 
 input PageBlocksCtaLinksMutation {
   label: String
+  target: String
   url: String
 }
 
@@ -1105,6 +1120,7 @@ input ThemeMutation {
 
 input HomepageBlocksIntroLinksMutation {
   label: String
+  target: String
   url: String
 }
 
@@ -1131,6 +1147,7 @@ input HomepageBlocksTextMutation {
 
 input HomepageBlocksImageTextLinksMutation {
   label: String
+  target: String
   url: String
 }
 
@@ -1200,6 +1217,7 @@ input HomepageBlocksFaqMutation {
 
 input HomepageBlocksCtaLinksMutation {
   label: String
+  target: String
   url: String
 }
 

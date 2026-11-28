@@ -242,7 +242,8 @@ export type DocumentNode = Page | Site | Theme | Homepage | Post | Folder;
 export type PageBlocksIntroLinks = {
   __typename?: 'PageBlocksIntroLinks';
   label: Scalars['String']['output'];
-  url: Scalars['String']['output'];
+  target?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type PageBlocksIntro = {
@@ -271,7 +272,8 @@ export type PageBlocksText = {
 export type PageBlocksImageTextLinks = {
   __typename?: 'PageBlocksImageTextLinks';
   label: Scalars['String']['output'];
-  url: Scalars['String']['output'];
+  target?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type PageBlocksImageText = {
@@ -349,7 +351,8 @@ export type PageBlocksFaq = {
 export type PageBlocksCtaLinks = {
   __typename?: 'PageBlocksCtaLinks';
   label: Scalars['String']['output'];
-  url: Scalars['String']['output'];
+  target?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type PageBlocksCta = {
@@ -417,6 +420,7 @@ export type RichTextFilter = {
 
 export type PageBlocksIntroLinksFilter = {
   label?: InputMaybe<StringFilter>;
+  target?: InputMaybe<StringFilter>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -443,6 +447,7 @@ export type PageBlocksTextFilter = {
 
 export type PageBlocksImageTextLinksFilter = {
   label?: InputMaybe<StringFilter>;
+  target?: InputMaybe<StringFilter>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -512,6 +517,7 @@ export type PageBlocksFaqFilter = {
 
 export type PageBlocksCtaLinksFilter = {
   label?: InputMaybe<StringFilter>;
+  target?: InputMaybe<StringFilter>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -719,7 +725,8 @@ export type ThemeConnection = Connection & {
 export type HomepageBlocksIntroLinks = {
   __typename?: 'HomepageBlocksIntroLinks';
   label: Scalars['String']['output'];
-  url: Scalars['String']['output'];
+  target?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type HomepageBlocksIntro = {
@@ -748,7 +755,8 @@ export type HomepageBlocksText = {
 export type HomepageBlocksImageTextLinks = {
   __typename?: 'HomepageBlocksImageTextLinks';
   label: Scalars['String']['output'];
-  url: Scalars['String']['output'];
+  target?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type HomepageBlocksImageText = {
@@ -826,7 +834,8 @@ export type HomepageBlocksFaq = {
 export type HomepageBlocksCtaLinks = {
   __typename?: 'HomepageBlocksCtaLinks';
   label: Scalars['String']['output'];
-  url: Scalars['String']['output'];
+  target?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type HomepageBlocksCta = {
@@ -868,6 +877,7 @@ export type Homepage = Node & Document & {
 
 export type HomepageBlocksIntroLinksFilter = {
   label?: InputMaybe<StringFilter>;
+  target?: InputMaybe<StringFilter>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -894,6 +904,7 @@ export type HomepageBlocksTextFilter = {
 
 export type HomepageBlocksImageTextLinksFilter = {
   label?: InputMaybe<StringFilter>;
+  target?: InputMaybe<StringFilter>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -963,6 +974,7 @@ export type HomepageBlocksFaqFilter = {
 
 export type HomepageBlocksCtaLinksFilter = {
   label?: InputMaybe<StringFilter>;
+  target?: InputMaybe<StringFilter>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -1193,6 +1205,7 @@ export type DocumentMutation = {
 
 export type PageBlocksIntroLinksMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1219,6 +1232,7 @@ export type PageBlocksTextMutation = {
 
 export type PageBlocksImageTextLinksMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1288,6 +1302,7 @@ export type PageBlocksFaqMutation = {
 
 export type PageBlocksCtaLinksMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1384,6 +1399,7 @@ export type ThemeMutation = {
 
 export type HomepageBlocksIntroLinksMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1410,6 +1426,7 @@ export type HomepageBlocksTextMutation = {
 
 export type HomepageBlocksImageTextLinksMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1479,6 +1496,7 @@ export type HomepageBlocksFaqMutation = {
 
 export type HomepageBlocksCtaLinksMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
+  target?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1558,6 +1576,7 @@ export type RichTextFilter = {
 
 export type PageBlocksIntroLinksFilter = {
   label?: StringFilter | null | undefined;
+  target?: StringFilter | null | undefined;
   url?: StringFilter | null | undefined;
 };
 
@@ -1584,6 +1603,7 @@ export type PageBlocksTextFilter = {
 
 export type PageBlocksImageTextLinksFilter = {
   label?: StringFilter | null | undefined;
+  target?: StringFilter | null | undefined;
   url?: StringFilter | null | undefined;
 };
 
@@ -1653,6 +1673,7 @@ export type PageBlocksFaqFilter = {
 
 export type PageBlocksCtaLinksFilter = {
   label?: StringFilter | null | undefined;
+  target?: StringFilter | null | undefined;
   url?: StringFilter | null | undefined;
 };
 
@@ -1759,6 +1780,7 @@ export type ThemeFilter = {
 
 export type HomepageBlocksIntroLinksFilter = {
   label?: StringFilter | null | undefined;
+  target?: StringFilter | null | undefined;
   url?: StringFilter | null | undefined;
 };
 
@@ -1785,6 +1807,7 @@ export type HomepageBlocksTextFilter = {
 
 export type HomepageBlocksImageTextLinksFilter = {
   label?: StringFilter | null | undefined;
+  target?: StringFilter | null | undefined;
   url?: StringFilter | null | undefined;
 };
 
@@ -1854,6 +1877,7 @@ export type HomepageBlocksFaqFilter = {
 
 export type HomepageBlocksCtaLinksFilter = {
   label?: StringFilter | null | undefined;
+  target?: StringFilter | null | undefined;
   url?: StringFilter | null | undefined;
 };
 
@@ -1915,13 +1939,13 @@ export type PostFilter = {
 };
 
 export type PagePartsFragment = { __typename: 'Page', title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, slug: string, blocks: Array<
-    | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, url: string } | null> | null }
+    | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, target: string | null, url: string | null } | null> | null }
     | { __typename: 'PageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
-    | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, url: string } | null> | null }
+    | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, target: string | null, url: string | null } | null> | null }
     | { __typename: 'PageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'PageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
     | { __typename: 'PageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
     | { __typename: 'PageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
-    | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, url: string } | null> | null }
+    | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, target: string | null, url: string | null } | null> | null }
     | { __typename: 'PageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
    | null> | null };
 
@@ -1930,13 +1954,13 @@ export type SitePartsFragment = { __typename: 'Site', name: string, logo: string
 export type ThemePartsFragment = { __typename: 'Theme', brand: string, accent: string, background: string, surface: string, text: string, secondaryText: string, headingFont: string, bodyFont: string, baseSize: number, headingScale: number, spacingUnit: number, sectionSpacing: number, cardRadius: number, buttonRadius: number, contentWidth: number };
 
 export type HomepagePartsFragment = { __typename: 'Homepage', title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, blocks: Array<
-    | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, url: string } | null> | null }
+    | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, target: string | null, url: string | null } | null> | null }
     | { __typename: 'HomepageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
-    | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, url: string } | null> | null }
+    | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, target: string | null, url: string | null } | null> | null }
     | { __typename: 'HomepageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'HomepageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
     | { __typename: 'HomepageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
     | { __typename: 'HomepageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
-    | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, url: string } | null> | null }
+    | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, target: string | null, url: string | null } | null> | null }
     | { __typename: 'HomepageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
    | null> | null };
 
@@ -1948,13 +1972,13 @@ export type PageQueryVariables = Exact<{
 
 
 export type PageQuery = { page: { __typename: 'Page', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, slug: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
-      | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, url: string } | null> | null }
+      | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, target: string | null, url: string | null } | null> | null }
       | { __typename: 'PageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
-      | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, url: string } | null> | null }
+      | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, target: string | null, url: string | null } | null> | null }
       | { __typename: 'PageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'PageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
       | { __typename: 'PageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
       | { __typename: 'PageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
-      | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, url: string } | null> | null }
+      | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, target: string | null, url: string | null } | null> | null }
       | { __typename: 'PageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
      | null> | null } };
 
@@ -1969,13 +1993,13 @@ export type PageConnectionQueryVariables = Exact<{
 
 
 export type PageConnectionQuery = { pageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Page', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, slug: string, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
-          | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, url: string } | null> | null }
+          | { __typename: 'PageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksIntroLinks', label: string, target: string | null, url: string | null } | null> | null }
           | { __typename: 'PageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
-          | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, url: string } | null> | null }
+          | { __typename: 'PageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksImageTextLinks', label: string, target: string | null, url: string | null } | null> | null }
           | { __typename: 'PageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'PageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
           | { __typename: 'PageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
           | { __typename: 'PageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'PageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
-          | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, url: string } | null> | null }
+          | { __typename: 'PageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'PageBlocksCtaLinks', label: string, target: string | null, url: string | null } | null> | null }
           | { __typename: 'PageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
          | null> | null } | null } | null> | null } };
 
@@ -2023,13 +2047,13 @@ export type HomepageQueryVariables = Exact<{
 
 
 export type HomepageQuery = { homepage: { __typename: 'Homepage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
-      | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, url: string } | null> | null }
+      | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, target: string | null, url: string | null } | null> | null }
       | { __typename: 'HomepageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
-      | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, url: string } | null> | null }
+      | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, target: string | null, url: string | null } | null> | null }
       | { __typename: 'HomepageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'HomepageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
       | { __typename: 'HomepageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
       | { __typename: 'HomepageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
-      | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, url: string } | null> | null }
+      | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, target: string | null, url: string | null } | null> | null }
       | { __typename: 'HomepageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
      | null> | null } };
 
@@ -2044,13 +2068,13 @@ export type HomepageConnectionQueryVariables = Exact<{
 
 
 export type HomepageConnectionQuery = { homepageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Homepage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, shareImage: string | null, noIndex: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
-          | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, url: string } | null> | null }
+          | { __typename: 'HomepageBlocksIntro', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksIntroLinks', label: string, target: string | null, url: string | null } | null> | null }
           | { __typename: 'HomepageBlocksText', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null }
-          | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, url: string } | null> | null }
+          | { __typename: 'HomepageBlocksImageText', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksImageTextLinks', label: string, target: string | null, url: string | null } | null> | null }
           | { __typename: 'HomepageBlocksCards', title: string | null, body: TinaMarkdownContent | null, columns: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksCardsItems', title: string | null, body: TinaMarkdownContent | null, image: string | null, imageAlt: string | null, icon: string | null, link: { __typename: 'HomepageBlocksCardsItemsLink', label: string, url: string } | null } | null> | null }
           | { __typename: 'HomepageBlocksPoints', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksPointsItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
           | { __typename: 'HomepageBlocksFaq', title: string | null, id: string | null, background: string | null, spacing: string | null, items: Array<{ __typename: 'HomepageBlocksFaqItems', title: string | null, body: TinaMarkdownContent | null } | null> | null }
-          | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, url: string } | null> | null }
+          | { __typename: 'HomepageBlocksCta', title: string | null, body: TinaMarkdownContent | null, layout: string | null, id: string | null, background: string | null, spacing: string | null, links: Array<{ __typename: 'HomepageBlocksCtaLinks', label: string, target: string | null, url: string | null } | null> | null }
           | { __typename: 'HomepageBlocksContacts', title: string | null, body: TinaMarkdownContent | null, visibleFields: Array<string | null> | null, showMap: boolean | null, id: string | null, background: string | null, spacing: string | null }
          | null> | null } | null } | null> | null } };
 
@@ -2091,6 +2115,7 @@ export const PagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -2114,6 +2139,7 @@ export const PagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -2172,6 +2198,7 @@ export const PagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -2261,6 +2288,7 @@ export const HomepagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -2284,6 +2312,7 @@ export const HomepagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -2342,6 +2371,7 @@ export const HomepagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout

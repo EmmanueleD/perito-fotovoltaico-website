@@ -15,6 +15,7 @@ fragment PageParts on Page {
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -38,6 +39,7 @@ fragment PageParts on Page {
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -96,6 +98,7 @@ fragment PageParts on Page {
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -182,6 +185,7 @@ fragment HomepageParts on Homepage {
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -205,6 +209,7 @@ fragment HomepageParts on Homepage {
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -263,6 +268,7 @@ fragment HomepageParts on Homepage {
       links {
         __typename
         label
+        target
         url
       }
       layout

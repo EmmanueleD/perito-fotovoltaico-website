@@ -23,6 +23,7 @@ export const PagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -46,6 +47,7 @@ export const PagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -104,6 +106,7 @@ export const PagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -193,6 +196,7 @@ export const HomepagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -216,6 +220,7 @@ export const HomepagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
@@ -274,6 +279,7 @@ export const HomepagePartsFragmentDoc = gql`
       links {
         __typename
         label
+        target
         url
       }
       layout
