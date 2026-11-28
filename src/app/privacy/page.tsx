@@ -1,10 +1,13 @@
 'use client'
 
+import { useSite } from "@/components/editorial/SiteContext"
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowLeft, Shield, Eye, Lock, Mail } from 'lucide-react'
 
 export default function PrivacyPage() {
+  const site = useSite()
+  const phoneHref = `tel:${site.phone.replace(/[^+\d]/g, "")}`
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -58,10 +61,10 @@ export default function PrivacyPage() {
               </h2>
               <p className="text-gray-700 mb-8">
                 Il Titolare del trattamento dei dati è <strong>Danilo Fulminis</strong>, Perito Industriale, 
-                con sede in Via Roma 123, 20100 Milano (MI), contattabile all'indirizzo email 
-                <a href="mailto:info@studiofulminis.it" className="text-blue-600 hover:text-blue-700">
-                  info@studiofulminis.it
-                </a> e al numero di telefono +39 333 123 4567.
+                con sede in {site.address}, contattabile all'indirizzo email{' '}
+                <a href={`mailto:${site.email}`} className="text-blue-600 hover:text-blue-700">
+                  {site.email}
+                </a> e al numero di telefono <a href={phoneHref}>{site.phone}</a>.
               </p>
 
               <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
@@ -152,15 +155,15 @@ export default function PrivacyPage() {
               <div className="bg-gray-50 p-6 rounded-lg">
                 <p className="text-gray-700 mb-2">
                   <strong>Email:</strong> 
-                  <a href="mailto:info@studiofulminis.it" className="text-blue-600 hover:text-blue-700 ml-2">
-                    info@studiofulminis.it
+                  <a href={`mailto:${site.email}`} className="text-blue-600 hover:text-blue-700 ml-2">
+                    {site.email}
                   </a>
                 </p>
                 <p className="text-gray-700 mb-2">
-                  <strong>Telefono:</strong> +39 333 123 4567
+                  <strong>Telefono:</strong> <a href={phoneHref}>{site.phone}</a>
                 </p>
                 <p className="text-gray-700">
-                  <strong>Indirizzo:</strong> Via Roma 123, 20100 Milano (MI)
+                  <strong>Indirizzo:</strong> {site.address}
                 </p>
               </div>
             </div>

@@ -321,7 +321,17 @@
       "id": "consulenza",
       "title": "Prenota una consulenza",
       "body": "Contattami per fissare un appuntamento gratuito e senza impegno per valutare la soluzione migliore per le tue esigenze energetiche.",
-      "layout": "neutral"
+      "layout": "neutral",
+      "links": [
+        {
+          "label": "Chiama ora",
+          "target": "phone"
+        },
+        {
+          "label": "Invia email",
+          "target": "email"
+        }
+      ]
     }
   ]
 }

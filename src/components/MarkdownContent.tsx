@@ -1,8 +1,4 @@
-import ReactMarkdown from "react-markdown";
+import RichText from "./editorial/RichText";
 export default function MarkdownContent({ content }: { content: string }) {
-  return (
-    <div className="editorial-prose">
-      <ReactMarkdown skipHtml>{content}</ReactMarkdown>
-    </div>
-  );
+  return <RichText content={content} />;
 }

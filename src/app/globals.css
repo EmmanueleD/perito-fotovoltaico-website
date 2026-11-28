@@ -88,8 +88,7 @@ h1,h2,h3,h4,h5,h6 {font-family:var(--editorial-headingFont);}
  .editorial-brand small {display:none;}
 }
 
-/* Ensure all text elements use Siemens Sans */
-h1, h2, h3, h4, h5, h6,
+/* Body elements inherit the selected body font; headings retain their own token. */
 p, span, a, li, td, th, label, input, textarea, button, select, option {
   font-family: inherit;
 }

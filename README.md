@@ -146,7 +146,7 @@ Use Tina’s standard forms, ordered block lists and media picker: no custom edi
 
 1. Run `npm ci`, then `npm run dev` and open `/admin/index.html` in local mode.
 2. Edit **Homepage**, or create a document under **Pagine**. Use a single lowercase address (letters, numbers, hyphens), identical to the filename. Reserved routes (`blog`, `admin`, `privacy`, `cookie`, `api`, assets and framework routes) fail validation. Nested addresses are intentionally unsupported.
-3. Add/reorder the eight block types. Links are limited to two (one for Text and image); items stay within their block. Choose theme backgrounds and compact/normal/wide spacing rather than arbitrary CSS.
+3. Add/reorder the eight block types. Links are limited to two (one for Text and image); items stay within their block. Choose theme backgrounds and compact/normal/wide spacing rather than arbitrary CSS. For block actions, select an ordinary web address or the studio phone/email target; contact targets resolve from site settings rather than copying the contact value into the block.
 4. Add a page to **Impostazioni sito → Menu principale** separately; creation never changes navigation.
 5. Set SEO title, description, share image and no-index per page; site defaults live in **Impostazioni sito**.
 
@@ -169,3 +169,9 @@ Full token coverage: block homepage, generic pages, header and footer. Shared bo
 Local Tina GraphQL supplies the real query/variables/data to `useTina`; the protected homepage and generic page route share the block preview. Ordinary static visitors render filesystem data, not a cloud request. Unsaved homepage and generic-page block title changes were verified in the native preview iframe and reset without saving. A disposable generic page was created and saved through the native Tina UI, served locally with its SEO title, verified in the static export, then removed with all original content hashes unchanged. Global theme/settings live updates are **not verified or promised**; save and refresh the local site to inspect them. Production cloud preview requires the configured TinaCloud project/branch and remains an account-owner verification step.
 
 `npm test`, `npx tsc --noEmit --incremental false`, and `npm run build:static` check the local export. The latter skips loading local env files; without client ID/token it explicitly builds a local-only admin for verification. **Do not deploy that local-only admin artifact.** In cPanel CI the existing public client ID and read-only token environment values generate the cloud-connected admin instead; a partial configuration fails instead of silently selecting local mode. The existing cPanel workflow builds `out/`, writes its static `.htaccess`, and uploads that artifact. New pages and theme changes require that normal repository build/publish flow; no server-side Next runtime is needed. This intervention performs no remote deployment or account/credential inspection.
+
+### Targeted correction checks
+
+`node --test tests/editorial-corrections.test.mjs` exercises appointment actions, active policy contacts, guarded Markdown contact links, and meaningful homepage content. Homepage validation accepts any reordered/reduced composition with visible text, media, card content or centralized contacts, but rejects all-empty blocks; it does not require the original sections.
+
+For the heading-font cascade regression, open the built homepage in a local Orca browser tab and run `ORCA_FONT_PROBE_PAGE=<browser-page-id> npm test`. That test reads real computed body/h1/h2/h3 fonts with different approved font tokens and restores the temporary browser styles. Without an explicit local page ID it is reported as skipped, not as browser proof.

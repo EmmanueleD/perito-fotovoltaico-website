@@ -1,18 +1,11 @@
 import ReactMarkdown from "react-markdown";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import type { Components } from "tinacms/dist/rich-text";
-import { safeUrl } from "../../lib/editorial/model";
-function permitted(value: string) {
-  try {
-    return safeUrl(value);
-  } catch {
-    return undefined;
-  }
-}
+import { permittedUrl } from "../../lib/editorial/model";
 const components: Components<Record<string, never>> = {
-  a: (props) => <a href={permitted(props?.url ?? "")}>{props?.children}</a>,
+  a: (props) => <a href={permittedUrl(props?.url ?? "")}>{props?.children}</a>,
   img: (props) => {
-    const src = permitted(props?.url ?? "");
+    const src = permittedUrl(props?.url ?? "");
     return src ? <img src={src} alt={props?.alt ?? ""} loading="lazy" /> : null;
   },
 };
@@ -25,7 +18,9 @@ export default function RichText({
   return (
     <div className="editorial-prose">
       {typeof content === "string" ? (
-        <ReactMarkdown skipHtml>{content}</ReactMarkdown>
+        <ReactMarkdown skipHtml urlTransform={(url) => permittedUrl(url) ?? ""}>
+          {content}
+        </ReactMarkdown>
       ) : (
         <TinaMarkdown
           content={content as Parameters<typeof TinaMarkdown>[0]["content"]}

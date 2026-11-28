@@ -73,6 +73,24 @@ export interface EditorialLink {
   label: string;
   url: string;
 }
+export interface EditorialAction {
+  label: string;
+  target?: "url" | "phone" | "email";
+  url?: string;
+}
+export function permittedUrl(value: string): string | undefined {
+  try {
+    return safeUrl(value);
+  } catch {
+    return undefined;
+  }
+}
+export function actionUrl(action: EditorialAction, site: SiteSettings): string {
+  if (action.target === "phone")
+    return safeUrl(`tel:${site.phone.replace(/[^+\d]/g, "")}`);
+  if (action.target === "email") return safeUrl(`mailto:${site.email}`);
+  return safeUrl(action.url ?? "");
+}
 export interface SiteSettings {
   name: string;
   logo: string;
@@ -101,7 +119,7 @@ export interface Block {
   spacing?: string;
   layout?: string;
   columns?: string;
-  links?: EditorialLink[];
+  links?: EditorialAction[];
   items?: Array<{
     title: string;
     body?: string | object;
@@ -176,7 +194,12 @@ export function validatePage(page: EditorialPage): EditorialPage {
       throw new Error("Invalid block spacing");
     if ((block.links?.length ?? 0) > (kind === "imageText" ? 1 : 2))
       throw new Error("Too many links");
-    for (const link of block.links ?? []) safeUrl(link.url);
+    for (const link of block.links ?? []) {
+      if (link.target && !["url", "phone", "email"].includes(link.target))
+        throw new Error("Invalid action target");
+      if (!link.target || link.target === "url") safeUrl(link.url ?? "");
+      else if (link.url) safeUrl(link.url);
+    }
     if (block.image) safeUrl(block.image);
     for (const item of block.items ?? []) {
       if (item.link) safeUrl(item.link.url);
@@ -184,4 +207,53 @@ export function validatePage(page: EditorialPage): EditorialPage {
     }
   }
   return page;
+}
+
+/** Visible authored content only: arbitrary object keys are not content. */
+function visibleText(value: unknown): boolean {
+  if (typeof value === "string") return /\S/u.test(value);
+  if (!value || typeof value !== "object") return false;
+  const node = value as {
+    type?: string;
+    url?: string;
+    text?: unknown;
+    children?: unknown[];
+  };
+  if (node.type === "img" && typeof node.url === "string")
+    return Boolean(permittedUrl(node.url));
+  return (
+    (typeof node.text === "string" && /\S/u.test(node.text)) ||
+    (Array.isArray(node.children) && node.children.some(visibleText))
+  );
+}
+export function hasMeaningfulBlocks(
+  blocks: Block[],
+  site: SiteSettings,
+): boolean {
+  return blocks.some((block) => {
+    if (visibleText(block.title) || visibleText(block.body) || block.image)
+      return true;
+    if (
+      block.items?.some(
+        (item) =>
+          visibleText(item.title) || visibleText(item.body) || item.image,
+      )
+    )
+      return true;
+    if (block.links?.some((link) => visibleText(link.label))) return true;
+    if (block._template === "contacts") {
+      const fields = block.visibleFields ?? [
+        "email",
+        "phone",
+        "address",
+        "workingHours",
+      ];
+      return (
+        fields.some((field) =>
+          visibleText(site[field as keyof SiteSettings]),
+        ) || Boolean(block.showMap && site.mapUrl)
+      );
+    }
+    return false;
+  });
 }

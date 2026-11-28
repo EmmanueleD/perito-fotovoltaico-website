@@ -1,10 +1,13 @@
 'use client'
 
+import { useSite } from "@/components/editorial/SiteContext"
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowLeft, Cookie, Settings, BarChart, Shield } from 'lucide-react'
 
 export default function CookiePage() {
+  const site = useSite()
+  const phoneHref = `tel:${site.phone.replace(/[^+\d]/g, "")}`
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -203,12 +206,12 @@ export default function CookiePage() {
                 <div className="space-y-2">
                   <p className="text-gray-700">
                     <strong>Email:</strong> 
-                    <a href="mailto:info@studiofulminis.it" className="text-blue-600 hover:text-blue-700 ml-2">
-                      info@studiofulminis.it
+                    <a href={`mailto:${site.email}`} className="text-blue-600 hover:text-blue-700 ml-2">
+                      {site.email}
                     </a>
                   </p>
                   <p className="text-gray-700">
-                    <strong>Telefono:</strong> +39 333 123 4567
+                    <strong>Telefono:</strong> <a href={phoneHref}>{site.phone}</a>
                   </p>
                 </div>
               </div>

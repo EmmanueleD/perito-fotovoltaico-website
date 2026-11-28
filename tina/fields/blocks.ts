@@ -21,7 +21,24 @@ const links: TinaField = {
   name: "links",
   label: "Collegamenti (massimo due)",
   list: true,
-  fields: [str("label", "Etichetta", true), str("url", "Indirizzo", true)],
+  fields: [
+    str("label", "Etichetta", true),
+    {
+      type: "string",
+      name: "target",
+      label: "Destinazione",
+      options: [
+        { label: "Indirizzo web", value: "url" },
+        { label: "Telefono dello studio", value: "phone" },
+        { label: "Email dello studio", value: "email" },
+      ],
+    },
+    {
+      ...str("url", "Indirizzo"),
+      description:
+        "Solo per indirizzi web; telefono ed email provengono dalle impostazioni sito.",
+    },
+  ],
   ui: {
     validate: (value) =>
       (value?.length ?? 0) > 2 ? "Massimo due collegamenti" : undefined,

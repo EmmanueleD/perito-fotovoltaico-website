@@ -1,7 +1,7 @@
 // @ts-expect-error Node type-stripping tests require explicit TypeScript extensions.
 import { getSiteSettings } from "./editorial/loaders.ts";
 // @ts-expect-error Node type-stripping tests require explicit TypeScript extensions.
-import { validatePage } from "./editorial/model.ts";
+import { validatePage, hasMeaningfulBlocks } from "./editorial/model.ts";
 import matter from "gray-matter";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -24,6 +24,13 @@ export async function getHomepageContent(): Promise<HomepageContent> {
   if (!Array.isArray(parsed.blocks) || !parsed.blocks.length)
     throw new Error("Homepage requires content blocks");
   const site = await getSiteSettings();
+  if (
+    !hasMeaningfulBlocks(
+      parsed.blocks as import("./editorial/model").Block[],
+      site,
+    )
+  )
+    throw new Error("Homepage requires meaningful visible content");
 
   return {
     ...parsed,

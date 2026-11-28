@@ -10,10 +10,10 @@ import {
   BarChart3,
 } from "lucide-react";
 import RichText from "../editorial/RichText";
-import { safeUrl } from "../../lib/editorial/model";
+import { safeUrl, actionUrl } from "../../lib/editorial/model";
 import type {
   Block,
-  EditorialLink,
+  EditorialAction,
   SiteSettings,
 } from "../../lib/editorial/model";
 const icons = {
@@ -26,11 +26,17 @@ const icons = {
   Settings,
   BarChart3,
 };
-function Links({ links }: { links?: EditorialLink[] }) {
+function Links({
+  links,
+  site,
+}: {
+  links?: EditorialAction[];
+  site: SiteSettings;
+}) {
   return links?.length ? (
     <div className="editorial-links">
       {links.map((link, i) => (
-        <a className="editorial-button" key={i} href={safeUrl(link.url)}>
+        <a className="editorial-button" key={i} href={actionUrl(link, site)}>
           {link.label}
         </a>
       ))}
@@ -80,7 +86,7 @@ export default function Blocks({
                     <div>
                       {heading}
                       <RichText content={block.body} />
-                      <Links links={block.links} />
+                      <Links links={block.links} site={site} />
                     </div>
                     {block.image && (
                       <img
@@ -148,7 +154,7 @@ export default function Blocks({
                       <RichText content={item.body} />
                     </details>
                   ))}
-                {kind === "cta" && <Links links={block.links} />}
+                {kind === "cta" && <Links links={block.links} site={site} />}
                 {kind === "contacts" && (
                   <div className="editorial-contact">
                     <address>
