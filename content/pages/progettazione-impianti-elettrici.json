@@ -26,6 +26,15 @@
       "background": "brand",
       "spacing": "compact",
       "_template": "intro"
+    },
+    {
+      "title": "Soluzioni progettuali per ogni esigenza impiantistica",
+      "body": "Dall'abitazione privata allo stabilimento industriale, Studio Fulminis sviluppa soluzioni progettuali specifiche per ogni contesto, tenendo conto delle esigenze del committente, delle condizioni di esercizio, della sicurezza e delle prescrizioni normative.\n",
+      "columns": "2",
+      "id": "ambiti",
+      "background": "surface",
+      "spacing": "normal",
+      "_template": "cards"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
