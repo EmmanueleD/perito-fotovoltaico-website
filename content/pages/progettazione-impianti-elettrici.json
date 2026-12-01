@@ -61,6 +61,10 @@
         {
           "title": "Schemi elettrici unifilari e multifilari",
           "body": "Elaborazione degli schemi di distribuzione elettrica, dei quadri di comando, protezione e automazione.\n"
+        },
+        {
+          "title": "Dimensionamento delle linee elettriche",
+          "body": "Calcolo delle sezioni dei conduttori, portate, cadute di tensione e verifica delle condizioni di posa.\n"
         }
       ],
       "_template": "points"
