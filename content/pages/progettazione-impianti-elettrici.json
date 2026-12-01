@@ -47,6 +47,10 @@
           "url": "https://www.studiofulminis.it/blog/Lelettricista-mi-dice-che-serve-un-progetto-perch/"
         }
       ],
+      "layout": "left",
+      "id": "quando-serve-progetto",
+      "background": "background",
+      "spacing": "normal",
       "_template": "imageText"
     }
   ],
