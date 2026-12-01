@@ -77,6 +77,10 @@
         {
           "title": "Planimetrie e distribuzione impiantistica",
           "body": "Elaborati grafici relativi alla distribuzione delle utenze, ai percorsi delle canalizzazioni e alla disposizione delle apparecchiature.\n"
+        },
+        {
+          "title": "Progettazione illuminotecnica",
+          "body": "Calcoli illuminotecnici per ambienti civili, industriali, commerciali e illuminazione di emergenza.\n"
         }
       ],
       "_template": "points"
