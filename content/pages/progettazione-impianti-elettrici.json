@@ -65,6 +65,10 @@
         {
           "title": "Dimensionamento delle linee elettriche",
           "body": "Calcolo delle sezioni dei conduttori, portate, cadute di tensione e verifica delle condizioni di posa.\n"
+        },
+        {
+          "title": "Calcoli di cortocircuito",
+          "body": "Determinazione delle correnti di guasto e verifica dell'idoneità delle apparecchiature di protezione.\n"
         }
       ],
       "_template": "points"
