@@ -69,6 +69,10 @@
         {
           "title": "Calcoli di cortocircuito",
           "body": "Determinazione delle correnti di guasto e verifica dell'idoneità delle apparecchiature di protezione.\n"
+        },
+        {
+          "title": "Coordinamento e selettività delle protezioni",
+          "body": "Studio del coordinamento delle protezioni elettriche per garantire sicurezza e continuità di servizio.\n"
         }
       ],
       "_template": "points"
