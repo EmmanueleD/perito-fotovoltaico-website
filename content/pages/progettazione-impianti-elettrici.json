@@ -52,6 +52,18 @@
       "background": "background",
       "spacing": "normal",
       "_template": "imageText"
+    },
+    {
+      "title": "Prestazioni professionali e documentazione progettuale",
+      "body": "La progettazione elettrica comprende analisi, calcoli, dimensionamenti ed elaborati tecnici necessari alla corretta realizzazione degli impianti.\n\nLa documentazione viene sviluppata in funzione delle caratteristiche dell'intervento, delle esigenze del committente e delle disposizioni legislative e normative applicabili.\n",
+      "layout": "simple",
+      "items": [
+        {
+          "title": "Schemi elettrici unifilari e multifilari",
+          "body": "Elaborazione degli schemi di distribuzione elettrica, dei quadri di comando, protezione e automazione.\n"
+        }
+      ],
+      "_template": "points"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
