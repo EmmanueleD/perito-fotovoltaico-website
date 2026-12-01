@@ -1,5 +1,5 @@
 {
-  "title": "progettazione-impianti-elettrici",
+  "title": "Progettazione impianti elettrici",
   "seoTitle": "Progettazione impianti elettrici civili e industriali | Studio Fulminis",
   "seoDescription": "Progettazione impianti elettrici civili e industriali, cabine MT/BT, quadri elettrici, progetti DM 37/08, consulenza tecnica e supporto agli installatori.",
   "shareImage": "/Tecnici-discutono-davanti-al-quadro-elettrico.png",
@@ -35,6 +35,19 @@
       "background": "surface",
       "spacing": "normal",
       "_template": "cards"
+    },
+    {
+      "title": "Quando serve un progetto per l'impianto elettrico?",
+      "body": "L'elettricista ti ha chiesto un progetto? Devi realizzare un nuovo impianto elettrico, ristrutturare un immobile oppure ampliare gli impianti della tua azienda?\n\nIl DM 37/08 prevede la redazione di un progetto per gli interventi di installazione, trasformazione e ampliamento degli impianti elettrici rientranti nel suo campo di applicazione.\n\nIn particolare, il progetto deve essere redatto da un professionista iscritto all'albo, secondo le specifiche competenze tecniche, nei seguenti casi, tra gli altri:\n\n\\- Abitazioni con potenza impegnata superiore a 6 kW o superficie superiore a 400 m².\n\n\\- Utenze condominiali.\n\n\\- Attività commerciali, produttive e del terziario con potenza impegnata superiore a 6 kW o superficie superiore a 200 m².\n\n\\- Impianti alimentati in media tensione.\n\n\\- Locali ad uso medico, ambienti a maggior rischio in caso di incendio e luoghi con pericolo di esplosione, nei casi previsti dalla normativa.\n\nAnche quando non è obbligatorio ricorrere a un professionista iscritto all'albo, una progettazione indipendente può rappresentare un importante strumento per valutare le soluzioni tecniche, confrontare i preventivi e pianificare gli interventi.\n\n**Il progetto non è semplicemente un documento da allegare alla dichiarazione di conformità: è il punto di partenza per realizzare correttamente l'impianto.**\n",
+      "image": "/unifil.jpg",
+      "imageAlt": "Elaborati tecnici e schemi unifilari per la progettazione di impianti elettrici secondo il DM 37/08.",
+      "links": [
+        {
+          "label": "Perché serve un progetto elettrico?",
+          "url": "https://www.studiofulminis.it/blog/Lelettricista-mi-dice-che-serve-un-progetto-perch/"
+        }
+      ],
+      "_template": "imageText"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
