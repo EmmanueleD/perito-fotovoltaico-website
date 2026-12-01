@@ -99,6 +99,9 @@
           "body": "Supporto al committente e alle imprese installatrici durante le fasi di realizzazione dell'impianto, secondo le prestazioni concordate.\n"
         }
       ],
+      "id": "prestazioni",
+      "background": "surface",
+      "spacing": "normal",
       "_template": "points"
     }
   ],
