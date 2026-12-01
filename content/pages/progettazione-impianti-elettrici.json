@@ -3,5 +3,18 @@
   "seoTitle": "Progettazione impianti elettrici civili e industriali | Studio Fulminis",
   "seoDescription": "Progettazione impianti elettrici civili e industriali, cabine MT/BT, quadri elettrici, progetti DM 37/08, consulenza tecnica e supporto agli installatori.",
   "shareImage": "/Tecnici-discutono-davanti-al-quadro-elettrico.png",
+  "blocks": [
+    {
+      "title": "Progettazione di impianti elettrici civili e industriali",
+      "body": "**Dalle esigenze del committente alla concreta realizzazione dell'impianto.**\n\nStudio Fulminis – Ingegneria Industriale si occupa di progettazione di impianti elettrici per abitazioni, attività commerciali, strutture ricettive, aziende e stabilimenti industriali.\n\nNuovi impianti, ampliamenti, adeguamenti normativi, distribuzione elettrica in bassa e media tensione, dimensionamento delle protezioni e consulenza tecnica indipendente.\n\nL'esperienza diretta di cantiere, unita alle competenze progettuali, permette di sviluppare soluzioni tecniche orientate alla sicurezza, alla funzionalità e alla concreta realizzabilità degli impianti.\n\n**Prima di installare, progettiamo.**\n",
+      "image": "/Ritratto-nell%E2%80%99ambiente-elettrico-industriale.png",
+      "imageAlt": "Danilo Fulminis, progettista di impianti elettrici civili e industriali – Studio Fulminis Ingegneria Industriale",
+      "layout": "split",
+      "id": "hero",
+      "background": "brand",
+      "spacing": "compact",
+      "_template": "intro"
+    }
+  ],
   "slug": "progettazione-impianti-elettrici"
 }
