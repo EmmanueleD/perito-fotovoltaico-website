@@ -85,6 +85,10 @@
         {
           "title": "Impianti di terra e protezione dai contatti",
           "body": "Dimensionamento degli impianti di terra, dei collegamenti equipotenziali e verifica delle misure di protezione.\n"
+        },
+        {
+          "title": "Relazioni tecniche e specialistiche",
+          "body": "Definizione delle caratteristiche dei materiali e delle lavorazioni per la valutazione economica degli interventi.\n"
         }
       ],
       "_template": "points"
