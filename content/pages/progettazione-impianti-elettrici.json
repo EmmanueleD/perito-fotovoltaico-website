@@ -73,6 +73,10 @@
         {
           "title": "Coordinamento e selettività delle protezioni",
           "body": "Studio del coordinamento delle protezioni elettriche per garantire sicurezza e continuità di servizio.\n"
+        },
+        {
+          "title": "Planimetrie e distribuzione impiantistica",
+          "body": "Elaborati grafici relativi alla distribuzione delle utenze, ai percorsi delle canalizzazioni e alla disposizione delle apparecchiature.\n"
         }
       ],
       "_template": "points"
