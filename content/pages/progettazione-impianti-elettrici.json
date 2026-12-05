@@ -204,6 +204,16 @@
       "background": "background",
       "spacing": "normal",
       "_template": "points"
+    },
+    {
+      "title": "Progettazione impianti elettrici in tutta Italia",
+      "body": "Studio Fulminis – Ingegneria Industriale offre servizi di progettazione elettrica e consulenza tecnica rivolti a privati, aziende, imprese installatrici e professionisti su tutto il territorio nazionale.\n\nCon riferimenti operativi a Cesena e Parma, lo studio valuta incarichi anche al di fuori delle proprie aree territoriali, attraverso strumenti digitali, condivisione della documentazione tecnica, incontri a distanza e collaborazione con le imprese installatrici locali.\n\nLa distanza geografica non rappresenta necessariamente un ostacolo alla progettazione. Gli eventuali sopralluoghi e le attività in presenza vengono organizzati in funzione delle caratteristiche e della complessità dell'intervento.\n\n**Un unico riferimento tecnico, anche a distanza.**\n\nDalla progettazione di un impianto elettrico residenziale alla distribuzione elettrica industriale, **Studio Fulminis** sviluppa soluzioni progettuali orientate alla sicurezza, alla funzionalità e all'efficienza energetica.\n",
+      "image": "/Studio_20Fulminis_20-_20ritratto_20corretto.png",
+      "layout": "left",
+      "id": "operativita-nazionale",
+      "background": "surface",
+      "spacing": "normal",
+      "_template": "imageText"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
