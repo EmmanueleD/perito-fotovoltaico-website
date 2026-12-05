@@ -114,6 +114,18 @@
       "background": "background",
       "spacing": "normal",
       "_template": "imageText"
+    },
+    {
+      "title": "Dal primo confronto alla realizzazione dell'impianto",
+      "body": "Ogni impianto nasce da esigenze differenti. Studio Fulminis accompagna privati, aziende e installatori attraverso un percorso progettuale strutturato, individuando le soluzioni tecniche più adatte alle caratteristiche dell'edificio, alle necessità del committente e al budget disponibile.\n\nL'obiettivo è anticipare le criticità, semplificare la realizzazione e sviluppare impianti sicuri, efficienti e funzionali nel tempo.\n",
+      "layout": "simple",
+      "items": [
+        {
+          "title": "Primo confronto e analisi delle esigenze",
+          "body": "Comprensione delle necessità del cliente, delle caratteristiche dell'intervento e degli obiettivi da raggiungere.\n"
+        }
+      ],
+      "_template": "points"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
