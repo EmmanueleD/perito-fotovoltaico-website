@@ -131,6 +131,10 @@
         {
           "title": "Sviluppo del progetto",
           "body": "Predisposizione di schemi elettrici, planimetrie, calcoli, relazioni tecniche e documentazione necessaria alla realizzazione.\n"
+        },
+        {
+          "title": "Collaborazione con gli installatori",
+          "body": "Confronto tecnico con le imprese esecutrici per favorire una realizzazione coerente con il progetto e gestire eventuali criticità.\n"
         }
       ],
       "_template": "points"
