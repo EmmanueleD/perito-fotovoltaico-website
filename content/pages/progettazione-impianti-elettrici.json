@@ -123,6 +123,10 @@
         {
           "title": "Primo confronto e analisi delle esigenze",
           "body": "Comprensione delle necessità del cliente, delle caratteristiche dell'intervento e degli obiettivi da raggiungere.\n"
+        },
+        {
+          "title": "Raccolta dati e sopralluogo tecnico",
+          "body": "Analisi della documentazione disponibile, delle condizioni esistenti e degli eventuali vincoli tecnici e normativi.\n"
         }
       ],
       "_template": "points"
