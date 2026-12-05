@@ -127,6 +127,10 @@
         {
           "title": "Raccolta dati e sopralluogo tecnico",
           "body": "Analisi della documentazione disponibile, delle condizioni esistenti e degli eventuali vincoli tecnici e normativi.\n"
+        },
+        {
+          "title": "Sviluppo del progetto",
+          "body": "Predisposizione di schemi elettrici, planimetrie, calcoli, relazioni tecniche e documentazione necessaria alla realizzazione.\n"
         }
       ],
       "_template": "points"
