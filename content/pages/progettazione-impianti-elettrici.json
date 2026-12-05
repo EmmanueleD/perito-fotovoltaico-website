@@ -145,6 +145,18 @@
       "background": "surface",
       "spacing": "normal",
       "_template": "points"
+    },
+    {
+      "title": "Progettazione impianti elettrici: domande frequenti",
+      "body": "Quando serve un progetto elettrico? A chi bisogna rivolgersi? Quanto costa la progettazione di un impianto?\n\nStudio Fulminis risponde alle domande più frequenti di privati, aziende, installatori e professionisti, per aiutare il cliente a comprendere quando e perché rivolgersi a un progettista di impianti elettrici.\n",
+      "layout": "simple",
+      "items": [
+        {
+          "title": "L'elettricista mi ha detto che serve un progetto elettrico. A chi devo rivolgermi?",
+          "body": "Quando è richiesto un progetto professionale, occorre rivolgersi a un progettista iscritto all'albo e in possesso delle specifiche competenze tecniche. Studio Fulminis, diretto dal Prof. Danilo Fulminis, offre servizi di progettazione elettrica per abitazioni, attività commerciali, aziende e stabilimenti industriali.\n"
+        }
+      ],
+      "_template": "points"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
