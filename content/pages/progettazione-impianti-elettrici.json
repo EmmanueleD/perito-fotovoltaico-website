@@ -154,6 +154,10 @@
         {
           "title": "L'elettricista mi ha detto che serve un progetto elettrico. A chi devo rivolgermi?",
           "body": "Quando è richiesto un progetto professionale, occorre rivolgersi a un progettista iscritto all'albo e in possesso delle specifiche competenze tecniche. Studio Fulminis, diretto dal Prof. Danilo Fulminis, offre servizi di progettazione elettrica per abitazioni, attività commerciali, aziende e stabilimenti industriali.\n"
+        },
+        {
+          "title": "Quando è obbligatorio il progetto di un impianto elettrico?",
+          "body": "Il D.M. 37/2008 prevede il progetto per gli interventi di installazione, trasformazione e ampliamento degli impianti elettrici rientranti nel suo campo di applicazione. Nei casi individuati dall'articolo 5, comma 2, il progetto deve essere redatto da un professionista abilitato. Tra questi rientrano le utenze condominiali, le abitazioni con potenza impegnata oltre 6 kW o superficie oltre 400 m² e le attività produttive e commerciali con potenza impegnata oltre 6 kW o superficie oltre 200 m², oltre ad altre situazioni specifiche.\n"
         }
       ],
       "_template": "points"
