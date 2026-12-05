@@ -186,7 +186,12 @@
         {
           "title": "Qual è la differenza tra il progetto elettrico e la dichiarazione di conformità?",
           "body": "Il progetto definisce le caratteristiche tecniche dell'impianto e le modalità previste per la sua realizzazione. La dichiarazione di conformità viene invece rilasciata dall'impresa installatrice abilitata al termine dei lavori, dopo le verifiche previste. I due documenti svolgono funzioni differenti e complementari.\n"
-        }
+        },
+        {
+          "title": "Posso richiedere una consulenza per un impianto elettrico già esistente?",
+          "body": "Sì. **Studio Fulminis** offre consulenze per valutare impianti esistenti, individuare criticità, pianificare ampliamenti e adeguamenti e analizzare la documentazione tecnica disponibile. Le eventuali verifiche strumentali vengono concordate in funzione dell'intervento.\n"
+        },
+        {}
       ],
       "_template": "points"
     }
