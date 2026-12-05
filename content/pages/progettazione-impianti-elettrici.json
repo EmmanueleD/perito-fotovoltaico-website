@@ -141,6 +141,9 @@
           "body": "Supporto durante le fasi esecutive, verifiche tecniche e aggiornamento della documentazione secondo le prestazioni concordate.\n"
         }
       ],
+      "id": "metodo-di-lavoro",
+      "background": "surface",
+      "spacing": "normal",
       "_template": "points"
     }
   ],
