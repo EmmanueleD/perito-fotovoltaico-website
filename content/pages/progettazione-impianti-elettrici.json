@@ -214,6 +214,19 @@
       "background": "surface",
       "spacing": "normal",
       "_template": "imageText"
+    },
+    {
+      "title": "Parliamo del tuo progetto elettrico",
+      "body": "Devi realizzare un nuovo impianto elettrico, ristrutturare un edificio, ampliare un'attività produttiva oppure cerchi un progettista con cui collaborare?\n\nContatta direttamente Studio Fulminis – Ingegneria Industriale per un primo confronto tecnico.\n\nAnche se non conosci ancora tutti gli aspetti tecnici del tuo intervento, possiamo individuare insieme le esigenze progettuali e definire il percorso più adatto.\n\nProf. Danilo Fulminis – Progettazione impiantistica e consulenza tecnica per privati, aziende e installatori.\n",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ],
+      "id": "contatti",
+      "background": "background",
+      "spacing": "normal",
+      "_template": "contacts"
     }
   ],
   "slug": "progettazione-impianti-elettrici"
