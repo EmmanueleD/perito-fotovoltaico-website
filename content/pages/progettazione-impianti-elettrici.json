@@ -191,7 +191,10 @@
           "title": "Posso richiedere una consulenza per un impianto elettrico già esistente?",
           "body": "Sì. **Studio Fulminis** offre consulenze per valutare impianti esistenti, individuare criticità, pianificare ampliamenti e adeguamenti e analizzare la documentazione tecnica disponibile. Le eventuali verifiche strumentali vengono concordate in funzione dell'intervento.\n"
         },
-        {}
+        {
+          "title": "Potete seguire progetti elettrici anche fuori Cesena e Parma?",
+          "body": "**Studio Fulminis** valuta incarichi di progettazione e consulenza tecnica su tutto il territorio nazionale. La gestione documentale, gli incontri a distanza, il coordinamento con gli installatori locali e gli eventuali sopralluoghi vengono organizzati in base alle esigenze del progetto.\n"
+        }
       ],
       "_template": "points"
     }
