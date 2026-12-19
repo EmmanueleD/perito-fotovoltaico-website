@@ -10,11 +10,12 @@ import "./globals.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://perito-fotovoltaico-website.vercel.app";
+  "https://www.studiofulminis.it";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return {
+    metadataBase: new URL(siteUrl),
     title: site.seoTitle,
     description: site.seoDescription,
     robots: "index, follow",
