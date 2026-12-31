@@ -1,4 +1,10 @@
 import Image from "next/image";
+import type { Metadata } from "next";
+import { getSiteSettings } from "@/lib/editorial/loaders";
+import SeoJsonLd, {
+  articleSchema,
+  blogPostUrl,
+} from "@/components/SeoJsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar } from "lucide-react";
@@ -15,6 +21,40 @@ export async function generateStaticParams() {
   return getBlogStaticParams();
 }
 
+export async function generateMetadata(
+  { params }: BlogPostPageProps
+): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPost(slug);
+
+  if (!post) return {};
+
+  return {
+    title: post.title,
+    description: post.excerpt || undefined,
+    alternates: {
+      canonical: blogPostUrl(slug),
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt || undefined,
+      url: blogPostUrl(slug),
+      images: post.coverImage ? [post.coverImage] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt || undefined,
+      images: post.coverImage ? [post.coverImage] : [],
+    },
+  };
+}
+
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = await loadPost(slug);
@@ -23,8 +63,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const site = await getSiteSettings();
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <SeoJsonLd data={articleSchema(site, post)} />
       <section className="bg-white py-20">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-4xl">
