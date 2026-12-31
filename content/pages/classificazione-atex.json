@@ -1,0 +1,210 @@
+{
+  "title": "Classificazione ATEX",
+  "slug": "classificazione-atex",
+  "seoTitle": "Classificazione ATEX, ammoniaca e rischio esplosione | Studio Fulminis",
+  "seoDescription": "Classificazione ATEX per gas, vapori, polveri combustibili e impianti frigoriferi industriali ad ammoniaca NH3 e R717. Consulenza tecnica a Cesena, Parma e in tutta Italia.",
+  "shareImage": "/Banner_oro_fondo_scuro.png",
+  "blocks": [
+    {
+      "id": "presentazione",
+      "_template": "intro",
+      "title": "Classificazione ATEX e rischio di esplosione",
+      "body": "Studio Fulminis offre servizi di classificazione delle atmosfere potenzialmente esplosive e consulenza tecnica per ambienti industriali caratterizzati dalla presenza di gas, vapori, nebbie e polveri combustibili.\n\nParticolare attenzione viene dedicata agli impianti industriali con presenza di ammoniaca (NH3 - R717).",
+      "layout": "centered",
+      "background": "brand",
+      "spacing": "compact",
+      "links": [
+        {
+          "label": "Richiedi una consulenza",
+          "target": "url",
+          "url": "https://www.studiofulminis.it/#contatti"
+        }
+      ]
+    },
+    {
+      "id": "approccio",
+      "_template": "text",
+      "title": "Conoscere il rischio prima di progettare",
+      "body": "La classificazione delle zone ATEX rappresenta un elemento fondamentale per la progettazione degli impianti in ambienti con potenziale rischio di esplosione.\n\nL'analisi considera le sostanze presenti, i processi produttivi, le sorgenti di emissione, le condizioni di ventilazione e le caratteristiche delle apparecchiature.",
+      "layout": "normal"
+    },
+    {
+      "id": "atex-ammoniaca",
+      "_template": "text",
+      "title": "Classificazione ATEX e impianti con ammoniaca (NH3)",
+      "body": "Lo studio si occupa anche della classificazione delle atmosfere potenzialmente esplosive in ambienti industriali caratterizzati dalla presenza di gas con proprietà tossiche e infiammabili, con particolare riferimento all'ammoniaca anidra (NH3).\n\nL'analisi tecnica distingue il rischio di esplosione dal rischio di esposizione a sostanze tossiche, considerando le caratteristiche degli impianti e le condizioni operative.\n\nPrincipali ambiti di applicazione:\n\n- Impianti frigoriferi industriali ad ammoniaca (R717).\n- Centrali frigorifere.\n- Stabilimenti agroalimentari.\n- Magazzini frigoriferi.\n- Impianti di processo industriale.\n- Locali tecnici con presenza di gas pericolosi.\n\nL'integrazione delle competenze elettriche, meccaniche e termotecniche consente un approccio coordinato alle problematiche impiantistiche.",
+      "layout": "normal"
+    },
+    {
+      "id": "servizi",
+      "_template": "cards",
+      "title": "Servizi di classificazione e consulenza ATEX",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Classificazione zone gas e vapori",
+          "body": "Analisi delle atmosfere potenzialmente esplosive dovute a gas, vapori e nebbie infiammabili.",
+          "icon": "Shield"
+        },
+        {
+          "title": "Classificazione zone polveri",
+          "body": "Valutazione degli ambienti con presenza di polveri combustibili.",
+          "icon": "Shield"
+        },
+        {
+          "title": "Ammoniaca NH3 e R717",
+          "body": "Classificazione ATEX per impianti industriali e frigoriferi ad ammoniaca, tenendo distinti il rischio di esplosione e gli aspetti legati alla tossicità.",
+          "icon": "Settings"
+        },
+        {
+          "title": "Documentazione tecnica ATEX",
+          "body": "Relazioni tecniche, elaborati grafici e supporto alla predisposizione del Documento sulla Protezione contro le Esplosioni (DPCE).",
+          "icon": "BarChart3"
+        },
+        {
+          "title": "Verifica delle apparecchiature",
+          "body": "Valutazione documentale della compatibilità delle apparecchiature con le zone classificate.",
+          "icon": "Check"
+        },
+        {
+          "title": "Adeguamento impiantistico",
+          "body": "Progettazione e consulenza tecnica per gli interventi di adeguamento degli impianti.",
+          "icon": "Wrench"
+        }
+      ]
+    },
+    {
+      "id": "settori",
+      "_template": "cards",
+      "title": "Settori di applicazione",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Refrigerazione industriale",
+          "body": "Centrali frigorifere e impianti ad ammoniaca R717."
+        },
+        {
+          "title": "Industria agroalimentare",
+          "body": "Stabilimenti produttivi, impianti di conservazione e lavorazione di prodotti alimentari."
+        },
+        {
+          "title": "Cabine di verniciatura",
+          "body": "Ambienti con presenza di solventi e sostanze infiammabili."
+        },
+        {
+          "title": "Lavorazione del legno",
+          "body": "Falegnamerie, sistemi di aspirazione e polveri combustibili."
+        },
+        {
+          "title": "Industria chimica",
+          "body": "Depositi e processi con presenza di sostanze potenzialmente infiammabili."
+        },
+        {
+          "title": "Industria manifatturiera",
+          "body": "Impianti tecnologici, lavorazioni industriali e processi produttivi."
+        }
+      ]
+    },
+    {
+      "id": "elaborati",
+      "_template": "points",
+      "title": "Prestazioni professionali e documentazione",
+      "layout": "numbered",
+      "items": [
+        {
+          "title": "Sopralluogo tecnico",
+          "body": "Raccolta dei dati relativi agli impianti, ai processi e alle sostanze presenti."
+        },
+        {
+          "title": "Analisi delle sorgenti di emissione",
+          "body": "Valutazione delle condizioni rilevanti per la formazione di atmosfere esplosive."
+        },
+        {
+          "title": "Classificazione delle zone",
+          "body": "Definizione delle aree classificate mediante specifiche valutazioni tecniche."
+        },
+        {
+          "title": "Relazione ed elaborati grafici",
+          "body": "Documentazione dei criteri adottati e rappresentazione delle zone."
+        },
+        {
+          "title": "Indicazioni progettuali",
+          "body": "Supporto alla scelta delle soluzioni impiantistiche e degli eventuali adeguamenti."
+        }
+      ]
+    },
+    {
+      "id": "integrazione",
+      "_template": "cards",
+      "title": "Progettazione industriale integrata",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Impianti elettrici",
+          "body": "Progettazione e coordinamento degli impianti elettrici industriali.",
+          "link": {
+            "label": "Progettazione elettrica",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-elettrici/"
+          }
+        },
+        {
+          "title": "Impianti termotecnici",
+          "body": "Integrazione con gli impianti meccanici e termotecnici.",
+          "link": {
+            "label": "Progettazione termotecnica",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-termotecnici/"
+          }
+        },
+        {
+          "title": "Supporto agli installatori",
+          "body": "Collaborazione tecnica con le imprese installatrici.",
+          "link": {
+            "label": "Ufficio tecnico esterno",
+            "url": "https://www.studiofulminis.it/ufficio-tecnico-esterno-installatori/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "_template": "points",
+      "title": "Classificazione ATEX: domande frequenti",
+      "layout": "simple",
+      "items": [
+        {
+          "title": "Che cosa significa ATEX?",
+          "body": "Il termine identifica il contesto delle atmosfere esplosive e delle misure di prevenzione e protezione associate."
+        },
+        {
+          "title": "L'ammoniaca presenta anche un rischio ATEX?",
+          "body": "L'ammoniaca anidra presenta proprietà tossiche e infiammabili. La classificazione ATEX richiede una valutazione specifica delle condizioni impiantistiche."
+        },
+        {
+          "title": "La classificazione riguarda anche le polveri?",
+          "body": "Sì, quando le caratteristiche delle polveri combustibili e le condizioni operative possono determinare atmosfere esplosive."
+        },
+        {
+          "title": "Operate anche negli impianti frigoriferi industriali?",
+          "body": "Studio Fulminis offre consulenza tecnica e classificazione ATEX anche per impianti frigoriferi industriali ad ammoniaca."
+        }
+      ]
+    },
+    {
+      "id": "contatti",
+      "_template": "contacts",
+      "title": "Richiedi una consulenza ATEX",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ]
+    },
+    {
+      "id": "consulenza",
+      "_template": "cta",
+      "title": "Prima di installare, progettiamo.",
+      "body": "Studio Fulminis - Ingegneria Industriale",
+      "layout": "neutral"
+    }
+  ]
+}

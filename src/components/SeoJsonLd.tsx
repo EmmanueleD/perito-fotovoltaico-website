@@ -93,6 +93,7 @@ export function editorialSchema(
       "efficienza-energetica-industriale",
       "progettazione-impianti-fotovoltaici",
       "progettazione-cabine-mt-bt",
+      "classificazione-atex",
     ].includes(slug);
 
   return {
