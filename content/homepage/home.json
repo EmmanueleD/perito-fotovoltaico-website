@@ -280,7 +280,11 @@
         {
           "title": "Efficienza energetica e riqualificazione degli impianti",
           "body": "Analisi dei consumi, individuazione degli sprechi e ottimizzazione energetica.\n",
-          "icon": "Shield"
+          "icon": "Shield",
+          "link": {
+            "label": "Approfondisci l'efficienza energetica industriale",
+            "url": "https://www.studiofulminis.it/efficienza-energetica-industriale/"
+          }
         },
         {
           "title": "Progettazione energetica degli edifici e relazioni ex Legge 10",

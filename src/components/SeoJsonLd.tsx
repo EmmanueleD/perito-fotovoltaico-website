@@ -90,6 +90,7 @@ export function editorialSchema(
       "progettazione-impianti-elettrici",
       "progettazione-impianti-termotecnici",
       "ufficio-tecnico-esterno-installatori",
+      "efficienza-energetica-industriale",
     ].includes(slug);
 
   return {

@@ -1,0 +1,157 @@
+{
+  "title": "Efficienza energetica industriale",
+  "slug": "efficienza-energetica-industriale",
+  "seoTitle": "Efficienza energetica industriale e ottimizzazione dei consumi | Studio Fulminis",
+  "seoDescription": "Consulenza tecnica per l'efficienza energetica industriale, analisi dei consumi, rifasamento, ottimizzazione degli impianti elettrici e meccanici e integrazione delle energie rinnovabili.",
+  "shareImage": "/Verifica-elettrica-sul-campo.png",
+  "blocks": [
+    {
+      "_template": "intro",
+      "id": "presentazione",
+      "title": "Prima di investire, analizziamo.",
+      "body": "Efficienza energetica industriale, analisi dei consumi e ottimizzazione degli impianti tecnologici.\n\nStudio Fulminis affianca le imprese nell'individuazione delle criticità energetiche e nella progettazione degli interventi di miglioramento, attraverso un approccio tecnico indipendente e multidisciplinare.",
+      "image": "/Verifica-elettrica-sul-campo.png",
+      "imageAlt": "Attività di misura e verifica tecnica di un impianto elettrico",
+      "layout": "split",
+      "background": "brand",
+      "spacing": "compact",
+      "links": [
+        {
+          "label": "Analizziamo le esigenze della tua azienda",
+          "target": "url",
+          "url": "/#contatti"
+        }
+      ]
+    },
+    {
+      "_template": "text",
+      "id": "metodo",
+      "title": "L'energia si risparmia conoscendo gli impianti.",
+      "body": "Ridurre i consumi energetici non significa necessariamente sostituire gli impianti esistenti.\n\nOccorre conoscere i processi produttivi, analizzare i profili di assorbimento, individuare le inefficienze e valutare gli interventi tecnicamente ed economicamente sostenibili.\n\nLa progettazione integrata permette di considerare contemporaneamente gli aspetti elettrici, meccanici e termotecnici.",
+      "layout": "normal"
+    },
+    {
+      "_template": "cards",
+      "id": "servizi",
+      "title": "Aree di intervento",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Analisi dei consumi energetici",
+          "body": "Valutazione dei profili di consumo, delle potenze impegnate, degli assorbimenti e delle principali utenze energetiche.",
+          "icon": "BarChart3"
+        },
+        {
+          "title": "Rifasamento industriale",
+          "body": "Analisi dell'energia reattiva, del fattore di potenza e dimensionamento dei sistemi di compensazione.",
+          "icon": "Calculator",
+          "link": {
+            "label": "Approfondisci il rifasamento industriale",
+            "url": "/blog/rifasamento-impianti-elettrici-industriali/"
+          }
+        },
+        {
+          "title": "Ottimizzazione degli impianti elettrici",
+          "body": "Valutazione della distribuzione elettrica, delle perdite, dei carichi e delle condizioni di funzionamento degli impianti.",
+          "icon": "Lightbulb",
+          "link": {
+            "label": "Progettazione elettrica",
+            "url": "/progettazione-impianti-elettrici/"
+          }
+        },
+        {
+          "title": "Efficienza degli impianti meccanici",
+          "body": "Analisi dei sistemi di climatizzazione, ventilazione, pompaggio e distribuzione dei fluidi.",
+          "icon": "Settings",
+          "link": {
+            "label": "Progettazione meccanica e termotecnica",
+            "url": "/progettazione-impianti-termotecnici/"
+          }
+        },
+        {
+          "title": "Fotovoltaico e autoconsumo",
+          "body": "Valutazione dell'integrazione delle fonti rinnovabili con i profili di consumo e i processi produttivi aziendali.",
+          "icon": "Sun"
+        },
+        {
+          "title": "Motori elettrici e automazione",
+          "body": "Valutazione delle condizioni operative, delle regolazioni e delle opportunità di ottimizzazione dei sistemi motorizzati.",
+          "icon": "Wrench"
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "percorso",
+      "title": "Dall'analisi alla progettazione",
+      "layout": "numbered",
+      "items": [
+        {
+          "title": "Raccolta dei dati",
+          "body": "Analisi della documentazione, dei consumi storici e delle caratteristiche degli impianti."
+        },
+        {
+          "title": "Verifiche tecniche",
+          "body": "Sopralluoghi e misurazioni, quando necessari, per approfondire le condizioni di funzionamento."
+        },
+        {
+          "title": "Individuazione delle inefficienze",
+          "body": "Valutazione delle criticità e delle possibili soluzioni tecnologiche."
+        },
+        {
+          "title": "Studio degli interventi",
+          "body": "Confronto delle alternative, stima dei benefici attesi e definizione delle priorità."
+        },
+        {
+          "title": "Progettazione",
+          "body": "Sviluppo degli elaborati tecnici per gli interventi selezionati."
+        }
+      ]
+    },
+    {
+      "_template": "faq",
+      "id": "domande-frequenti",
+      "title": "Domande frequenti",
+      "items": [
+        {
+          "title": "Per ridurre i consumi devo necessariamente sostituire gli impianti?",
+          "body": "No. In alcuni casi il miglioramento delle regolazioni, delle condizioni operative e della distribuzione energetica permette di ottenere benefici senza sostituire integralmente gli impianti."
+        },
+        {
+          "title": "Il rifasamento riduce i consumi di energia attiva?",
+          "body": "Il rifasamento interviene principalmente sull'energia reattiva. Può ridurre le perdite nella distribuzione e gli eventuali corrispettivi legati all'energia reattiva, ma non comporta automaticamente una riduzione significativa dei consumi di energia attiva."
+        },
+        {
+          "title": "Come si valuta la convenienza di un impianto fotovoltaico industriale?",
+          "body": "Attraverso l'analisi dei profili di consumo, della produzione prevista, dell'autoconsumo e delle condizioni economiche dell'intervento."
+        },
+        {
+          "title": "È possibile intervenire su un impianto esistente?",
+          "body": "Sì. L'analisi degli impianti esistenti permette di valutare interventi mirati e programmare eventuali adeguamenti."
+        }
+      ]
+    },
+    {
+      "_template": "contacts",
+      "id": "contatti",
+      "title": "Parliamo dell'efficienza energetica della tua azienda",
+      "body": "Consulenza tecnica e progettazione per aziende, stabilimenti industriali e imprese installatrici.",
+      "visibleFields": ["email", "phone", "address"],
+      "showMap": false
+    },
+    {
+      "_template": "cta",
+      "id": "richiesta-consulenza",
+      "title": "Prima di installare, progettiamo.",
+      "body": "Conoscere gli impianti per migliorare le prestazioni energetiche.",
+      "layout": "neutral",
+      "links": [
+        {
+          "label": "Richiedi una consulenza",
+          "target": "url",
+          "url": "/#contatti"
+        }
+      ]
+    }
+  ]
+}

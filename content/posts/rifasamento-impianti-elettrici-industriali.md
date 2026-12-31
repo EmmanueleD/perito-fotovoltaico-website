@@ -202,3 +202,7 @@ Studio Fulminis – Ingegneria Industriale
 Progettazione elettrica, meccanica, termotecnica ed efficienza energetica.
 
 www\.studiofulminis.it
+
+## Il rifasamento in una strategia energetica integrata
+
+Il rifasamento rappresenta uno degli interventi da valutare nell'ambito dell'ottimizzazione degli impianti industriali. Scopri i servizi di Studio Fulminis per [l'efficienza energetica industriale](https://www.studiofulminis.it/efficienza-energetica-industriale/).
