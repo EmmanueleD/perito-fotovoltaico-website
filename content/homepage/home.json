@@ -230,7 +230,11 @@
         {
           "title": "Progettazione impianti fotovoltaici",
           "body": "Vengono sviluppati progetti fotovoltaici per utenze agricole, industriali e commerciali, seguendo ogni fase dal primo sopralluogo fino alla messa in servizio: studio di fattibilità, progetto esecutivo, pratiche GSE e direzione lavori. Ogni impianto è dimensionato sui reali profili di consumo e sulla normativa CEI 0-21 e CEI 0-16, con l'obiettivo di massimizzare l'autoconsumo e garantire la conformità tecnica. Vengono gestiti anche l'iter documentale per bandi Parco Agrisolare, PNRR Energia e i trasferimenti di titolarità per successione.\n\n* progettazione su misura\n* riduzione dei costi\n* massimizzare l'efficienza energetica\n",
-          "icon": "Sun"
+          "icon": "Sun",
+          "link": {
+            "label": "Approfondisci la progettazione fotovoltaica",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-fotovoltaici/"
+          }
         },
         {
           "title": "Progettazione impianti elettrici civili e industriali",

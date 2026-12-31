@@ -91,6 +91,7 @@ export function editorialSchema(
       "progettazione-impianti-termotecnici",
       "ufficio-tecnico-esterno-installatori",
       "efficienza-energetica-industriale",
+      "progettazione-impianti-fotovoltaici",
     ].includes(slug);
 
   return {

@@ -71,7 +71,11 @@
         {
           "title": "Fotovoltaico e autoconsumo",
           "body": "Valutazione dell'integrazione delle fonti rinnovabili con i profili di consumo e i processi produttivi aziendali.",
-          "icon": "Sun"
+          "icon": "Sun",
+          "link": {
+            "label": "Progettazione impianti fotovoltaici",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-fotovoltaici/"
+          }
         },
         {
           "title": "Motori elettrici e automazione",
@@ -136,7 +140,11 @@
       "id": "contatti",
       "title": "Parliamo dell'efficienza energetica della tua azienda",
       "body": "Consulenza tecnica e progettazione per aziende, stabilimenti industriali e imprese installatrici.",
-      "visibleFields": ["email", "phone", "address"],
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ],
       "showMap": false
     },
     {

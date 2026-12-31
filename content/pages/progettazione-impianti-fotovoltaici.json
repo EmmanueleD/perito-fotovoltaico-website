@@ -1,0 +1,178 @@
+{
+  "title": "Progettazione impianti fotovoltaici",
+  "slug": "progettazione-impianti-fotovoltaici",
+  "seoTitle": "Progettazione impianti fotovoltaici civili e industriali | Studio Fulminis",
+  "seoDescription": "Progettazione indipendente di impianti fotovoltaici civili, agricoli e industriali, sistemi di accumulo, studi di fattibilità, autoconsumo e pratiche di connessione.",
+  "shareImage": "/fotovoltaico-industriale-reale.webp",
+  "blocks": [
+    {
+      "_template": "intro",
+      "id": "presentazione",
+      "title": "Un impianto fotovoltaico nasce da un progetto, non da un preventivo.",
+      "body": "Progettazione fotovoltaica per abitazioni, aziende, attività agricole e imprese installatrici.\n\nStudio Fulminis sviluppa soluzioni progettuali indipendenti, dimensionate sulle reali esigenze energetiche del committente e sulle caratteristiche degli impianti esistenti.",
+      "layout": "split",
+      "background": "brand",
+      "spacing": "compact",
+      "links": [
+        {
+          "label": "Valutiamo il tuo progetto",
+          "target": "url",
+          "url": "/#contatti"
+        }
+      ],
+      "image": "/fotovoltaico-industriale-reale.webp",
+      "imageAlt": "Vista aerea di un impianto fotovoltaico su copertura industriale"
+    },
+    {
+      "_template": "text",
+      "id": "progettazione-indipendente",
+      "title": "Il valore della progettazione indipendente",
+      "body": "La scelta di un impianto fotovoltaico non dovrebbe dipendere esclusivamente dal numero di pannelli installabili o dalla potenza disponibile sulla copertura.\n\nOccorre analizzare i consumi, la produzione attesa, le condizioni di connessione alla rete, le caratteristiche elettriche dell'edificio e le opportunità di autoconsumo.\n\nStudio Fulminis mette al centro le esigenze del committente, senza vincoli commerciali nella scelta dei componenti.",
+      "layout": "normal"
+    },
+    {
+      "_template": "cards",
+      "id": "ambiti",
+      "title": "Soluzioni per ogni esigenza",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Fotovoltaico residenziale",
+          "body": "Progettazione di impianti per abitazioni, condomini e ristrutturazioni, con valutazione dell'autoconsumo e dei sistemi di accumulo.",
+          "icon": "Sun"
+        },
+        {
+          "title": "Fotovoltaico industriale",
+          "body": "Impianti dimensionati sui profili di consumo aziendali, sulle esigenze produttive e sulle caratteristiche della distribuzione elettrica.",
+          "icon": "Settings"
+        },
+        {
+          "title": "Fotovoltaico agricolo",
+          "body": "Progettazione di impianti destinati alle aziende agricole, con analisi delle caratteristiche delle strutture e delle esigenze energetiche.",
+          "icon": "Sun"
+        },
+        {
+          "title": "Sistemi di accumulo",
+          "body": "Valutazione della capacità di accumulo in relazione ai consumi, alla produzione e alle modalità di utilizzo dell'energia.",
+          "icon": "Calculator"
+        },
+        {
+          "title": "Comunità energetiche rinnovabili",
+          "body": "Studi di fattibilità tecnica, analisi dei profili energetici e valutazione delle configurazioni di autoconsumo.",
+          "icon": "BarChart3"
+        },
+        {
+          "title": "Supporto alle imprese installatrici",
+          "body": "Progettazione esecutiva, elaborati tecnici e collaborazione professionale per la realizzazione degli impianti.",
+          "icon": "Wrench",
+          "link": {
+            "label": "Ufficio tecnico esterno",
+            "url": "/ufficio-tecnico-esterno-installatori/"
+          }
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "prestazioni",
+      "title": "Le prestazioni professionali",
+      "layout": "numbered",
+      "items": [
+        {
+          "title": "Studio di fattibilità",
+          "body": "Analisi dei consumi, delle superfici disponibili, della produzione prevista e delle condizioni di connessione."
+        },
+        {
+          "title": "Dimensionamento dell'impianto",
+          "body": "Definizione della potenza, configurazione dei moduli, inverter e sistemi di accumulo."
+        },
+        {
+          "title": "Progettazione elettrica esecutiva",
+          "body": "Schemi elettrici, relazioni tecniche, dimensionamento delle linee e delle protezioni."
+        },
+        {
+          "title": "Pratiche di connessione",
+          "body": "Predisposizione della documentazione tecnica e gestione delle pratiche secondo le caratteristiche dell'intervento."
+        },
+        {
+          "title": "Direzione lavori e supporto tecnico",
+          "body": "Assistenza professionale durante la realizzazione e verifica della rispondenza delle opere agli elaborati progettuali, secondo l'incarico ricevuto."
+        }
+      ]
+    },
+    {
+      "_template": "cards",
+      "id": "integrazione",
+      "title": "Il fotovoltaico come parte di un sistema energetico",
+      "columns": "2",
+      "items": [
+        {
+          "title": "Progettazione elettrica",
+          "body": "Integrazione dell'impianto fotovoltaico con la distribuzione elettrica esistente.",
+          "icon": "Lightbulb",
+          "link": {
+            "label": "Progettazione impianti elettrici",
+            "url": "/progettazione-impianti-elettrici/"
+          }
+        },
+        {
+          "title": "Efficienza energetica",
+          "body": "Ottimizzazione dell'autoconsumo e coordinamento con gli altri sistemi tecnologici aziendali.",
+          "icon": "BarChart3",
+          "link": {
+            "label": "Efficienza energetica industriale",
+            "url": "/efficienza-energetica-industriale/"
+          }
+        }
+      ]
+    },
+    {
+      "_template": "faq",
+      "id": "domande-frequenti",
+      "title": "Domande frequenti",
+      "items": [
+        {
+          "title": "Conviene installare tutta la potenza disponibile sul tetto?",
+          "body": "Non necessariamente. La potenza deve essere valutata considerando i consumi, la produzione prevista, la connessione e gli obiettivi del committente."
+        },
+        {
+          "title": "L'accumulo è sempre conveniente?",
+          "body": "No. La convenienza dipende dai profili di produzione e consumo, dai costi del sistema e dalle condizioni economiche dell'intervento."
+        },
+        {
+          "title": "Posso richiedere un progetto indipendente dal preventivo dell'installatore?",
+          "body": "Sì. Una progettazione indipendente permette di definire preventivamente le caratteristiche tecniche dell'impianto e confrontare le proposte commerciali su basi omogenee."
+        },
+        {
+          "title": "Collaborate direttamente con le imprese installatrici?",
+          "body": "Sì. Studio Fulminis offre supporto tecnico per singole commesse e collaborazioni professionali continuative."
+        }
+      ]
+    },
+    {
+      "_template": "contacts",
+      "id": "contatti",
+      "title": "Progettiamo il tuo impianto fotovoltaico",
+      "body": "Consulenza e progettazione per privati, aziende agricole, imprese industriali e installatori.",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ],
+      "showMap": false
+    },
+    {
+      "_template": "cta",
+      "id": "consulenza",
+      "title": "Prima di installare, progettiamo.",
+      "layout": "neutral",
+      "links": [
+        {
+          "label": "Richiedi una consulenza",
+          "target": "url",
+          "url": "/#contatti"
+        }
+      ]
+    }
+  ]
+}
