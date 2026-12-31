@@ -1,0 +1,165 @@
+{
+  "title": "Ufficio tecnico esterno per installatori",
+  "slug": "ufficio-tecnico-esterno-installatori",
+  "seoTitle": "Ufficio tecnico esterno per installatori di impianti | Studio Fulminis",
+  "seoDescription": "Progettazione elettrica, meccanica e termotecnica, consulenza e supporto tecnico continuativo per elettricisti, termoidraulici e imprese installatrici in tutta Italia.",
+  "shareImage": "/Collaborazione-sul-progetto-elettrico.png",
+  "blocks": [
+    {
+      "_template": "intro",
+      "id": "presentazione",
+      "title": "Il tuo ufficio tecnico, senza doverne creare uno.",
+      "body": "Progettazione impiantistica, consulenza professionale e supporto tecnico per imprese installatrici.\n\nUn riferimento tecnico esterno che conosce le esigenze del cantiere e affianca la tua impresa dalla progettazione alla realizzazione degli impianti.",
+      "image": "/Collaborazione-sul-progetto-elettrico.png",
+      "imageAlt": "Collaborazione tra progettista e installatore durante lo sviluppo di un progetto elettrico",
+      "layout": "split",
+      "background": "brand",
+      "spacing": "compact",
+      "links": [
+        {
+          "label": "Parliamo della tua attività",
+          "target": "url",
+          "url": "https://www.studiofulminis.it/#contatti"
+        }
+      ]
+    },
+    {
+      "_template": "text",
+      "id": "collaborazione",
+      "title": "Conosco il tuo lavoro. È stato anche il mio.",
+      "body": "La progettazione non dovrebbe essere un ostacolo per chi realizza gli impianti, ma uno strumento concreto per lavorare meglio.\n\nL'esperienza maturata direttamente nel settore impiantistico permette a Studio Fulminis di comprendere le esigenze delle imprese installatrici, le difficoltà operative e le problematiche che emergono durante i lavori.\n\nL'obiettivo è costruire una collaborazione professionale basata sulla fiducia, sulla disponibilità e sulla conoscenza reciproca.",
+      "layout": "normal",
+      "background": "background"
+    },
+    {
+      "_template": "cards",
+      "id": "servizi-installatori",
+      "title": "Come possiamo affiancare la tua impresa",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Progettazione elettrica",
+          "body": "Schemi elettrici, dimensionamenti, relazioni tecniche e progettazione di impianti civili, commerciali e industriali.",
+          "icon": "Lightbulb",
+          "link": {
+            "label": "Progettazione elettrica",
+            "url": "/progettazione-impianti-elettrici/"
+          }
+        },
+        {
+          "title": "Progettazione meccanica e termotecnica",
+          "body": "Supporto nella progettazione di impianti termici, climatizzazione, ventilazione e distribuzione dei fluidi.",
+          "icon": "Settings",
+          "link": {
+            "label": "Progettazione termotecnica",
+            "url": "/progettazione-impianti-termotecnici/"
+          }
+        },
+        {
+          "title": "Dimensionamenti e verifiche",
+          "body": "Calcoli tecnici, valutazione delle soluzioni impiantistiche e supporto nella scelta dei componenti.",
+          "icon": "Calculator"
+        },
+        {
+          "title": "Pratiche e documentazione",
+          "body": "Predisposizione degli elaborati progettuali e assistenza nella gestione della documentazione tecnica e amministrativa.",
+          "icon": "BarChart3"
+        },
+        {
+          "title": "Supporto durante i lavori",
+          "body": "Confronto tecnico con gli installatori, valutazione delle varianti e assistenza nella risoluzione delle problematiche impiantistiche.",
+          "icon": "Wrench"
+        },
+        {
+          "title": "Verifiche e adeguamenti",
+          "body": "Analisi degli impianti esistenti, individuazione delle criticità e definizione degli interventi tecnici necessari.",
+          "icon": "Shield"
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "vantaggi",
+      "title": "Perché collaborare con un ufficio tecnico esterno?",
+      "layout": "simple",
+      "items": [
+        {
+          "title": "Un riferimento professionale",
+          "body": "Una collaborazione che può svilupparsi nel tempo, attraverso la conoscenza delle esigenze della tua impresa."
+        },
+        {
+          "title": "Maggiore organizzazione",
+          "body": "Pianificare gli interventi prima della loro esecuzione aiuta a ridurre imprevisti e modifiche durante i lavori."
+        },
+        {
+          "title": "Competenze multidisciplinari",
+          "body": "Progettazione elettrica, meccanica, termotecnica ed efficienza energetica coordinate tra loro."
+        },
+        {
+          "title": "Indipendenza professionale",
+          "body": "Lo studio affianca l'impresa installatrice senza sostituirsi alla sua attività commerciale e operativa."
+        },
+        {
+          "title": "Flessibilità",
+          "body": "Collaborazioni per singole commesse oppure rapporti professionali continuativi, da definire secondo le esigenze dell'impresa."
+        }
+      ]
+    },
+    {
+      "_template": "text",
+      "id": "approfondimento",
+      "title": "Progettare prima significa lavorare meglio.",
+      "body": "Una corretta collaborazione tra progettista e installatore consente di affrontare le scelte tecniche prima dell'apertura del cantiere, coordinando materiali, lavorazioni e documentazione.\n\n[Leggi il nostro approfondimento sul progettista come ufficio tecnico esterno per gli installatori.](/blog/progettista-ufficio-tecnico-esterno-installatori/)",
+      "layout": "normal"
+    },
+    {
+      "_template": "faq",
+      "id": "domande-frequenti",
+      "title": "Domande frequenti",
+      "items": [
+        {
+          "title": "Posso collaborare anche per un singolo progetto?",
+          "body": "Sì. La collaborazione può riguardare una singola commessa oppure svilupparsi in modo continuativo."
+        },
+        {
+          "title": "Vi occupate anche di impianti meccanici?",
+          "body": "Lo studio integra competenze elettriche, meccaniche, termotecniche ed energetiche."
+        },
+        {
+          "title": "Collaborate con installatori fuori provincia?",
+          "body": "Sì. Studio Fulminis valuta incarichi su tutto il territorio nazionale, organizzando le attività a distanza e i sopralluoghi quando necessari."
+        },
+        {
+          "title": "Il rapporto con il cliente rimane all'installatore?",
+          "body": "Le modalità di collaborazione vengono concordate preventivamente, rispettando i rispettivi ruoli professionali e commerciali."
+        }
+      ]
+    },
+    {
+      "_template": "contacts",
+      "id": "contatti",
+      "title": "Costruiamo una collaborazione",
+      "body": "Raccontaci come lavora la tua impresa e quali esigenze tecniche incontri durante le tue commesse.",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ],
+      "showMap": false
+    },
+    {
+      "_template": "cta",
+      "id": "richiesta-collaborazione",
+      "title": "Prima di installare, progettiamo.",
+      "body": "Studio Fulminis - Il partner tecnico della tua impresa.",
+      "layout": "neutral",
+      "links": [
+        {
+          "label": "Contattaci",
+          "target": "url",
+          "url": "https://www.studiofulminis.it/#contatti"
+        }
+      ]
+    }
+  ]
+}
