@@ -92,6 +92,7 @@ export function editorialSchema(
       "ufficio-tecnico-esterno-installatori",
       "efficienza-energetica-industriale",
       "progettazione-impianti-fotovoltaici",
+      "progettazione-cabine-mt-bt",
     ].includes(slug);
 
   return {

@@ -1,0 +1,189 @@
+{
+  "title": "Progettazione cabine elettriche MT/BT",
+  "slug": "progettazione-cabine-mt-bt",
+  "seoTitle": "Progettazione cabine elettriche MT/BT e trasformazione industriale | Studio Fulminis",
+  "seoDescription": "Progettazione di cabine elettriche di media e bassa tensione, trasformatori, quadri generali, ampliamenti industriali, protezioni e impianti di terra.",
+  "shareImage": "/danilo-fulminis-intervento-cabina-media-tensione.webp",
+  "blocks": [
+    {
+      "_template": "intro",
+      "id": "presentazione",
+      "title": "Progettare l'energia che alimenta la tua industria.",
+      "body": "Progettazione di cabine elettriche di trasformazione MT/BT, adeguamento degli impianti esistenti e sviluppo dei sistemi di distribuzione industriale.\n\nStudio Fulminis affianca aziende e imprese installatrici nella progettazione delle infrastrutture elettriche, con attenzione alla sicurezza, alla continuità di servizio e alle esigenze produttive.",
+      "layout": "split",
+      "background": "brand",
+      "spacing": "compact",
+      "links": [
+        {
+          "label": "Richiedi una consulenza tecnica",
+          "target": "url",
+          "url": "/#contatti"
+        }
+      ],
+      "image": "/danilo-fulminis-intervento-cabina-media-tensione.webp",
+      "imageAlt": "Danilo Fulminis durante la sostituzione di un componente in una cabina elettrica di media tensione"
+    },
+    {
+      "_template": "text",
+      "id": "approccio",
+      "title": "La cabina elettrica come infrastruttura strategica",
+      "body": "Una cabina di trasformazione rappresenta un elemento fondamentale per la distribuzione dell'energia all'interno di uno stabilimento industriale.\n\nLa progettazione deve considerare non soltanto le esigenze attuali, ma anche i possibili ampliamenti, l'inserimento di nuovi macchinari, le condizioni di esercizio e la continuità dei processi produttivi.",
+      "layout": "normal"
+    },
+    {
+      "id": "esperienza-media-tensione",
+      "_template": "imageText",
+      "title": "Dalla progettazione alla realta impiantistica",
+      "body": "La conoscenza diretta delle apparecchiature e degli impianti industriali contribuisce allo sviluppo di soluzioni progettuali concretamente realizzabili. Le fotografie documentano contesti di lavoro reali, dagli interventi in media tensione ai sistemi di distribuzione elettrica in bassa tensione.",
+      "image": "/collegamenti-potenza-quadro-industriale.webp",
+      "imageAlt": "Collegamenti di potenza e sbarre di distribuzione di un quadro elettrico industriale in bassa tensione",
+      "layout": "left"
+    },
+    {
+      "_template": "cards",
+      "id": "servizi",
+      "title": "Ambiti di progettazione",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Nuove cabine MT/BT",
+          "body": "Studio delle esigenze energetiche, configurazione della cabina e progettazione della distribuzione elettrica.",
+          "icon": "Lightbulb"
+        },
+        {
+          "title": "Ampliamenti e potenziamenti",
+          "body": "Valutazione delle cabine esistenti in relazione all'incremento dei carichi, all'installazione di nuovi macchinari e allo sviluppo produttivo.",
+          "icon": "Settings"
+        },
+        {
+          "title": "Trasformatori MT/BT",
+          "body": "Dimensionamento dei trasformatori in funzione dei carichi, delle condizioni di esercizio e delle prospettive di ampliamento.",
+          "icon": "Calculator"
+        },
+        {
+          "title": "Quadri generali di distribuzione",
+          "body": "Progettazione dei quadri di bassa tensione, delle partenze, delle linee di alimentazione e degli schemi unifilari.",
+          "icon": "Wrench"
+        },
+        {
+          "title": "Protezioni e selettività",
+          "body": "Calcolo delle correnti di cortocircuito, scelta e coordinamento delle protezioni, valutazione della selettività.",
+          "icon": "Shield"
+        },
+        {
+          "title": "Impianti di terra",
+          "body": "Progettazione e valutazione dei sistemi di terra secondo le caratteristiche dell'impianto e le prescrizioni applicabili.",
+          "icon": "Check"
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "elaborati",
+      "title": "Elaborati e prestazioni professionali",
+      "layout": "simple",
+      "items": [
+        {
+          "title": "Analisi dei carichi elettrici",
+          "body": "Valutazione delle potenze installate, dei fattori di contemporaneità e delle condizioni operative."
+        },
+        {
+          "title": "Schemi elettrici unifilari",
+          "body": "Rappresentazione della distribuzione elettrica, delle protezioni e delle principali apparecchiature."
+        },
+        {
+          "title": "Relazioni tecniche e di calcolo",
+          "body": "Dimensionamenti, verifiche e documentazione delle scelte progettuali."
+        },
+        {
+          "title": "Interfaccia con il distributore",
+          "body": "Supporto nella predisposizione della documentazione tecnica relativa alla connessione elettrica."
+        },
+        {
+          "title": "Direzione lavori e supporto tecnico",
+          "body": "Assistenza professionale durante gli interventi, secondo le prestazioni concordate."
+        }
+      ]
+    },
+    {
+      "_template": "cards",
+      "id": "integrazione",
+      "title": "Progettazione industriale integrata",
+      "columns": "3",
+      "items": [
+        {
+          "title": "Impianti elettrici industriali",
+          "body": "Coordinamento tra cabina di trasformazione e distribuzione elettrica dello stabilimento.",
+          "link": {
+            "label": "Progettazione elettrica",
+            "url": "/progettazione-impianti-elettrici/"
+          }
+        },
+        {
+          "title": "Fotovoltaico industriale",
+          "body": "Integrazione degli impianti di produzione con le infrastrutture elettriche aziendali.",
+          "link": {
+            "label": "Progettazione fotovoltaica",
+            "url": "/progettazione-impianti-fotovoltaici/"
+          }
+        },
+        {
+          "title": "Efficienza energetica",
+          "body": "Analisi dei consumi, rifasamento e ottimizzazione della distribuzione elettrica.",
+          "link": {
+            "label": "Efficienza energetica industriale",
+            "url": "/efficienza-energetica-industriale/"
+          }
+        }
+      ]
+    },
+    {
+      "_template": "faq",
+      "id": "domande-frequenti",
+      "title": "Domande frequenti",
+      "items": [
+        {
+          "title": "È possibile potenziare una cabina elettrica esistente?",
+          "body": "Sì, previa valutazione delle apparecchiature, delle protezioni, delle linee elettriche e delle condizioni di connessione."
+        },
+        {
+          "title": "Come si dimensiona un nuovo trasformatore?",
+          "body": "Attraverso l'analisi dei carichi, delle condizioni operative, delle caratteristiche della distribuzione e delle prospettive di ampliamento."
+        },
+        {
+          "title": "L'installazione di un nuovo macchinario richiede una verifica della cabina?",
+          "body": "L'incremento della potenza richiesta deve essere valutato considerando la capacità dell'impianto esistente e il coordinamento delle protezioni."
+        },
+        {
+          "title": "Collaborate con le imprese installatrici?",
+          "body": "Sì. Studio Fulminis affianca gli installatori nella progettazione e nello sviluppo degli elaborati tecnici per gli interventi industriali."
+        }
+      ]
+    },
+    {
+      "_template": "contacts",
+      "id": "contatti",
+      "title": "Valutiamo le esigenze elettriche della tua azienda",
+      "body": "Progettazione, consulenza e supporto tecnico per nuove cabine elettriche e impianti esistenti.",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ],
+      "showMap": false
+    },
+    {
+      "_template": "cta",
+      "id": "consulenza",
+      "title": "Prima di installare, progettiamo.",
+      "layout": "neutral",
+      "links": [
+        {
+          "label": "Contatta Studio Fulminis",
+          "target": "url",
+          "url": "/#contatti"
+        }
+      ]
+    }
+  ]
+}

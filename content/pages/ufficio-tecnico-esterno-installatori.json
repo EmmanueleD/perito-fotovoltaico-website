@@ -3,15 +3,15 @@
   "slug": "ufficio-tecnico-esterno-installatori",
   "seoTitle": "Ufficio tecnico esterno per installatori di impianti | Studio Fulminis",
   "seoDescription": "Progettazione elettrica, meccanica e termotecnica, consulenza e supporto tecnico continuativo per elettricisti, termoidraulici e imprese installatrici in tutta Italia.",
-  "shareImage": "/Collaborazione-sul-progetto-elettrico.png",
+  "shareImage": "/quadro-industriale-fase-installazione.webp",
   "blocks": [
     {
       "_template": "intro",
       "id": "presentazione",
       "title": "Il tuo ufficio tecnico, senza doverne creare uno.",
       "body": "Progettazione impiantistica, consulenza professionale e supporto tecnico per imprese installatrici.\n\nUn riferimento tecnico esterno che conosce le esigenze del cantiere e affianca la tua impresa dalla progettazione alla realizzazione degli impianti.",
-      "image": "/Collaborazione-sul-progetto-elettrico.png",
-      "imageAlt": "Collaborazione tra progettista e installatore durante lo sviluppo di un progetto elettrico",
+      "image": "/quadro-industriale-fase-installazione.webp",
+      "imageAlt": "Quadro elettrico industriale fotografato durante le fasi di installazione in cantiere",
       "layout": "split",
       "background": "brand",
       "spacing": "compact",

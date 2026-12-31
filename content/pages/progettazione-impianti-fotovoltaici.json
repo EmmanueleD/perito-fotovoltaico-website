@@ -101,6 +101,15 @@
       ]
     },
     {
+      "id": "inverter-industriali",
+      "_template": "imageText",
+      "title": "Il fotovoltaico nel contesto industriale",
+      "body": "Un impianto fotovoltaico industriale richiede il coordinamento tra generatori, inverter, vie cavi, protezioni e distribuzione elettrica esistente. La fotografia documenta una fase reale di cantiere, con particolare riferimento alle apparecchiature di conversione e ai collegamenti elettrici.",
+      "image": "/inverter-fotovoltaico-industriale-cantiere.webp",
+      "imageAlt": "Inverter fotovoltaici e vie cavi durante la realizzazione di un impianto industriale",
+      "layout": "right"
+    },
+    {
       "_template": "cards",
       "id": "integrazione",
       "title": "Il fotovoltaico come parte di un sistema energetico",
