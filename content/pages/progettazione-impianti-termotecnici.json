@@ -1,0 +1,158 @@
+{
+  "title": "Progettazione impianti meccanici e termotecnici",
+  "slug": "progettazione-impianti-termotecnici",
+  "seoTitle": "Progettazione impianti meccanici e termotecnici | Studio Fulminis",
+  "seoDescription": "Progettazione termotecnica, impianti meccanici, riscaldamento, climatizzazione, ventilazione, impianti idrico-sanitari ed efficienza energetica per privati, aziende e installatori.",
+  "shareImage": "/Banner_oro_fondo_scuro.png",
+  "blocks": [
+    {
+      "_template": "intro",
+      "id": "hero",
+      "title": "Progettazione di impianti meccanici e termotecnici",
+      "body": "**Progettare il comfort. Migliorare l'efficienza. Integrare gli impianti.**\n\nStudio Fulminis si occupa di progettazione impiantistica meccanica e termotecnica per edifici residenziali, attività commerciali, strutture ricettive e aziende.\n\nLa progettazione nasce dall'analisi delle esigenze dell'edificio e delle condizioni di utilizzo, favorendo il coordinamento tra impianti elettrici, meccanici ed energetici.\n\nL'obiettivo è individuare soluzioni funzionali, efficienti, manutenibili e concretamente realizzabili.\n\n**Prima di installare, progettiamo.**",
+      "image": "/ritratto-naturale.png",
+      "imageAlt": "Prof. Danilo Fulminis, progettazione impiantistica e consulenza energetica",
+      "layout": "split",
+      "background": "brand",
+      "spacing": "compact",
+      "links": [
+        {
+          "label": "Richiedi una consulenza",
+          "target": "url",
+          "url": "https://www.studiofulminis.it/#contatti"
+        },
+        {
+          "label": "Progettazione elettrica",
+          "target": "url",
+          "url": "https://www.studiofulminis.it/progettazione-impianti-elettrici/"
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "servizi-termotecnici",
+      "title": "Ambiti di progettazione",
+      "body": "Soluzioni progettuali sviluppate sulle caratteristiche dell'edificio e sulle effettive esigenze del committente.",
+      "layout": "simple",
+      "background": "surface",
+      "spacing": "normal",
+      "items": [
+        {
+          "title": "Impianti di riscaldamento",
+          "body": "Progettazione dei sistemi di generazione, distribuzione ed emissione del calore, con valutazione delle caratteristiche dell'edificio."
+        },
+        {
+          "title": "Climatizzazione e pompe di calore",
+          "body": "Analisi dei fabbisogni termici, dimensionamento degli impianti e valutazione delle soluzioni tecnologiche."
+        },
+        {
+          "title": "Ventilazione meccanica",
+          "body": "Studio dei ricambi d'aria, della distribuzione aeraulica e delle esigenze di comfort e qualità dell'aria interna."
+        },
+        {
+          "title": "Impianti idrico-sanitari",
+          "body": "Progettazione delle reti di distribuzione dell'acqua e dei sistemi di produzione e distribuzione dell'acqua calda sanitaria."
+        },
+        {
+          "title": "Efficienza energetica",
+          "body": "Valutazione dei fabbisogni e delle possibili soluzioni per migliorare le prestazioni energetiche degli impianti."
+        },
+        {
+          "title": "Integrazione elettromeccanica",
+          "body": "Coordinamento tra alimentazione elettrica, generazione termica, fotovoltaico, automazione e sistemi di regolazione."
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "prestazioni",
+      "title": "Prestazioni professionali e documentazione",
+      "body": "La documentazione progettuale viene definita in funzione della natura e della complessità dell'intervento.",
+      "layout": "simple",
+      "background": "background",
+      "spacing": "normal",
+      "items": [
+        {
+          "title": "Analisi dei fabbisogni termici",
+          "body": "Valutazione delle condizioni di progetto e dei carichi termici dell'edificio."
+        },
+        {
+          "title": "Dimensionamento impiantistico",
+          "body": "Calcolo e selezione delle caratteristiche dei sistemi di generazione, distribuzione ed emissione."
+        },
+        {
+          "title": "Schemi funzionali e planimetrie",
+          "body": "Predisposizione degli elaborati grafici necessari alla comprensione e alla realizzazione degli impianti."
+        },
+        {
+          "title": "Relazioni tecniche",
+          "body": "Documentazione delle scelte progettuali, dei criteri di dimensionamento e delle caratteristiche impiantistiche."
+        },
+        {
+          "title": "Computi metrici e capitolati",
+          "body": "Definizione delle lavorazioni e delle caratteristiche tecniche per la valutazione economica degli interventi."
+        },
+        {
+          "title": "Supporto tecnico agli installatori",
+          "body": "Confronto con le imprese esecutrici e assistenza tecnica secondo le prestazioni concordate."
+        }
+      ]
+    },
+    {
+      "_template": "points",
+      "id": "faq",
+      "title": "Progettazione termotecnica: domande frequenti",
+      "layout": "simple",
+      "background": "surface",
+      "spacing": "normal",
+      "items": [
+        {
+          "title": "Devo installare una pompa di calore. Da dove comincio?",
+          "body": "Prima di scegliere la macchina è importante valutare i fabbisogni termici, l'impianto esistente, le temperature di esercizio e la disponibilità di potenza elettrica."
+        },
+        {
+          "title": "Posso integrare pompa di calore e fotovoltaico?",
+          "body": "Sì. Una progettazione coordinata permette di valutare la produzione fotovoltaica, i consumi elettrici, il fabbisogno termico e le strategie di regolazione."
+        },
+        {
+          "title": "Devo ristrutturare casa. Quando coinvolgere il termotecnico?",
+          "body": "Preferibilmente prima dell'inizio delle opere, per coordinare la progettazione degli impianti con gli interventi edilizi ed elettrici."
+        },
+        {
+          "title": "Collaborate con termoidraulici e imprese installatrici?",
+          "body": "Studio Fulminis offre supporto progettuale e consulenza tecnica alle imprese installatrici, favorendo il confronto tra progettista ed esecutore."
+        },
+        {
+          "title": "Quanto costa un progetto termotecnico?",
+          "body": "Il costo dipende dalle dimensioni dell'edificio, dalla complessità degli impianti e dalle prestazioni professionali necessarie."
+        },
+        {
+          "title": "È possibile richiedere una progettazione fuori Cesena e Parma?",
+          "body": "Lo studio valuta incarichi anche su scala nazionale, organizzando la gestione documentale, il confronto tecnico e gli eventuali sopralluoghi in base alle esigenze dell'intervento."
+        }
+      ]
+    },
+    {
+      "_template": "contacts",
+      "id": "contatti",
+      "title": "Parliamo del tuo progetto termotecnico",
+      "body": "Devi progettare un nuovo impianto, ristrutturare un edificio o valutare un intervento di efficientamento energetico?\n\nContatta Studio Fulminis per un primo confronto tecnico.\n\n**Prof. Danilo Fulminis – Progettazione impiantistica e consulenza tecnica.**",
+      "visibleFields": [
+        "email",
+        "phone",
+        "address"
+      ],
+      "background": "background",
+      "spacing": "normal"
+    },
+    {
+      "_template": "cta",
+      "id": "richiedi-consulenza",
+      "title": "La scelta dell'impianto comincia dal progetto.",
+      "body": "La tecnologia da installare deve essere il risultato di una scelta progettuale consapevole, non il suo punto di partenza.\n\n**Prima di installare, progettiamo.**",
+      "layout": "neutral",
+      "background": "brand",
+      "spacing": "normal"
+    }
+  ]
+}

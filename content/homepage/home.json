@@ -235,27 +235,47 @@
         {
           "title": "Progettazione impianti elettrici civili e industriali",
           "body": "Vengono progettati impianti elettrici di nuova realizzazione e adeguamento per contesti civili, commerciali e industriali, con particolare attenzione a sicurezza, continuità di servizio e ottimizzazione dei consumi. Tutti gli elaborati sono sviluppati nel rispetto delle norme CEI 64-8 e dei decreti ministeriali vigenti e comprendono analisi dei carichi, schemi unifilari, calcolo delle protezioni, verifiche di coordinamento e relazioni di calcolo pronte per deposito.\n",
-          "icon": "Lightbulb"
+          "icon": "Lightbulb",
+          "link": {
+            "label": "Approfondisci la progettazione elettrica",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-elettrici/"
+          }
         },
         {
           "title": "Progettazione impianti termici e di riscaldamento",
           "body": "Centrali termiche, generatori, pompe di calore e sistemi di distribuzione del calore.\n",
-          "icon": "Settings"
+          "icon": "Settings",
+          "link": {
+            "label": "Approfondisci la progettazione termotecnica",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-termotecnici/"
+          }
         },
         {
           "title": "Progettazione impianti di climatizzazione e ventilazione",
           "body": "Climatizzazione estiva e invernale, trattamento dell'aria e VMC.\n",
-          "icon": "Sun"
+          "icon": "Sun",
+          "link": {
+            "label": "Approfondisci climatizzazione e ventilazione",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-termotecnici/"
+          }
         },
         {
           "title": "Progettazione impianti meccanici e fluidotecnici",
           "body": "Circuiti idraulici, reti di distribuzione, pompe e sistemi tecnologici industriali.\n",
-          "icon": "Wrench"
+          "icon": "Wrench",
+          "link": {
+            "label": "Approfondisci la progettazione meccanica",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-termotecnici/"
+          }
         },
         {
           "title": "Progettazione impianti idrico-sanitari e distribuzione gas",
           "body": "Dimensionamento delle reti, distribuzione dei fluidi e sicurezza impiantistica.\n",
-          "icon": "BarChart3"
+          "icon": "BarChart3",
+          "link": {
+            "label": "Approfondisci gli impianti meccanici",
+            "url": "https://www.studiofulminis.it/progettazione-impianti-termotecnici/"
+          }
         },
         {
           "title": "Efficienza energetica e riqualificazione degli impianti",

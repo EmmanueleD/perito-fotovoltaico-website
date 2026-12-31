@@ -86,7 +86,10 @@ export function editorialSchema(
   const url = serviceUrl(slug);
 
   const isService =
-    slug === "progettazione-impianti-elettrici";
+    [
+      "progettazione-impianti-elettrici",
+      "progettazione-impianti-termotecnici",
+    ].includes(slug);
 
   return {
     "@context": "https://schema.org",
